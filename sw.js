@@ -1,7 +1,7 @@
 /* ============================================================================
  * BINA BANGSA NEXUS — SERVICE WORKER (PWA OFFLINE SHELL & SMART CACHE)
  * ============================================================================ */
-const SW_VERSION = "bb-nexus-pwa-v37";
+const SW_VERSION = "bb-nexus-pwa-v38";
 const STATIC_CACHE = `bb-static-${SW_VERSION}`;
 const RUNTIME_CACHE = `bb-runtime-${SW_VERSION}`;
 
@@ -98,13 +98,15 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Navigasi HTML, drive-config.json, serta core DB/UI JS & CSS -> Network First agar semua perangkat selalu pakai logika sinkronisasi terbaru
+  // Navigasi HTML, PDF materi, drive-config.json, serta core DB/UI JS & CSS -> Network First agar semua perangkat selalu pakai versi terbaru
   const isNav = req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname === "/" || url.pathname === "/about" || url.pathname === "/about/" || url.pathname.endsWith("/drive-config.json");
   const isCoreAsset =
+    url.pathname.toLowerCase().endsWith(".pdf") ||
     url.pathname.endsWith("/assets/bina-bangsa-db.js") ||
     url.pathname.endsWith("/assets/bina-bangsa-seed.js") ||
     url.pathname.endsWith("/assets/dashboard-ui.css") ||
     url.pathname.endsWith("/assets/index-D0mw0hQR.js") ||
+    url.pathname.endsWith("/assets/index-DDim2LYX.css") ||
     url.pathname.endsWith("/assets/lusion-experience.js") ||
     url.pathname.endsWith("/assets/lusion-experience.css") ||
     url.pathname.startsWith("/about/dist/") ||

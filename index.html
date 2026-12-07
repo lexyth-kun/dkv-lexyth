@@ -3,6 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script>
+    (function () {
+      var RELEASE = "20261207c";
+      var LS_KEY = "dkv_index_release_ver";
+      var SS_KEY = "dkv_index_reloaded_ver";
+      var CK_KEY = "dkv_index_ver";
+      var stored = "";
+      try { stored = localStorage.getItem(LS_KEY) || ""; } catch (e) {}
+      var cookieMatch = document.cookie.match(/(?:^|;\s*)dkv_index_ver=([^;]+)/);
+      var cookieVer = cookieMatch ? decodeURIComponent(cookieMatch[1]) : "";
+      if (stored === RELEASE || cookieVer === RELEASE) return;
+
+      // 1. Refresh / bersihkan seluruh cookies browser untuk origin ini (khusus index.html)
+      try {
+        var rawCookies = document.cookie ? document.cookie.split(";") : [];
+        var host = window.location.hostname;
+        var hostParts = host.split(".");
+        var domains = [""];
+        if (host && host !== "localhost" && !/^\d+\.\d+\.\d+\.\d+$/.test(host)) {
+          domains.push(host, "." + host);
+          if (hostParts.length > 2) {
+            var rootDomain = hostParts.slice(-2).join(".");
+            domains.push(rootDomain, "." + rootDomain);
+          }
+        }
+        var paths = ["/", window.location.pathname || "/"];
+        for (var i = 0; i < rawCookies.length; i++) {
+          var eq = rawCookies[i].indexOf("=");
+          var name = (eq > -1 ? rawCookies[i].slice(0, eq) : rawCookies[i]).trim();
+          if (!name) continue;
+          for (var d = 0; d < domains.length; d++) {
+            for (var p = 0; p < paths.length; p++) {
+              var domAttr = domains[d] ? "; domain=" + domains[d] : "";
+              document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; max-age=0; path=" + paths[p] + domAttr + "; SameSite=Lax";
+            }
+          }
+        }
+        document.cookie = CK_KEY + "=" + encodeURIComponent(RELEASE) + "; path=/; max-age=31536000; SameSite=Lax";
+      } catch (e) {}
+      try { localStorage.setItem(LS_KEY, RELEASE); } catch (e) {}
+
+      // 2. Bersihkan Cache Storage & Service Worker lama agar PDF & aset terbaru langsung dimuat
+      var alreadyReloaded = false;
+      try { alreadyReloaded = sessionStorage.getItem(SS_KEY) === RELEASE; } catch (e) {}
+      var tasks = [];
+      var needsReload = false;
+      if ("caches" in window && window.caches && typeof window.caches.keys === "function") {
+        tasks.push(
+          window.caches.keys().then(function (keys) {
+            if (keys && keys.length > 0) needsReload = true;
+            return Promise.all(keys.map(function (k) { return window.caches.delete(k); }));
+          }).catch(function () {})
+        );
+      }
+      if ("serviceWorker" in navigator && navigator.serviceWorker && typeof navigator.serviceWorker.getRegistrations === "function") {
+        tasks.push(
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            if (regs && regs.length > 0 && navigator.serviceWorker.controller) needsReload = true;
+            return Promise.all(regs.map(function (r) { return r.unregister(); }));
+          }).catch(function () {})
+        );
+      }
+      if (tasks.length > 0) {
+        Promise.all(tasks).then(function () {
+          if (needsReload && !alreadyReloaded) {
+            try { sessionStorage.setItem(SS_KEY, RELEASE); } catch (e) {}
+            window.location.reload();
+          }
+        });
+      }
+    })();
+  </script>
   <title>ADRIAN • Editing Audio &amp; Video Portal</title>
   <meta name="description" content="Portal pembelajaran Editing Audio &amp; Video (Adobe Premiere Pro) untuk siswa XI DKV SMK Bina Bangsa." />
   <meta name="theme-color" content="#0a0f1d" />
@@ -14,12 +86,12 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=bb2" />
   <link rel="icon" href="/favicon.ico?v=bb2" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=bb2" />
-  <script defer src="/assets/kuis-materi.js?v=20261126c"></script>
-  <script type="module" crossorigin src="/assets/index-D0mw0hQR.js?v=20261207b"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DDim2LYX.css?v=20261126c">
-  <link rel="stylesheet" href="/assets/lusion-experience.css?v=20261126c" />
-  <link rel="stylesheet" href="/assets/pwa-mobile.css" />
-  <script defer src="/assets/pwa-shell.js?v=bb2"></script>
+  <script defer src="/assets/kuis-materi.js?v=20261207c"></script>
+  <script type="module" crossorigin src="/assets/index-D0mw0hQR.js?v=20261207c"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DDim2LYX.css?v=20261207c">
+  <link rel="stylesheet" href="/assets/lusion-experience.css?v=20261207c" />
+  <link rel="stylesheet" href="/assets/pwa-mobile.css?v=20261207c" />
+  <script defer src="/assets/pwa-shell.js?v=20261207c"></script>
 </head>
 <body class="index-mobile-locked">
   <!-- Watercolor Ink Fluid Trail Canvas (Lusion White Canvas) -->

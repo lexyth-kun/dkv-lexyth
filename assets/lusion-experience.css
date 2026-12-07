@@ -47,30 +47,30 @@ body {
 }
 
 /* ============================================================================
- * PART 0: AMC-PARITY ARROW-FREE CUSTOM CURSOR & OIL-ON-WATER TRAIL
+ * PART 0: NATIVE DESKTOP CURSOR + OIL-ON-WATER FLUID RIBBON TRAIL
  * ============================================================================ */
-@media (hover: hover) and (pointer: fine) {
-  html.has-custom-cursor,
-  html.has-custom-cursor body,
-  html.has-custom-cursor a,
-  html.has-custom-cursor button,
-  html.has-custom-cursor summary,
-  html.has-custom-cursor select,
-  html.has-custom-cursor label,
-  html.has-custom-cursor [role="button"],
-  html.has-custom-cursor [role="tab"],
-  html.has-custom-cursor .dkv-about-hero,
-  html.has-custom-cursor .dkv-about-cta {
-    cursor: none !important;
-  }
+html,
+body {
+  cursor: auto;
+}
 
-  html.has-custom-cursor input[type="text"],
-  html.has-custom-cursor input[type="tel"],
-  html.has-custom-cursor input[type="email"],
-  html.has-custom-cursor input[type="search"],
-  html.has-custom-cursor textarea {
-    cursor: text !important;
-  }
+a,
+button,
+summary,
+select,
+[role="button"],
+[role="tab"],
+[data-cursor="hover"],
+[data-cursor="view"] {
+  cursor: pointer;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="search"],
+textarea {
+  cursor: text;
 }
 
 .dkv-oil-trail-canvas {
@@ -81,78 +81,14 @@ body {
 }
 
 #dkv-cursor-dot,
-#dkv-cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  border-radius: 9999px;
-  z-index: 9998;
-  opacity: 0;
-  will-change: transform;
-  transition: opacity 0.2s ease;
-}
-
-#dkv-cursor-dot {
-  width: 9px;
-  height: 9px;
-  margin: -4.5px 0 0 -4.5px;
-  background: radial-gradient(circle at 35% 35%, #e0f2fe 0%, #38bdf8 55%, #0284c7 100%);
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.72);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-#dkv-cursor-dot.is-view-hover {
-  opacity: 0 !important;
-}
-
-#dkv-cursor-ring {
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
-  border: 1.5px solid rgba(56, 189, 248, 0.68);
-  box-shadow: 0 0 18px rgba(125, 211, 252, 0.3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition:
-    opacity 0.2s ease,
-    width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    margin 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.3s ease,
-    border-color 0.3s ease;
-}
-
-#dkv-cursor-label {
-  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  color: #082f49;
-  opacity: 0;
-  transform: scale(0.75);
-  transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-#dkv-cursor-ring.is-view-hover {
-  width: 72px;
-  height: 72px;
-  margin: -36px 0 0 -36px;
-  background: rgba(56, 189, 248, 0.94);
-  border-color: #ffffff;
-  box-shadow: 0 12px 32px rgba(2, 132, 199, 0.36);
-}
-
-#dkv-cursor-ring.is-view-hover #dkv-cursor-label {
-  opacity: 1;
-  transform: scale(1);
+#dkv-cursor-ring,
+.custom-cursor-dot,
+.custom-cursor-ring {
+  display: none !important;
 }
 
 @media (hover: none), (pointer: coarse) {
-  .dkv-oil-trail-canvas,
-  #dkv-cursor-dot,
-  #dkv-cursor-ring {
+  .dkv-oil-trail-canvas {
     display: none !important;
   }
 }

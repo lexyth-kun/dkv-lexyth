@@ -64,35 +64,17 @@ function stepFluidTrailDrops(drops, dt = 1) {
 }
 
 export function mountLusionFluidCursor(trailCanvas) {
+  // Always keep native OS desktop cursor visible (never hide cursor with has-custom-cursor)
+  document.documentElement.classList.remove("has-custom-cursor");
+  const legacyDot = document.getElementById("dkv-cursor-dot");
+  const legacyRing = document.getElementById("dkv-cursor-ring");
+  if (legacyDot) legacyDot.remove();
+  if (legacyRing) legacyRing.remove();
+
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (reduced || !finePointer) {
     return { destroy() {} };
-  }
-
-  // Hide default OS arrow cursor cleanly on fine-pointer desktop (matching amc.web.id)
-  document.documentElement.classList.add("has-custom-cursor");
-
-  // Reuse or create sleek AMC-style glowing sky-blue cursor dot + spring ring
-  let dot = document.getElementById("dkv-cursor-dot");
-  let ring = document.getElementById("dkv-cursor-ring");
-  let label = document.getElementById("dkv-cursor-label");
-
-  if (!dot) {
-    dot = document.createElement("div");
-    dot.id = "dkv-cursor-dot";
-    dot.setAttribute("aria-hidden", "true");
-    document.body.appendChild(dot);
-  }
-  if (!ring) {
-    ring = document.createElement("div");
-    ring.id = "dkv-cursor-ring";
-    ring.setAttribute("aria-hidden", "true");
-    label = document.createElement("span");
-    label.id = "dkv-cursor-label";
-    label.textContent = "BUKA";
-    ring.appendChild(label);
-    document.body.appendChild(ring);
   }
 
   const canvas = trailCanvas || document.getElementById("watercolorCanvas");
@@ -137,9 +119,6 @@ export function mountLusionFluidCursor(trailCanvas) {
     drops = stepFluidTrailDrops(drops, dt);
     ctx.clearRect(0, 0, trailW, trailH);
 
-    // Single seamless closed liquid oil-on-water ribbon polygon:
-    // Pure white translucent core + ONLY continuous outer silhouette carries
-    // soft light-blue caustic shadow and refractive oil-on-water contour outline.
     const n = drops.length;
     if (n >= 3) {
       const leftX = new Float32Array(n);
@@ -192,7 +171,6 @@ export function mountLusionFluidCursor(trailCanvas) {
       }
       ctx.closePath();
 
-      // 1. Pure white clear-water interior + soft light-blue outer shadow ONLY
       ctx.shadowColor = colors.shadowBlue;
       ctx.shadowBlur = 16;
       ctx.shadowOffsetX = 2;
@@ -200,7 +178,6 @@ export function mountLusionFluidCursor(trailCanvas) {
       ctx.fillStyle = `rgba(255, 255, 255, ${(avgLife * 0.88).toFixed(3)})`;
       ctx.fill();
 
-      // 2. Crisp continuous refractive light-blue oil-on-water contour outline
       ctx.shadowBlur = 0;
       ctx.shadowOffsetX = 0;
       ctx.shadowOffsetY = 0;
@@ -232,30 +209,19 @@ export function mountLusionFluidCursor(trailCanvas) {
     trailRafId = requestAnimationFrame(renderTrail);
   };
 
-  let mx = -100;
-  let my = -100;
   let prevMx = -100;
   let prevMy = -100;
-  let rx = -100;
-  let ry = -100;
-  let scale = 1;
-  let targetScale = 1;
   let active = false;
-  let cursorRafId = 0;
 
   const onPointerMove = (e) => {
-    if (e.pointerType && e.pointerType !== "mouse") return;
+    if (e.pointerType && e.pointerType === "touch") return;
     const nextX = e.clientX;
     const nextY = e.clientY;
 
     if (!active) {
       active = true;
-      mx = prevMx = rx = nextX;
-      my = prevMy = ry = nextY;
-      if (!hoveringInput) {
-        dot.style.opacity = "1";
-        ring.style.opacity = "1";
-      }
+      prevMx = nextX;
+      prevMy = nextY;
       return;
     }
 
@@ -267,8 +233,6 @@ export function mountLusionFluidCursor(trailCanvas) {
       drops = [];
       prevMx = nextX;
       prevMy = nextY;
-      mx = nextX;
-      my = nextY;
       return;
     }
 
@@ -299,89 +263,30 @@ export function mountLusionFluidCursor(trailCanvas) {
 
     prevMx = nextX;
     prevMy = nextY;
-    mx = nextX;
-    my = nextY;
   };
 
   const onMouseOver = (e) => {
     const target = e.target;
     if (!target || !target.closest) return;
     hoveringInput = Boolean(target.closest("input, textarea, select"));
-    if (hoveringInput) {
-      dot.style.opacity = "0";
-      ring.style.opacity = "0";
-      return;
-    }
-    if (active) {
-      dot.style.opacity = "1";
-      ring.style.opacity = "1";
-    }
-    const viewEl = Boolean(target.closest('[data-cursor="view"], .syllabus-card, .dkv-space-node'));
-    const interactive = Boolean(target.closest('a, button, [role="button"], [role="tab"], [data-cursor="hover"]'));
-    ring.classList.toggle("is-view-hover", viewEl);
-    dot.classList.toggle("is-view-hover", viewEl);
-    if (label) {
-      label.textContent = target.closest(".dkv-space-node") ? "MODUL" : "EXPLORE";
-    }
-    targetScale = viewEl ? 1.04 : interactive ? 1.5 : 1;
   };
 
   const onMouseOut = (e) => {
     if (!e.relatedTarget) {
-      dot.style.opacity = "0";
-      ring.style.opacity = "0";
-      ring.classList.remove("is-view-hover");
-      dot.classList.remove("is-view-hover");
       active = false;
     }
   };
 
-  let cursorLoopRunning = false;
-
-  const ensureCursorLoop = () => {
-    if (cursorLoopRunning || destroyed) return;
-    cursorLoopRunning = true;
-    cursorRafId = requestAnimationFrame(cursorLoop);
-  };
-
-  const cursorLoop = () => {
-    if (destroyed || !active) {
-      cursorLoopRunning = false;
-      cursorRafId = 0;
-      return;
-    }
-    rx += (mx - rx) * 0.18;
-    ry += (my - ry) * 0.18;
-    scale += (targetScale - scale) * 0.18;
-    dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-    ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-    if (Math.hypot(mx - rx, my - ry) > 0.25 || Math.abs(targetScale - scale) > 0.005) {
-      cursorRafId = requestAnimationFrame(cursorLoop);
-    } else {
-      cursorLoopRunning = false;
-      cursorRafId = 0;
-    }
-  };
-
-  window.addEventListener(
-    "pointermove",
-    (e) => {
-      onPointerMove(e);
-      if (active) ensureCursorLoop();
-    },
-    { passive: true }
-  );
-  document.addEventListener("mouseover", (e) => {
-    onMouseOver(e);
-    if (active) ensureCursorLoop();
-  });
+  window.addEventListener("pointermove", onPointerMove, { passive: true });
+  document.addEventListener("mouseover", onMouseOver);
   window.addEventListener("mouseout", onMouseOut);
 
   return {
     destroy() {
       destroyed = true;
-      cancelAnimationFrame(cursorRafId);
       cancelAnimationFrame(trailRafId);
+      window.removeEventListener("pointermove", onPointerMove);
+      document.removeEventListener("mouseover", onMouseOver);
       window.removeEventListener("mouseout", onMouseOut);
       window.removeEventListener("resize", resizeTrail);
       document.documentElement.classList.remove("has-custom-cursor");
