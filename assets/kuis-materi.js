@@ -14,59 +14,59 @@
     "pr-01": {
       id: "pr-01",
       subject: "Premiere Pro • Minggu 01",
-      title: "Pra-Produksi Iklan Produk TVC & Storyboard",
+      title: "Pra-Produksi Iklan Produk TVC & Storyboard 6 Frame",
       mcq: [
         {
           id: "q1",
-          question: "Urutan langkah pra-produksi iklan produk yang tepat sebelum mulai syuting adalah...",
+          question: "Urutan fondasi dan langkah pra-produksi iklan produk TVC yang tepat sebelum mulai syuting adalah...",
           options: [
             "Render video -> Color grading -> Membuat storyboard",
-            "Menentukan ide & masalah harian -> Menyusun Naskah 2 Kolom -> Membuat Storyboard 9 Frame",
+            "Menentukan Ide, Tema & Konsep -> Menyusun Storyline & Naskah Monolog -> Membuat Storyboard 6 Frame",
             "Menambahkan musik latar -> Merekam Voice Over -> Memilih produk",
             "Menghapus Green Screen -> Memotong klip -> Menulis naskah"
           ],
           answer: 1,
-          explanation: "Pra-produksi selalu dimulai dari ide/masalah produk, dituangkan ke Naskah 2 Kolom (Visual & Audio), lalu divisualkan ke dalam Storyboard 9 Frame sebelum syuting."
+          explanation: "Pra-produksi (70% penentu kesuksesan iklan) dimulai dari fondasi Ide, Tema, dan Konsep, dilanjutkan Storyline & Naskah Monolog, lalu dituangkan ke dalam Storyboard 6 Frame sebelum syuting."
         },
         {
           id: "q2",
-          question: "Pada format Naskah 2 Kolom untuk iklan produk/ILM, pembagian isi kolom kiri dan kanan adalah...",
+          question: "Ciri utama Konsep Eksekusi TVC Monolog (16:9) pada materi Pertemuan 1 adalah...",
           options: [
-            "Kolom kiri untuk daftar alat kamera, kolom kanan untuk jadwal syuting",
-            "Kolom kiri untuk anggaran biaya, kolom kanan untuk nama pemeran",
-            "Kolom kiri untuk detail visual & ukuran shot, kolom kanan untuk teks Voice Over / audio",
-            "Kolom kiri untuk nama software, kolom kanan untuk resolusi ekspor"
+            "Selfie Talk langsung menyapa kamera dengan promosi hard-selling kaku",
+            "Slice of Life, Voice Over Monolog (suara hati di balik gambar), dan Detail Produk Tajam (CU/ECU)",
+            "Rekaman asal goyang tanpa merencanakan sudut kamera",
+            "Video vertikal 9:16 tanpa suara narasi dan tanpa produk"
           ],
-          answer: 2,
-          explanation: "Naskah 2 Kolom memisahkan keterangan gambar/adegan (Visual) di kiri dan narasi/dialog/SFX (Audio) di kanan agar sinkron saat produksi."
+          answer: 1,
+          explanation: "Konsep TVC Monolog 16:9 memadukan Slice of Life (potongan aktivitas keseharian sinematik), Voice Over Monolog, dan Detail Produk Tajam (CU/ECU)—bukan Selfie Talk, bukan Hard-Selling, dan bukan Asal Rekam."
         },
         {
           id: "q3",
-          question: "Ukuran shot yang paling tepat untuk menonjolkan detail tekstur, embun, atau kemasan produk secara sangat dekat adalah...",
+          question: "Dari 5 ukuran shot kamera (WS, MS, MCU, CU, ECU), ukuran shot yang paling tepat untuk menyorot detail sangat dekat seperti tekstur atau tutup kemasan produk saat dibuka adalah...",
           options: [
             "WS (Wide Shot)",
             "MS (Medium Shot)",
-            "ECU (Extreme Close Up)",
-            "ELS (Extreme Long Shot)"
+            "MCU (Medium Close-Up)",
+            "ECU (Extreme Close-Up)"
           ],
-          answer: 2,
-          explanation: "Extreme Close Up (ECU) memfokuskan kamera sangat dekat pada detail kecil produk sehingga terlihat tajam dan menggugah."
+          answer: 3,
+          explanation: "Extreme Close-Up (ECU) menyorot detail kecil dari jarak sangat dekat (mata, tekstur, atau tutup kemasan produk saat dibuka) sehingga visual produk terlihat tajam."
         }
       ],
       essay: [
         {
           id: "e1",
-          question: "Jelaskan secara singkat perbedaan fungsi antara Wide Shot (WS) dan Close Up / Extreme Close Up (CU/ECU) pada Storyboard iklan produk!",
+          question: "Jelaskan secara singkat perbedaan fungsi antara Wide Shot (WS) dan Close-Up / Extreme Close-Up (CU/ECU) pada Storyboard iklan produk!",
           placeholder: "Tulis jawaban singkatmu di sini...",
-          keywords: ["lokasi", "suasana", "keseluruhan", "detail", "produk", "dekat", "ekspresi", "fokus"],
-          sampleAnswer: "Wide Shot (WS) berfungsi memperlihatkan lokasi dan suasana keseluruhan adegan, sedangkan Close Up / Extreme Close Up (CU/ECU) berfungsi memfokuskan perhatian penonton pada ekspresi atau detail produk secara dekat."
+          keywords: ["lokasi", "suasana", "keseluruhan", "detail", "produk", "dekat", "ekspresi", "fokus", "kepala", "kaki"],
+          sampleAnswer: "Wide Shot (WS) memperlihatkan subjek utuh dari kepala sampai kaki beserta lingkungan luas untuk membangun suasana lokasi, sedangkan Close-Up / Extreme Close-Up (CU/ECU) menyorot ekspresi wajah atau detail kecil produk dari jarak sangat dekat agar tegas dan tajam."
         },
         {
           id: "e2",
-          question: "Mengapa pembuatan Storyboard (9 Frame) penting dilakukan sebelum memulai syuting?",
+          question: "Mengapa pembuatan Storyboard (6 Frame) penting dilakukan sebelum memulai syuting di lapangan?",
           placeholder: "Tulis jawaban singkatmu di sini...",
-          keywords: ["panduan", "visual", "urutan", "adegan", "shot", "terarah", "hemat", "waktu", "terlewat"],
-          sampleAnswer: "Storyboard menjadi panduan visual urutan adegan, ukuran shot, dan alur cerita sehingga proses syuting lebih terarah, hemat waktu, dan tidak ada adegan penting yang terlewat."
+          keywords: ["panduan", "visual", "urutan", "adegan", "shot", "visi", "terarah", "hemat", "waktu", "terlewat"],
+          sampleAnswer: "Storyboard 6 Frame menjadi peta visual yang memandu urutan adegan serta sudut dan ukuran bidikan kamera saat syuting, menyamakan visi sutradara, kameramen, dan editor, serta menghemat waktu produksi agar syuting terarah dan tidak ada adegan yang terlewat."
         }
       ]
     },
@@ -74,23 +74,23 @@
     "pr-02": {
       id: "pr-02",
       subject: "Premiere Pro • Minggu 02",
-      title: "Foldering & Rough Cut Cepat (Q & W)",
+      title: "Rough Cut & Foldering (Anti Media Offline)",
       mcq: [
         {
           id: "q1",
-          question: "Tujuan utama menyiapkan 5 folder proyek (seperti 01_Footage, 02_Audio, dst.) sebelum mulai mengedit di Premiere Pro adalah...",
+          question: "Tujuan utama menyiapkan 1 Folder Induk di Drive Data D: berisi 5 subfolder (01. Footage, 02. Audio, 03. Graphics, 04. Project, 05. Export / Render) sebelum membuka Premiere Pro adalah...",
           options: [
             "Mempercepat kecepatan internet saat upload",
-            "Mencegah error 'Media Offline' dan menjaga seluruh file proyek rapi terstruktur",
+            "Mencegah error layar merah 'MEDIA OFFLINE' dan menjaga seluruh file proyek tetap rapi terstruktur",
             "Mengubah warna video secara otomatis",
             "Menambah durasi video menjadi lebih panjang"
           ],
           answer: 1,
-          explanation: "Menyatukan semua bahan dalam 5 folder terstruktur di satu folder induk mencegah file terpencar yang sering memicu error 'Media Offline'."
+          explanation: "File proyek Premiere (.prproj) hanya mencatat alamat lokasi file, bukan menyimpan isi videonya. Mengumpulkan semua bahan di 5 subfolder tetap pada Drive D: mencegah error 'MEDIA OFFLINE'."
         },
         {
           id: "q2",
-          question: "Tombol shortcut di Source Monitor untuk menandai titik mulai (In) dan titik akhir (Out) potongan video sebelum ditarik ke Timeline adalah...",
+          question: "Tombol shortcut di Source Monitor untuk menandai titik awal (Mark In) dan titik akhir (Mark Out) potongan klip sebelum dimasukkan ke Timeline adalah...",
           options: [
             "P dan S",
             "I dan O",
@@ -98,35 +98,35 @@
             "B dan N"
           ],
           answer: 1,
-          explanation: "Tombol I (Mark In) menandai awal klip yang dipilih dan O (Mark Out) menandai akhir klip pada Three-Point Editing di Source Monitor."
+          explanation: "Di Source Monitor, tombol I (Mark In) menandai titik awal bagian klip terbaik dan tombol O (Mark Out) menandai titik akhirnya."
         },
         {
           id: "q3",
-          question: "Fungsi tombol Q dan W (Ripple Trim) pada Timeline Premiere Pro adalah...",
+          question: "Fungsi tombol Q dan W pada Timeline Premiere Pro berdasarkan posisi Playhead (garis vertikal biru) adalah...",
           options: [
             "Memperbesar dan memperkecil ukuran tampilan klip",
-            "Q memotong sisi kiri Playhead dan merapatkan celah; W memotong sisi kanan Playhead dan merapatkan celah",
+            "Q memotong sisi kiri Playhead + rapat otomatis; W memotong sisi kanan Playhead + rapat otomatis",
             "Menghapus seluruh audio pada track A1",
             "Menyimpan dan menutup proyek Premiere Pro"
           ],
           answer: 1,
-          explanation: "Q melakukan Ripple Trim Previous Edit to Playhead (potong kiri + rapatkan) dan W melakukan Ripple Trim Next Edit to Playhead (potong kanan + rapatkan)."
+          explanation: "Q (Buang Kiri + Rapat Otomatis) memangkas dari titik edit sebelumnya hingga Playhead dan langsung menutup celah, sedangkan W (Buang Kanan + Rapat Otomatis) memangkas dari Playhead hingga titik edit berikutnya dan langsung merapatkan celah."
         }
       ],
       essay: [
         {
           id: "e1",
-          question: "Apa penyebab munculnya pesan error 'Media Offline' di Premiere Pro dan bagaimana cara mencegahnya?",
+          question: "Apa penyebab munculnya layar merah 'MEDIA OFFLINE' di Premiere Pro dan bagaimana cara mencegahnya?",
           placeholder: "Tulis jawaban singkatmu di sini...",
-          keywords: ["pindah", "dipindah", "hapus", "dihapus", "ubah nama", "rename", "folder", "rapi", "satu folder"],
-          sampleAnswer: "Error 'Media Offline' muncul karena file video/audio mentah dipindahkan, dihapus, atau diubah nama foldernya setelah diimpor. Cara mencegahnya adalah mengumpulkan semua aset ke dalam 1 folder induk proyek yang rapi sejak awal dan tidak memindahkannya lagi."
+          keywords: ["alamat", "pindah", "dipindah", "flashdisk", "cabut", "hapus", "folder", "drive", "d:", "induk"],
+          sampleAnswer: "File proyek (.prproj) tidak menyimpan isi video melainkan hanya mencatat alamat lokasi file. Jika video dipindahkan dari folder Downloads, diubah namanya, atau flashdisk dicabut, muncullah 'MEDIA OFFLINE'. Pencegahannya adalah mengumpulkan seluruh bahan ke 1 Folder Induk tetap (dengan 5 subfolder) di Drive Data D: sebelum membuka Premiere Pro."
         },
         {
           id: "e2",
-          question: "Jelaskan perbedaan hasil saat memotong klip di Timeline memakai tombol Q dibanding tombol W!",
+          question: "Jelaskan perbedaan fungsi tombol Q, W, dan Shift + Delete saat merapikan potongan klip di Timeline!",
           placeholder: "Tulis jawaban singkatmu di sini...",
-          keywords: ["kiri", "kanan", "awal", "akhir", "playhead", "celah", "rapat", "kosong"],
-          sampleAnswer: "Tombol Q memangkas bagian klip di sebelah kiri Playhead (awal klip hingga Playhead) lalu otomatis menutup celah kosong, sedangkan tombol W memangkas bagian di sebelah kanan Playhead (dari Playhead hingga akhir klip) lalu langsung merapatkan celahnya."
+          keywords: ["kiri", "kanan", "playhead", "celah", "rapat", "black", "kosong", "ripple"],
+          sampleAnswer: "Tombol Q memangkas bagian klip di kiri Playhead lalu otomatis merapatkan celah, tombol W memangkas bagian klip di kanan Playhead lalu otomatis merapatkan celah, sedangkan Shift + Delete (Ripple Delete) digunakan untuk menghapus celah kosong / black frame agar klip di belakangnya ikut merapat."
         }
       ]
     },
@@ -134,59 +134,59 @@
     "pr-03": {
       id: "pr-03",
       subject: "Premiere Pro • Minggu 03",
-      title: "Audio DeNoise & Audio Ducking",
+      title: "Tata Suara: Audio Denoise & Ducking",
       mcq: [
         {
           id: "q1",
-          question: "Efek audio bawaan Premiere Pro yang dipakai untuk mengurangi suara desis kipas, AC, atau noise ruangan pada rekaman Voice Over adalah...",
+          question: "Batas persentase Amount yang ideal saat memasang efek DeNoise pada Track A1 agar desis kipas/AC hilang namun suara manusia tetap alami adalah...",
           options: [
-            "Ultra Key",
-            "DeNoise",
-            "Gaussian Blur",
-            "Lumetri Color"
+            "0% – 5%",
+            "20% – 35%",
+            "80% – 100%",
+            "150% – 200%"
           ],
           answer: 1,
-          explanation: "Efek DeNoise pada panel Effects dirancang khusus untuk meredam kebisingan latar (desis kipas/ruangan) pada rekaman vokal."
+          explanation: "Nilai DeNoise 20%–35% menghilangkan suara kipas/AC sambil menjaga suara manusia tetap hangat & natural. Memasang 80%–100% memakan frekuensi vokal sehingga terdengar seperti suara robot di dalam air."
         },
         {
           id: "q2",
-          question: "Apa yang dimaksud dengan teknik Audio Ducking dalam editing video ILM atau berita?",
+          question: "Apa yang dimaksud dengan teknik Audio Ducking menggunakan pola 4 titik keyframe (trapesium terbalik) di Track A3?",
           options: [
-            "Menghapus seluruh musik latar agar video menjadi hening",
-            "Mempercepat tempo suara narator hingga 2 kali lipat",
-            "Mengecilkan volume musik latar secara halus saat narator berbicara agar suara vokal tetap jelas",
-            "Menyamakan warna video dengan irama musik"
+            "Menghapus seluruh musik latar agar video menjadi hening total",
+            "Menaikkan volume musik latar ke 0 dB agar lebih keras dari narator",
+            "Menurunkan volume musik latar secara melandai ke -24 dB saat narator bicara dan menaikkannya lagi ke -12 dB saat jeda",
+            "Menggabungkan vokal, efek suara, dan musik ke dalam 1 track A1"
           ],
           answer: 2,
-          explanation: "Audio Ducking menurunkan volume musik latar (sekitar -24 dB) saat suara narator masuk, lalu menaikkannya kembali saat jeda agar pesan narator terdengar jernih."
+          explanation: "Pola 4 titik keyframe (memakai Pen Tool P atau Ctrl+Klik) membuat volume BGM turun perlahan 0,5 detik sebelum narator bicara menuju -24 dB, lalu naik halus kembali ke -12 dB saat jeda agar tidak kaget anjlok."
         },
         {
           id: "q3",
-          question: "Susunan pemisahan 3 jalur audio (Track) yang rapi pada Timeline Premiere Pro adalah...",
+          question: "Susunan disiplin pemisahan 3 jalur audio (A1, A2, A3) dan target volumenya yang benar di Timeline Premiere Pro adalah...",
           options: [
-            "A1 Vokal/Voice Over, A2 SFX (Efek Suara), A3 Musik Latar",
-            "Semua suara digabung menumpuk di A1",
-            "A1 Video Utama, A2 Teks Judul, A3 Gambar",
-            "A1 Musik Latar penuh 0 dB, A2 tanpa suara, A3 dihapus"
+            "A1 Vokal Utama (-6 dB s.d. -3 dB), A2 Efek Suara (-12 dB s.d. -18 dB), A3 Musik Latar (-24 dB bicara / -12 dB jeda)",
+            "Semua suara digabung menumpuk di Track A1 pada 0 dB",
+            "A1 Musik Latar penuh 0 dB, A2 Vokal Utama -24 dB, A3 kosong",
+            "A1 Video Utama, A2 Teks Judul, A3 Gambar"
           ],
           answer: 0,
-          explanation: "Memisahkan A1 untuk Vokal/VO, A2 untuk SFX, dan A3 untuk Musik Latar memudahkan pengaturan Audio Gain, DeNoise, dan Audio Ducking."
+          explanation: "Track A1 khusus Vokal Utama (Lampu Kuning Ideal -6 s.d. -3 dB dengan Audio Gain tombol G), Track A2 Efek Suara (-12 s.d. -18 dB), dan Track A3 Musik Latar (-24 dB saat bicara, -12 dB saat jeda)."
         }
       ],
       essay: [
         {
           id: "e1",
-          question: "Mengapa rekaman suara narator (Voice Over) dan musik latar sebaiknya ditaruh di track audio yang terpisah?",
+          question: "Mengapa suara vokal (A1), efek suara (A2), dan musik latar (A3) wajib dipisahkan track-nya, dan apa arti lampu merah (0 dB) pada Audio Meter?",
           placeholder: "Tulis jawaban singkatmu di sini...",
-          keywords: ["volume", "independen", "terpisah", "denoise", "ducking", "mengatur", "tidak mengganggu", "jelas"],
-          sampleAnswer: "Agar pengaturan volume, pemberian efek DeNoise pada vokal, dan keyframe Audio Ducking pada musik dapat diatur secara terpisah tanpa saling mengganggu."
+          keywords: ["pisah", "volume", "denoise", "ducking", "merah", "clipping", "pecah", "sember", "turunkan", "kuning"],
+          sampleAnswer: "Memisahkan A1–A2–A3 memudahkan pengaturan volume, Audio Gain (-6 dB), DeNoise pada vokal, dan Ducking pada musik tanpa saling mengganggu. Lampu merah (0 dB ke atas) pada Audio Meter menandakan CLIPPING (suara pecah/sember) sehingga volumenya wajib diturunkan ke zona kuning ideal (-6 s.d. -3 dB)."
         },
         {
           id: "e2",
-          question: "Bagaimana langkah singkat menurunkan volume musik latar secara halus saat narator mulai berbicara?",
+          question: "Bagaimana langkah membuat kurva trapesium Audio Ducking di Track A3 dan mengapa harus memakai 4 titik keyframe (bukan 2 titik)?",
           placeholder: "Tulis jawaban singkatmu di sini...",
-          keywords: ["keyframe", "garis", "volume", "a3", "turun", "kecil", "db", "ctrl", "pen"],
-          sampleAnswer: "Lebarkan track musik (A3) hingga garis volume terlihat, tambahkan keyframe tepat sebelum dan saat narator mulai bicara (dengan Ctrl+klik atau Pen Tool), lalu turunkan garis volume musik sekitar -24 dB selama narator berbicara."
+          keywords: ["pen", "ctrl", "4 titik", "trapesium", "garis", "a3", "-24", "halus", "perlahan", "kaget", "melandai"],
+          sampleAnswer: "Lebarkan Track A3 hingga garis volume terlihat, pakai Pen Tool (P) atau Ctrl+Klik untuk membuat 4 titik keyframe (2 titik sebelum bicara mulai 0,5 detik sebelumnya dan 2 titik setelah selesai bicara), lalu tarik garis antara titik 2 dan 3 turun ke -24 dB. Empat titik dipakai agar penurunan dan kenaikan musik berjalan perlahan lembut, tidak kaget anjlok."
         }
       ]
     },
@@ -194,59 +194,59 @@
     "pr-04": {
       id: "pr-04",
       subject: "Premiere Pro • Minggu 04",
-      title: "Elemen Grafis Berita (Lower Third & Running Text)",
+      title: "Grafis Siaran: Lower Third & Running Text",
       mcq: [
         {
           id: "q1",
-          question: "Fungsi mengaktifkan Safe Margins (Title Safe) di layar Program Monitor sebelum menempatkan teks berita adalah...",
+          question: "Fungsi mengaktifkan Safe Margins (Action Safe 90% & Title Safe 80%) di Program Monitor sebelum menempatkan teks berita adalah...",
           options: [
-            "Mengubah font teks menjadi miring",
-            "Memastikan teks dan grafis berada di area aman agar tidak terpotong di layar TV maupun HP",
+            "Menambahkan garis bingkai permanen ke dalam file video hasil ekspor MP4",
+            "Memandu penempatan teks, Lower Third, dan Running Text di area aman agar tidak terpotong di TV maupun HP",
             "Menghapus latar belakang hijau pada video",
-            "Menambah efek suara otomatis pada teks"
+            "Mengubah font teks menjadi font sambung secara otomatis"
           ],
           answer: 1,
-          explanation: "Safe Margins memberi panduan garis batas aman (Title Safe 80%) sehingga teks Lower Third atau judul tidak terpotong di berbagai rasio layar."
+          explanation: "Safe Margins memberi panduan Action Safe (90%) dan Title Safe (80%) agar teks berita tetap terbaca utuh di TV maupun HP, serta hanya tampil saat mengedit (bersih saat diekspor ke MP4)."
         },
         {
           id: "q2",
-          question: "Panel di Premiere Pro yang digunakan untuk membuat bentuk kotak (Rectangle), Lower Third, dan teks grafis adalah...",
+          question: "Apa 3 elemen grafis berita utama yang dipasang pada Track V4 melalui Essential Graphics / Type Tool (T) di Pertemuan 4?",
           options: [
-            "Audio Track Mixer",
-            "Essential Graphics",
-            "Media Browser",
-            "Lumetri Scopes"
+            "Green Screen, Color Wheel, dan Waveform",
+            "Teks Fakta Isu, Lower Third (Identitas), dan Running Text",
+            "DeNoise, Audio Gain, dan Ripple Trim",
+            "Watermark, Crop, dan Gaussian Blur"
           ],
           answer: 1,
-          explanation: "Essential Graphics menyediakan layer Rectangle, Text, penataan posisi, serta animasi grafis berita secara rapi dalam satu klip."
+          explanation: "Tiga elemen grafis berita yang dirancang pada Pertemuan 4 adalah: (1) Teks Fakta Isu, (2) Lower Third (Identitas narasumber/presenter), dan (3) Running Text di bagian terbawah layar."
         },
         {
           id: "q3",
-          question: "Elemen grafis berita yang berfungsi menampilkan nama & jabatan narasumber di sepertiga bagian bawah layar disebut...",
+          question: "Durasi ideal kemunculan Lower Third dan pilihan font yang tepat sesuai Do's & Don'ts grafis siaran adalah...",
           options: [
-            "Watermark",
-            "Lower Third",
-            "Color Wheel",
-            "Timecode"
+            "Tampil 1 detik memakai font Brush Script tipis warna putih polos",
+            "Tampil 4–7 detik memakai font Sans-Serif tebal & tegas (Montserrat, Inter, Roboto, Arial Bold) dengan kontras tinggi",
+            "Tampil 30 detik penuh menutupi wajah narasumber",
+            "Tampil 2 detik mepet ke pinggir layar tanpa kotak latar"
           ],
           answer: 1,
-          explanation: "Lower Third adalah papan teks informasi (nama, peran/jabatan, atau judul segmen) yang ditempatkan di sepertiga bawah layar."
+          explanation: "Lower Third idealnya tampil 4–7 detik (cukup dibaca 2 kali) memakai font Sans-Serif tebal seperti Montserrat Bold / Inter / Arial Bold dengan kontras tinggi (kotak latar gelap/Drop Shadow) agar langsung terbaca jelas."
         }
       ],
       essay: [
         {
           id: "e1",
-          question: "Mengapa teks Lower Third sebaiknya diberi kotak latar belakang berwarna gelap atau kontras di belakang hurufnya?",
+          question: "Sebutkan 2 cara memunculkan Safe Margins di Program Monitor Premiere Pro dan jelaskan bedanya Action Safe (90%) dengan Title Safe (80%)!",
           placeholder: "Tulis jawaban singkatmu di sini...",
-          keywords: ["kontras", "terbaca", "jelas", "latar", "background", "terang", "bergerak"],
-          sampleAnswer: "Untuk meningkatkan kontras sehingga teks nama atau informasi tetap mudah terbaca dengan jelas meskipun latar belakang video di belakangnya terang atau terus bergerak."
+          keywords: ["button editor", "+", "settings", "wrench", "kunci pas", "action safe", "title safe", "90", "80", "teks", "ekspor"],
+          sampleAnswer: "Dua cara memunculkan Safe Margins: (1) Klik '+' (Button Editor) di pojok kanan bawah Program Monitor lalu tarik ikon Safe Margins dan klik hingga biru; (2) Klik ikon Settings (Wrench/kunci pas) lalu centang 'Safe Margins'. Action Safe (90%) adalah batas aman visual, sedangkan Title Safe (80%) adalah batas wajib teks dan grafis agar tidak terpotong (dan garis ini tidak ikut terekspor ke MP4)."
         },
         {
           id: "e2",
-          question: "Apa perbedaan fungsi antara Lower Third dan Running Text pada tayangan berita televisi atau ILM?",
+          question: "Jelaskan aturan letak, hierarki teks, dan perbedaan fungsi antara Lower Third dan Running Text pada siaran berita!",
           placeholder: "Tulis jawaban singkatmu di sini...",
-          keywords: ["narasumber", "identitas", "nama", "berjalan", "horizontal", "bawah", "ringkasan", "informasi"],
-          sampleAnswer: "Lower Third menampilkan identitas narasumber atau topik segmen yang sedang tayang di area kiri/bawah layar, sedangkan Running Text adalah teks berjalan horizontal di bagian paling bawah untuk menampilkan ringkasan berita atau info tambahan."
+          keywords: ["sepertiga", "bawah", "kiri", "nama", "besar", "tebal", "jabatan", "kecil", "berjalan", "kanan", "horizontal", "ringkasan"],
+          sampleAnswer: "Lower Third diletakkan di sepertiga bawah kiri layar (dalam Safe Margins, tanpa menutupi wajah) selama 4–7 detik dengan Baris 1 lebih besar & tebal (NAMA LENGKAP KAPITAL 38–45 pt) dan Baris 2 lebih kecil (Jabatan/Lokasi 24–28 pt). Running Text diletakkan di baris terbawah layar bergerak horizontal dari kanan ke kiri untuk menampilkan ringkasan berita atau info tambahan."
         }
       ]
     },

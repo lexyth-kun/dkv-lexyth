@@ -107,7 +107,7 @@
       {
         "index": "02",
         "title": "Audio Denoise & Ducking",
-        "sublabel": "Essential Sound • Voice Over & BGM",
+        "sublabel": "Audio Gain -6 dB • DeNoise & Ducking",
         "description": "Menjernihkan rekaman narator dari noise ruangan dan menyeimbangkan volume musik latar secara presisi."
       },
       {
@@ -157,7 +157,7 @@
       {
         "code": "PAV • 01",
         "title": "Pra-Produksi & Storyboard Produk TVC",
-        "summary": "Merumuskan ide, tema emosi, naskah dua kolom, serta storyboard iklan produk rasio 16:9.",
+        "summary": "Merumuskan Ide, Tema, Konsep TVC Monolog 16:9, Storyline, Naskah Monolog, 5 Ukuran Shot, serta Storyboard 6 Frame.",
         "image": "/about/assets/materi-01.webp",
         "imageAlt": "Sampul materi Pra-Produksi dan Storyboard Produk TVC",
         "href": "/pav-pertemuan-1.html",
@@ -166,7 +166,7 @@
       {
         "code": "PAV • 03",
         "title": "Audio Denoise & Audio Ducking",
-        "summary": "Teknik menjernihkan voice over narator dan mengatur dinamika musik latar Iklan Layanan Masyarakat.",
+        "summary": "Pemisahan 3 jalur audio (A1–A3), Audio Gain -6 dB, DeNoise 20%–35%, dan kurva trapesium Ducking 4 titik.",
         "image": "/about/assets/materi-02.webp",
         "imageAlt": "Sampul materi Audio Denoise dan Audio Ducking",
         "href": "/pav-pertemuan-3.html",
@@ -175,7 +175,7 @@
       {
         "code": "PAV • 04",
         "title": "Elemen Grafis Berita (Lower Third & Running Text)",
-        "summary": "Merancang papan nama narasumber, teks fakta isu, dan running text berita profesional di Essential Graphics.",
+        "summary": "Merancang Teks Fakta Isu, Lower Third (Track V4), dan Running Text berita dalam batas Safe Margins di Essential Graphics.",
         "image": "/about/assets/materi-03.webp",
         "imageAlt": "Sampul materi Grafis Siaran Lower Third dan Running Text Pertemuan 4",
         "href": "/pav-pertemuan-4.html",
@@ -232,10 +232,10 @@
         "title": "EDITING",
         "subtitle": "Premiere Pro Workflow",
         "items": [
-          { "left": "Pra-Produksi & Naskah", "right": "TVC 16:9" },
-          { "left": "Manajemen Folder & Bins", "right": "Anti Offline" },
-          { "left": "Ripple Rough Cut", "right": "Shortcut Q/W" },
-          { "left": "Multi-Track B-Roll", "right": "Ultra Key" }
+          { "left": "Pra-Produksi & Storyboard", "right": "6 Frame 16:9" },
+          { "left": "Manajemen 5 Subfolder", "right": "Anti Offline" },
+          { "left": "Rough Cut & Ripple Trim", "right": "Shortcut I/O/Q/W" },
+          { "left": "Grafis Siaran Berita", "right": "Lower Third" }
         ]
       },
       {
@@ -243,8 +243,8 @@
         "title": "AUDIO & WARNA",
         "subtitle": "Finishing & Broadcast",
         "items": [
-          { "left": "Restorasi Voice Over", "right": "Denoise" },
-          { "left": "Keseimbangan BGM", "right": "Auto Ducking" },
+          { "left": "Restorasi Voice Over", "right": "DeNoise 20–35%" },
+          { "left": "Keseimbangan BGM", "right": "Ducking 4 Titik" },
           { "left": "Pewarnaan Emosi", "right": "Lumetri Color" },
           { "left": "Quality Control 5 Titik", "right": "Master H.264" }
         ]
