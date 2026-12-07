@@ -467,42 +467,6 @@ const SPACE_WORLDS = [
       { code: "M04", title: "Slogan Penutup CTA", meta: "Penutup Iklan Kuat", weekId: "pr-04" },
     ],
   },
-  {
-    index: 4,
-    code: "05",
-    shortLabel: "Chroma",
-    label: "Studio Green Screen & Visual B-Roll",
-    subtitle: "Konsep tumpukan multi-layer, hapus layar hijau bersih dengan Ultra Key, dan sisipkan B-Roll bukti.",
-    watermark: "CHROMA",
-    formation: "starburst",
-    bgHex: 0x082d52,
-    accentHex: 0x38bdf8,
-    ringSides: 5,
-    nodes: [
-      { code: "M05", title: "Tumpukan Multi-Layer", meta: "Konsep Kue Lapis Video", weekId: "pr-05" },
-      { code: "M05", title: "Ultra Key Hijau", meta: "Chroma Keying Bersih", weekId: "pr-05" },
-      { code: "M05", title: "Spill Suppression", meta: "Tepi Subjek Natural", weekId: "pr-05" },
-      { code: "M05", title: "Sisip Visual B-Roll", meta: "Konteks Cerita Kuat", weekId: "pr-05" },
-    ],
-  },
-  {
-    index: 5,
-    code: "06",
-    shortLabel: "Cinema",
-    label: "Color Grading & Master Export H.264",
-    subtitle: "Color correction lewat Adjustment Layer, pengecekan 5 titik QC, dan master export H.264.",
-    watermark: "CINEMA",
-    formation: "chevron",
-    bgHex: 0x051c36,
-    accentHex: 0xbae6fd,
-    ringSides: 4,
-    nodes: [
-      { code: "M06", title: "Color Correction", meta: "Lumetri Basic & Curves", weekId: "pr-06" },
-      { code: "M06", title: "Adjustment Layer", meta: "Look Grading Konsisten", weekId: "pr-06" },
-      { code: "M06", title: "5 Titik Quality Control", meta: "Cek Audio, Warna & Cut", weekId: "pr-06" },
-      { code: "M06", title: "Master Export H.264", meta: "Ctrl + M Siap Tayang", weekId: "pr-06" },
-    ],
-  },
 ];
 
 function computeSpacePhaseState(rawProgress) {
@@ -927,8 +891,10 @@ function createLusionSpaceRenderer(canvas, T) {
     const portalCount = 48;
     for (let i = 0; i < portalCount; i++) {
       const z = 14 - i * 2.35;
-      const zoneIdx =
-        z > -16 ? 0 : z > -30 ? 1 : z > -44 ? 2 : z > -58 ? 3 : z > -72 ? 4 : 5;
+      const zoneIdx = Math.min(
+        SPACE_WORLDS.length - 1,
+        Math.floor((i / portalCount) * SPACE_WORLDS.length)
+      );
       const zTheme = SPACE_WORLDS[zoneIdx];
       const mat = new T.MeshBasicMaterial({
         color: i % 3 === 0 ? 0xffffff : zTheme.accentHex,
@@ -1397,7 +1363,7 @@ export function renderLusionSpaceMarkup() {
     <section
       class="dkv-space-root"
       id="secAstronaut"
-      aria-label="Transisi ruang angkasa 6 dunia interaktif menuju alur produksi XI DKV dan profil Kak Adrian"
+      aria-label="Transisi ruang angkasa 4 dunia interaktif menuju alur produksi XI DKV dan profil Kak Adrian"
     >
       <div class="dkv-space-sticky" id="dkvSpaceSticky">
         <div class="dkv-space-portal-mask" id="dkvSpacePortalMask">
@@ -1419,20 +1385,20 @@ export function renderLusionSpaceMarkup() {
                   .join("")}
               </h2>
               <p class="dkv-space-act1-sub">
-                Selami 6 dunia alur produksi Editing Audio &amp; Video, mulai dari pra-produksi storyboard hingga color grading dan master export.
+                Selami 4 dunia alur produksi Editing Audio &amp; Video, mulai dari pra-produksi storyboard hingga elemen grafis berita.
               </p>
             </div>
           </div>
 
-          <!-- Act 2 (15% - 78%): 6-World Spatial Choreography -->
+          <!-- Act 2 (15% - 78%): 4-World Spatial Choreography -->
           <div class="dkv-space-act2" id="dkvSpaceAct2">
             <div class="dkv-space-watermark-wrap" aria-hidden="true">
               <span class="dkv-space-watermark" id="dkvSpaceWatermark">${SPACE_WORLDS[0].watermark}</span>
             </div>
 
             <div class="dkv-space-hud-top">
-              <p class="dkv-space-eyebrow">6 DUNIA PRODUKSI AUDIO &amp; VIDEO</p>
-              <p class="dkv-space-stage-title" id="dkvSpaceStageTitle">01/06 • ${SPACE_WORLDS[0].label}</p>
+              <p class="dkv-space-eyebrow">${SPACE_WORLDS.length} DUNIA PRODUKSI AUDIO &amp; VIDEO</p>
+              <p class="dkv-space-stage-title" id="dkvSpaceStageTitle">01/0${SPACE_WORLDS.length} • ${SPACE_WORLDS[0].label}</p>
               <p class="dkv-space-stage-sub" id="dkvSpaceStageSub">${SPACE_WORLDS[0].subtitle}</p>
             </div>
 
@@ -1441,7 +1407,7 @@ export function renderLusionSpaceMarkup() {
             </div>
 
             <div class="dkv-space-nav" id="dkvSpaceNav" style="pointer-events:none;">
-              <div class="dkv-space-tabs" role="tablist" aria-label="Pilih 6 dunia produksi DKV">
+              <div class="dkv-space-tabs" role="tablist" aria-label="Pilih 4 dunia produksi DKV">
                 ${tabsHtml}
               </div>
               <div class="dkv-space-progress-track" aria-hidden="true">
@@ -2403,11 +2369,11 @@ const EXPERTISE_WAVES = [
         weekId: "pr-02",
       },
       {
-        tag: "PERTEMUAN 03 & 06",
-        title: "Audio Mixing & Color Grading",
-        desc: "Restorasi audio denoise, auto ducking musik latar, Lumetri color grading sinematik, dan QC master export H.264.",
-        actionLabel: "Buka Modul 06",
-        weekId: "pr-06",
+        tag: "PERTEMUAN 03",
+        title: "Audio Denoise & Auto Ducking",
+        desc: "Restorasi audio denoise untuk vokal jernih, pemisahan 3 jalur suara, dan auto ducking musik latar standar siaran.",
+        actionLabel: "Buka Modul 03",
+        weekId: "pr-03",
       },
     ],
   },
@@ -2425,11 +2391,11 @@ const EXPERTISE_WAVES = [
         weekId: "pr-04",
       },
       {
-        tag: "PERTEMUAN 05",
-        title: "Green Screen & Visual B-Roll",
-        desc: "Chroma keying rapi dengan Ultra Key, spill suppression, dan penyusunan lapisan visual B-Roll untuk konteks cerita.",
-        actionLabel: "Buka Modul 05",
-        weekId: "pr-05",
+        tag: "MODUL SISWA",
+        title: "Slide Presentasi & Kuis Interaktif",
+        desc: "Akses seluruh bahan ajar visual, latihan soal 5 pertanyaan per pertemuan, dan panduan praktikum kelas XI DKV.",
+        actionLabel: "Buka Materi Siswa",
+        href: "/materi-siswa",
       },
       {
         tag: "AI WORKFLOW",
@@ -2508,8 +2474,6 @@ const CURRICULUM_LEDGER_GROUPS = [
       { code: "M02", label: "Foldering & Rough Cut Cepat (Q & W)", note: "5 Folder Rapi & Ripple Trim", weekId: "pr-02" },
       { code: "M03", label: "Audio Denoise & Audio Ducking", note: "3 Jalur Suara & Essential Sound", weekId: "pr-03" },
       { code: "M04", label: "Elemen Grafis Berita & Tipografi", note: "Safe Margin, Lower Third & CTA", weekId: "pr-04" },
-      { code: "M05", label: "Studio Green Screen & Visual B-Roll", note: "Ultra Key & Multi-Layer Video", weekId: "pr-05" },
-      { code: "M06", label: "Color Grading & Master Export H.264", note: "Lumetri, 5 Titik QC & Penilaian", weekId: "pr-06" },
     ],
   },
   {
@@ -2708,11 +2672,11 @@ export function mountLusionAboutView({ container, profile, soundEngine, onNaviga
                 <h2 class="dkv-deck-title" id="dkvLedgerHeading">Struktur Kelas</h2>
 
                 <div class="dkv-ledger-metric">
-                  <span class="dkv-ledger-big">12</span>
+                  <span class="dkv-ledger-big">10</span>
                   <span class="dkv-ledger-unit">Modul</span>
                 </div>
                 <p class="dkv-ledger-caption">
-                  6 Pertemuan Editing Audio &amp; Video (Premiere Pro) + 6 Modul Motion Graphics (After Effects) dan 4 Portal Kelas Digital.
+                  4 Pertemuan Editing Audio &amp; Video (Premiere Pro) + 6 Modul Motion Graphics (After Effects) dan 4 Portal Kelas Digital.
                 </p>
 
                 <a href="/materi-siswa" class="dkv-btn-ghost dkv-ledger-cta" data-cursor="hover">
