@@ -16,6 +16,7 @@
   <link rel="icon" href="/favicon.ico?v=bb2">
   <link rel="stylesheet" href="/assets/lusion-portal.css">
   <script src="/assets/lusion-portal.js"></script>
+  <script src="/assets/excel-report-exporter.js?v=20261208a"></script>
   <style>
     :root {
       --bg-base: #f4f7fb;
@@ -1633,6 +1634,38 @@ function doPost(e) {
       renderDatabase();
     }
 
+    function exportToExcel() {
+      if (allSubmissions.length === 0) {
+        alert("Belum ada data tugas untuk diekspor.");
+        return;
+      }
+      if (!window.DKVExcelExporter) {
+        exportToCSV();
+        return;
+      }
+      AudioFX.playSuccess();
+      launchConfetti();
+      window.DKVExcelExporter.exportRekapTugasXlsx({
+        teacherName: "Adrian Ali Muthi, S.Ds",
+        subjectLabel: "Desain Komunikasi Visual",
+        subjectCode: "DKV",
+        classLabel: "Semua Kelas DKV",
+        rows: allSubmissions.map(s => ({
+          submittedAt: s.createdAtLabel || s.createdAt || "-",
+          className: s.className || "-",
+          nis: s.studentNis || s.student_nis || "-",
+          studentName: s.repName || s.studentName || "-",
+          groupNum: s.groupNum || "",
+          members: s.members || "",
+          taskTitle: s.taskTitle || "-",
+          status: (s.score !== null && s.score !== undefined && s.score !== "") ? "Sudah Dinilai" : "Terkirim",
+          score: (s.score !== null && s.score !== undefined && s.score !== "") ? Number(s.score) : null,
+          feedback: s.feedback || "-",
+          fileUrl: s.fileUrl || TARGET_DRIVE_FOLDER_URL
+        }))
+      });
+    }
+
     function exportToCSV() {
       if (allSubmissions.length === 0) {
         alert("Belum ada data tugas untuk diekspor.");
@@ -1737,7 +1770,7 @@ function doPost(e) {
         window.initLusionPortal({
           activeRoute: 'database',
           subtitle: 'Galeri Karya Siswa',
-          rightHtml: '<button type="button" class="lusion-nav-action-btn" onclick="exportToCSV()">Unduh CSV</button><button type="button" class="lusion-nav-action-btn" onclick="openSetupModal()">Auto-Drive</button>'
+          rightHtml: '<button type="button" class="lusion-nav-action-btn" onclick="exportToExcel()" style="background:#15803d;color:#fff;border-color:#15803d;">Unduh Excel</button><button type="button" class="lusion-nav-action-btn" onclick="exportToCSV()">CSV</button><button type="button" class="lusion-nav-action-btn" onclick="openSetupModal()">Auto-Drive</button>'
         });
       }
 

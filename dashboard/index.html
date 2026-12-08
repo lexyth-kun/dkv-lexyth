@@ -22,6 +22,7 @@
   <script src="/assets/lusion-portal.js"></script>
   <script src="/assets/bina-bangsa-seed.js"></script>
   <script src="/assets/bina-bangsa-db.js?v=20261126a"></script>
+  <script src="/assets/excel-report-exporter.js?v=20261208a"></script>
 
   <style>
     :root {
@@ -662,6 +663,18 @@
       box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
     }
     .btn-blue:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn-excel {
+      background: #15803d;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(21, 128, 61, 0.24);
+    }
+    .btn-excel:hover { background: #166534; transform: translateY(-1px); color: #ffffff; }
+    .btn-excel-outline {
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    .btn-excel-outline:hover { background: #dcfce7; border-color: #15803d; color: #14532d; }
     .notif-badge-dot {
       background: #ef4444;
       color: #ffffff;
@@ -1664,7 +1677,11 @@
                   <p class="panel-sub fw-light" id="attPanelSubtitle">Siswa yang scan QR pakai HP otomatis Hadir; atau Anda bisa tandai manual dengan satu klik.</p>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                  <button type="button" class="btn-pill btn-outline" onclick="exportCurrentAttendanceCSV()" style="padding:6px 11px; font-size:0.74rem;">Unduh CSV</button>
+                  <button type="button" class="btn-pill btn-excel" onclick="exportCurrentAttendanceExcel()" style="padding:6px 12px; font-size:0.74rem;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><line x1="12" y1="9" x2="12" y2="21"/></svg>
+                    <span>Unduh Excel (.xlsx)</span>
+                  </button>
+                  <button type="button" class="btn-pill btn-outline" onclick="exportCurrentAttendanceCSV()" style="padding:6px 11px; font-size:0.74rem;">CSV</button>
                 </div>
               </div>
 
@@ -1766,7 +1783,11 @@
                     <button type="button" class="subview-seg-btn" id="tasksModeTableBtn" onclick="setTasksViewMode('table')">Tabel</button>
                   </div>
                   <button type="button" class="btn-pill btn-outline" onclick="syncAllCloudData(true)" style="padding:6px 11px; font-size:0.74rem;">Sinkron Cloud</button>
-                  <button type="button" class="btn-pill btn-outline" onclick="exportTasksCSV()" style="padding:6px 11px; font-size:0.74rem;">Unduh CSV</button>
+                  <button type="button" class="btn-pill btn-excel" onclick="exportTasksExcel()" style="padding:6px 12px; font-size:0.74rem;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><line x1="12" y1="9" x2="12" y2="21"/></svg>
+                    <span>Unduh Excel</span>
+                  </button>
+                  <button type="button" class="btn-pill btn-outline" onclick="exportTasksCSV()" style="padding:6px 11px; font-size:0.74rem;">CSV</button>
                 </div>
               </div>
 
@@ -1815,7 +1836,12 @@
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                   <button type="button" class="btn-pill btn-primary" id="gbTopAddSlotBtn" onclick="openGradebookSlotModal()">+ Tambah Tugas / Ulangan</button>
                   <button type="button" class="btn-pill btn-blue" onclick="openAddStudentModal()">+ Tambah / Impor Siswa</button>
-                  <button type="button" class="btn-pill btn-outline" onclick="exportGradingCSV()">CSV 10 Tugas</button>
+                  <button type="button" class="btn-pill btn-excel" onclick="exportGradingExcel()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><line x1="12" y1="9" x2="12" y2="21"/></svg>
+                    <span>Unduh Excel Nilai (.xlsx)</span>
+                  </button>
+                  <button type="button" class="btn-pill btn-excel-outline" onclick="exportFullReportExcel()" title="Unduh 1 file Excel berisi Format Penilaian + Daftar Absensi + Wali Kelas">Excel Lengkap</button>
+                  <button type="button" class="btn-pill btn-outline" onclick="exportGradingCSV()">CSV</button>
                 </div>
               </div>
 
@@ -5666,6 +5692,334 @@
       a.download = `Buku_Nilai_${matrixSubjMeta.code}_${String(AppState.activeClassFilter || "ALL").replace(/\s+/g, "_")}.csv`;
       a.click();
       notifyGbToast(`CSV Buku Nilai (${matrixSubjMeta.label}) berhasil diunduh.`, "success", 2400);
+    }
+
+    // =========================================================================
+    // EKSPOR EXCEL (.XLSX) RAPI — FORMAT RESMI SMK BINA BANGSA
+    // =========================================================================
+    function formatExcelSessionShortLabel(wk) {
+      const raw = String(wk || "").trim().toUpperCase();
+      const mMatch = raw.match(/^M0?([1-9]\d*)$/);
+      if (mMatch) return "M" + parseInt(mMatch[1], 10);
+      if (raw.startsWith("HARI_") && raw.length >= 13) {
+        const d = parseInt(raw.slice(11, 13), 10);
+        const m = parseInt(raw.slice(9, 11), 10) - 1;
+        const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+        return `${d} ${months[m] || ""}`.trim();
+      }
+      return raw || "M1";
+    }
+
+    function collectExcelAttendanceSessions(classCode, subjectKey) {
+      const cls = BinaBangsaDB.canonicalClassCode(classCode);
+      const subjKey = BinaBangsaDB.resolveSubjectKey(subjectKey, cls);
+      const baseKeys = ["M01", "M02", "M03", "M04", "M05", "M06", "M07"];
+      const extraSet = new Set();
+
+      Object.values(AppState.db.attendanceLogs || {}).forEach(item => {
+        if (!item || !item.weekKey) return;
+        if (BinaBangsaDB.canonicalClassCode(item.classCode) !== cls) return;
+        const itemSubj = BinaBangsaDB.resolveSubjectKey(item.subjectKey || item.subject || item.note || "", cls);
+        if (itemSubj !== subjKey) return;
+        const wk = BinaBangsaDB.normalizeWeekKey(item.weekKey);
+        if (wk && !baseKeys.includes(wk)) extraSet.add(wk);
+      });
+
+      const allKeys = [...baseKeys, ...Array.from(extraSet).sort()];
+      return allKeys.map(k => ({ key: k, label: formatExcelSessionShortLabel(k) }));
+    }
+
+    function isSumatifPtsSlot(slot) {
+      const title = String(slot && slot.title || "");
+      const cat = String(slot && slot.category || "");
+      if (/\b(PTS|UTS|SUMATIF\s*1|TENGAH\s*SEMESTER)\b/i.test(title)) return true;
+      return /PTS|SUMATIF/i.test(cat) && !/\b(PAS|UAS|SAS|SUMATIF\s*2|AKHIR\s*SEMESTER)\b/i.test(title);
+    }
+
+    function isSumatifPasSlot(slot) {
+      const title = String(slot && slot.title || "");
+      return /\b(PAS|UAS|SAS|SUMATIF\s*2|AKHIR\s*SEMESTER)\b/i.test(title);
+    }
+
+    function resolveExcelTpLabel(slot, idx, subjectKey) {
+      const title = String(slot && slot.title || "").trim();
+      const defaults = window.DKVExcelExporter
+        ? window.DKVExcelExporter.getDefaultTpDescriptions(subjectKey)
+        : [];
+      const defaultSeedMap = {
+        "EAV_T01": "Tugas Karya 1 — Pra-Produksi & Storyboard",
+        "EAV_T02": "Tugas Karya 2 — Rough Cut & Manajemen Folder",
+        "EAV_T03": "Tugas Karya 3 — Editing Audio & Breaking News",
+        "EAV_T04": "Tugas Karya 4 — Grafis Berita Lower Third & Running Text",
+        "EAV_T05": "Tugas Karya 5 — B-Roll, Color Grading & Final Export",
+        "PL_T01": "Tugas 1 — Workspace & Dasar Keyframe After Effects",
+        "PL_T02": "Tugas 2 — 10 Teknik Teks Animasi After Effects",
+        "PL_T03": "Tugas 3 — Desain Aset Logo Studio (.PNG / Vektor)",
+        "PL_T04": "Tugas 4 — Konsep & Animasi Logo Motion",
+        "PL_T05": "Tugas 5 — Komposisi 3D, Lighting & Final Render Bumper"
+      };
+      if (slot && defaultSeedMap[slot.id] && title === defaultSeedMap[slot.id] && defaults[idx]) {
+        return defaults[idx];
+      }
+      return title || defaults[idx] || "(Tuliskan TP disini dengan awalan kata kerja operasional sesuai mapel)";
+    }
+
+    function collectExcelClassBundle(classCode, forcedSubjectKey) {
+      const cls = BinaBangsaDB.canonicalClassCode(classCode);
+      const subjKey = forcedSubjectKey
+        ? BinaBangsaDB.resolveSubjectKey(forcedSubjectKey, cls)
+        : getEffectiveSubjectKeyForClass(cls);
+      const subjMeta = BinaBangsaDB.getSubjectMeta(subjKey, cls);
+      const sessions = collectExcelAttendanceSessions(cls, subjKey);
+      const studentsRaw = (AppState.db.students || []).filter(s =>
+        s.status !== "keluar" && BinaBangsaDB.canonicalClassCode(s.classCode) === cls
+      );
+
+      // Build attendance lookup per session
+      const attBySession = {};
+      sessions.forEach(s => {
+        const bd = BinaBangsaDB.getClassAttendanceBreakdown(AppState.db, cls, s.key, subjKey);
+        const map = {};
+        bd.rows.forEach(row => {
+          map[BinaBangsaDB.normalizeNis(row.student.nis)] = row.status;
+        });
+        attBySession[s.key] = map;
+      });
+
+      // Separate Formatif TP1..TP10 vs Sumatif PTS/PAS slots
+      const allSlots = BinaBangsaDB.getGradebookSlots(AppState.db, cls, subjKey);
+      let ptsSlot = null;
+      let pasSlot = null;
+      const formatifSlots = [];
+
+      allSlots.forEach(sl => {
+        if (!pasSlot && isSumatifPasSlot(sl)) {
+          pasSlot = sl;
+        } else if (!ptsSlot && isSumatifPtsSlot(sl)) {
+          ptsSlot = sl;
+        } else if (!pasSlot && /PTS\s*\/\s*PAS/i.test(String(sl.category || "")) && ptsSlot) {
+          pasSlot = sl;
+        } else if (formatifSlots.length < 10) {
+          formatifSlots.push(sl);
+        }
+      });
+
+      const tpLabels = [];
+      for (let i = 0; i < 10; i++) {
+        tpLabels.push(formatifSlots[i] ? resolveExcelTpLabel(formatifSlots[i], i, subjKey) : "");
+      }
+
+      const students = studentsRaw.map(st => {
+        const nis = BinaBangsaDB.normalizeNis(st.nis);
+        const sum = getStudentAcademicSummary(st, subjKey);
+        const directMap = {};
+        (sum.directGrades || []).forEach(dg => {
+          if (dg && dg.slot) directMap[dg.slot.id] = dg.score;
+        });
+
+        const tpScores = formatifSlots.map(sl => {
+          const v = directMap[sl.id];
+          return (v !== null && v !== undefined && Number.isFinite(Number(v))) ? Number(v) : null;
+        });
+        const pts = ptsSlot && directMap[ptsSlot.id] != null ? Number(directMap[ptsSlot.id]) : null;
+        const pas = pasSlot && directMap[pasSlot.id] != null ? Number(directMap[pasSlot.id]) : null;
+
+        const sessMap = {};
+        let countH = 0, countS = 0, countI = 0, countA = 0;
+        sessions.forEach(s => {
+          const stRaw = attBySession[s.key] ? attBySession[s.key][nis] : "";
+          const code = window.DKVExcelExporter ? window.DKVExcelExporter.normalizeAttendanceCode(stRaw) : "";
+          sessMap[s.key] = code;
+          if (code === "H") countH++;
+          else if (code === "S") countS++;
+          else if (code === "I") countI++;
+          else if (code === "A") countA++;
+        });
+
+        return {
+          nis,
+          name: st.name,
+          gender: st.gender || "-",
+          status: st.status || "aktif",
+          tpScores,
+          pts,
+          pas,
+          sessions: sessMap,
+          countH,
+          countS,
+          countI,
+          countA
+        };
+      });
+
+      const kkmVal = formatifSlots.length && Number.isFinite(Number(formatifSlots[0].kkm))
+        ? Number(formatifSlots[0].kkm)
+        : 75;
+
+      return {
+        className: cls,
+        sheetName: cls,
+        subjectKey: subjKey,
+        subjectCode: subjMeta.code,
+        subjectLabel: subjMeta.label,
+        kkm: kkmVal,
+        formatifWeight: 60,
+        sumatifWeight: 40,
+        tpLabels,
+        sessions,
+        students
+      };
+    }
+
+    function exportCurrentAttendanceExcel() {
+      if (!window.DKVExcelExporter) {
+        exportCurrentAttendanceCSV();
+        return;
+      }
+      const targetClasses = AppState.activeClassFilter !== "ALL"
+        ? [AppState.activeClassFilter]
+        : [getActiveAttendanceClass()];
+      const activeCls = targetClasses[0];
+      const subjKey = getEffectiveSubjectKeyForClass(activeCls);
+      const subjMeta = BinaBangsaDB.getSubjectMeta(subjKey, activeCls);
+      const teacherName = (AppState.activeTeacher && AppState.activeTeacher.name) || "Adrian Ali Muthi, S.Ds";
+
+      const bundles = targetClasses.map(c => collectExcelClassBundle(c, getEffectiveSubjectKeyForClass(c)));
+      const activeBd = BinaBangsaDB.getClassAttendanceBreakdown(AppState.db, activeCls, AppState.activeSessionKey, subjKey);
+      const sessionFriendly = formatFriendlySessionKey(AppState.activeSessionKey);
+
+      const res = window.DKVExcelExporter.exportDaftarAbsensiXlsx({
+        teacherName,
+        subjectCode: subjMeta.code,
+        subjectLabel: subjMeta.label,
+        academicYear: "2026/2027",
+        classes: bundles,
+        activeSessionDetail: {
+          className: activeCls,
+          subjectLabel: subjMeta.label,
+          sessionLabel: sessionFriendly,
+          rows: activeBd.rows.map(r => ({
+            nis: r.student.nis,
+            name: r.student.name,
+            gender: r.student.gender || "-",
+            status: r.status,
+            method: r.method,
+            timeLabel: r.timeLabel,
+            note: r.note
+          }))
+        }
+      });
+      notifyGbToast(`Excel Daftar Absensi (${activeCls}) berhasil diunduh: ${res.filename}`, "success", 3000);
+    }
+
+    function exportGradingExcel() {
+      if (!window.DKVExcelExporter) {
+        exportGradingCSV();
+        return;
+      }
+      const isAll = AppState.activeClassFilter === "ALL";
+      const targetClasses = !isAll
+        ? [AppState.activeClassFilter]
+        : getScopedClasses();
+      const firstCls = targetClasses[0] || getActiveGradebookClass();
+      const subjKey = isAll ? getActiveSubjectKey() : getEffectiveSubjectKeyForClass(firstCls);
+      const subjMeta = isAll ? getActiveSubjectMeta() : BinaBangsaDB.getSubjectMeta(subjKey, firstCls);
+      const teacherName = (AppState.activeTeacher && AppState.activeTeacher.name) || "Adrian Ali Muthi, S.Ds";
+
+      const bundles = targetClasses
+        .map(c => collectExcelClassBundle(c, getEffectiveSubjectKeyForClass(c)))
+        .filter(b => b.students.length > 0);
+
+      if (!bundles.length) {
+        notifyGbToast("Belum ada data siswa untuk diekspor ke Excel.", "warn", 2600);
+        return;
+      }
+
+      const res = window.DKVExcelExporter.exportDaftarNilaiXlsx({
+        teacherName,
+        subjectKey: subjKey,
+        subjectCode: subjMeta.code,
+        subjectLabel: subjMeta.label,
+        academicYear: "2026/2027",
+        kkm: 75,
+        formatifWeight: 60,
+        sumatifWeight: 40,
+        classes: bundles
+      });
+      notifyGbToast(`Excel Format Penilaian (${subjMeta.label}) berhasil diunduh: ${res.filename}`, "success", 3000);
+    }
+
+    function exportFullReportExcel() {
+      if (!window.DKVExcelExporter) {
+        exportGradingCSV();
+        return;
+      }
+      const isAll = AppState.activeClassFilter === "ALL";
+      const targetClasses = !isAll
+        ? [AppState.activeClassFilter]
+        : getScopedClasses();
+      const firstCls = targetClasses[0] || getActiveGradebookClass();
+      const subjKey = isAll ? getActiveSubjectKey() : getEffectiveSubjectKeyForClass(firstCls);
+      const subjMeta = isAll ? getActiveSubjectMeta() : BinaBangsaDB.getSubjectMeta(subjKey, firstCls);
+      const teacherName = (AppState.activeTeacher && AppState.activeTeacher.name) || "Adrian Ali Muthi, S.Ds";
+
+      const bundles = targetClasses
+        .map(c => collectExcelClassBundle(c, getEffectiveSubjectKeyForClass(c)))
+        .filter(b => b.students.length > 0);
+
+      if (!bundles.length) {
+        notifyGbToast("Belum ada data siswa untuk diekspor ke Excel.", "warn", 2600);
+        return;
+      }
+
+      const res = window.DKVExcelExporter.exportLaporanLengkapXlsx({
+        teacherName,
+        subjectKey: subjKey,
+        subjectCode: subjMeta.code,
+        subjectLabel: subjMeta.label,
+        academicYear: "2026/2027",
+        kkm: 75,
+        formatifWeight: 60,
+        sumatifWeight: 40,
+        classes: bundles
+      });
+      notifyGbToast(`Laporan Lengkap Excel (Nilai + Absensi + Wali Kelas) berhasil diunduh: ${res.filename}`, "success", 3200);
+    }
+
+    function exportTasksExcel() {
+      if (!window.DKVExcelExporter) {
+        exportTasksCSV();
+        return;
+      }
+      const list = getFilteredTasks();
+      if (!list.length) {
+        notifyGbToast("Belum ada tugas masuk pada filter aktif untuk diekspor.", "warn", 2500);
+        return;
+      }
+      const activeSubjMeta = getActiveSubjectMeta();
+      const teacherName = (AppState.activeTeacher && AppState.activeTeacher.name) || "Adrian Ali Muthi, S.Ds";
+      const clsLabel = AppState.activeClassFilter !== "ALL" ? AppState.activeClassFilter : "Semua Kelas DKV";
+
+      const res = window.DKVExcelExporter.exportRekapTugasXlsx({
+        teacherName,
+        subjectCode: activeSubjMeta.code,
+        subjectLabel: activeSubjMeta.label,
+        classLabel: clsLabel,
+        rows: list.map(s => ({
+          submittedAt: s.submitted_at || "-",
+          className: s.class_code || s.class_name || "-",
+          nis: s.student_nis || "-",
+          studentName: s.student_name || "-",
+          groupNum: s.group_num || "",
+          members: s.members || "",
+          taskTitle: s.task_title || "-",
+          status: (s.score !== null && s.score !== undefined) ? "Sudah Dinilai" : "Pending",
+          score: (s.score !== null && s.score !== undefined) ? Number(s.score) : null,
+          feedback: s.feedback || "-",
+          fileUrl: s.file_url || ""
+        }))
+      });
+      notifyGbToast(`Excel Rekap Tugas berhasil diunduh: ${res.filename}`, "success", 2800);
     }
 
     // CURRICULUM MODULES (PAGINATED 6 MODUL PER HALAMAN)

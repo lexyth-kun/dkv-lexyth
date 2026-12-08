@@ -1,7 +1,7 @@
 /* ============================================================================
  * BINA BANGSA NEXUS — SERVICE WORKER (PWA OFFLINE SHELL & SMART CACHE)
  * ============================================================================ */
-const SW_VERSION = "bb-nexus-pwa-v39";
+const SW_VERSION = "bb-nexus-pwa-v40";
 const STATIC_CACHE = `bb-static-${SW_VERSION}`;
 const RUNTIME_CACHE = `bb-runtime-${SW_VERSION}`;
 
@@ -42,6 +42,7 @@ const APP_SHELL_URLS = [
   "/assets/pwa-shell.js",
   "/assets/bina-bangsa-seed.js",
   "/assets/bina-bangsa-db.js",
+  "/assets/excel-report-exporter.js",
   "/assets/pdf-materi-embed.js",
   "/assets/kuis-materi.js"
 ];
@@ -105,6 +106,7 @@ self.addEventListener("fetch", (event) => {
     url.pathname.startsWith("/assets/slides/") ||
     url.pathname.endsWith("/assets/bina-bangsa-db.js") ||
     url.pathname.endsWith("/assets/bina-bangsa-seed.js") ||
+    url.pathname.endsWith("/assets/excel-report-exporter.js") ||
     url.pathname.endsWith("/assets/dashboard-ui.css") ||
     url.pathname.endsWith("/assets/index-D0mw0hQR.js") ||
     url.pathname.endsWith("/assets/index-DDim2LYX.css") ||

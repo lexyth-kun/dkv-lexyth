@@ -8,6 +8,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=bb2">
   <link rel="icon" href="/favicon.ico?v=bb2">
   <link rel="stylesheet" href="/assets/dashboard-fonts.css">
+  <script src="/assets/excel-report-exporter.js?v=20261208a"></script>
   <style>
     :root {
       --bg-body: #f4f7fb;
@@ -2370,6 +2371,8 @@
       const svgDownload = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
       const svgPrint = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>';
 
+      const svgExcel = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><line x1="12" y1="9" x2="12" y2="21"/></svg>';
+
       if (currentView === "attendance") {
         bar.innerHTML = `
           <div style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 240px;">
@@ -2387,8 +2390,11 @@
             <button type="button" class="btn-act btn-green" onclick="fillAllActivePresent('w1')">
               ${svgCheck}<span>Hadirkan Semua M1</span>
             </button>
+            <button type="button" class="btn-act btn-green" onclick="exportAttendance10wExcel()">
+              ${svgExcel}<span>Unduh Excel (.xlsx)</span>
+            </button>
             <button type="button" class="btn-act btn-blue" onclick="exportAttendance10wCSV()">
-              ${svgDownload}<span>Ekspor CSV</span>
+              ${svgDownload}<span>CSV</span>
             </button>
             <button type="button" class="btn-act btn-blue" onclick="window.print()">
               ${svgPrint}<span>Cetak Presensi</span>
@@ -2405,8 +2411,11 @@
             <div class="swipe-hint-mobile">Geser tabel ke kanan untuk mengisi kolom T1&ndash;UAS &rarr;</div>
           </div>
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn-act btn-green" onclick="exportGradesExcel()">
+              ${svgExcel}<span>Unduh Excel Nilai (.xlsx)</span>
+            </button>
             <button type="button" class="btn-act btn-blue" onclick="exportGradesCSV()">
-              ${svgDownload}<span>Ekspor Nilai CSV</span>
+              ${svgDownload}<span>CSV</span>
             </button>
             <button type="button" class="btn-act btn-blue" onclick="window.print()">
               ${svgPrint}<span>Cetak Lembar Nilai</span>
@@ -2422,8 +2431,11 @@
             </div>
           </div>
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn-act btn-green" onclick="exportAttitudeExcel()">
+              ${svgExcel}<span>Unduh Excel Sikap (.xlsx)</span>
+            </button>
             <button type="button" class="btn-act btn-blue" onclick="exportAttitudeCSV()">
-              ${svgDownload}<span>Ekspor Sikap CSV</span>
+              ${svgDownload}<span>CSV</span>
             </button>
             <button type="button" class="btn-act btn-blue" onclick="window.print()">
               ${svgPrint}<span>Cetak Evaluasi Sikap</span>
@@ -2440,8 +2452,11 @@
             <div class="swipe-hint-mobile">Geser tabel ke kanan untuk melihat seluruh kolom &rarr;</div>
           </div>
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-            <button type="button" class="btn-act btn-green" onclick="exportMasterCSV()">
-              ${svgDownload}<span>Unduh Master (.csv)</span>
+            <button type="button" class="btn-act btn-green" onclick="exportMasterExcel()">
+              ${svgExcel}<span>Unduh Laporan Excel Lengkap (.xlsx)</span>
+            </button>
+            <button type="button" class="btn-act btn-blue" onclick="exportMasterCSV()">
+              ${svgDownload}<span>CSV</span>
             </button>
             <button type="button" class="btn-act btn-blue" onclick="window.print()">
               ${svgPrint}<span>Cetak Laporan</span>
@@ -3005,6 +3020,188 @@
     // Export Functions
     function getActiveSubjectSlug() {
       return (SUBJECT_META[currentSubject] && SUBJECT_META[currentSubject].slug) || currentSubject;
+    }
+
+    function getAbsensiExportStudents(cls) {
+      const all = (cls && Array.isArray(cls.students)) ? cls.students : [];
+      if (filterStatus === "keluar") return all.filter(s => s.status === "keluar");
+      if (filterStatus === "aktif") return all.filter(s => s.status !== "keluar");
+      return all;
+    }
+
+    function buildAbsensiClassExcelData() {
+      const cls = db.subjects[currentSubject].classes[currentClass];
+      const meta = SUBJECT_META[currentSubject] || SUBJECT_META.video_editing;
+      const clsLabel = (CLASS_META[currentClass] && CLASS_META[currentClass].label) || cls.name || currentClass;
+      const roster = getAbsensiExportStudents(cls);
+      const sessions = [];
+      for (let w = 1; w <= 10; w++) {
+        sessions.push({ key: `w${w}`, label: `M${w}` });
+      }
+
+      const students = roster.map(s => {
+        const rec = (cls.attendance10w && cls.attendance10w[s.induk]) || {};
+        const g = (cls.grades && cls.grades[s.induk]) || {};
+        const att = (cls.attitude && cls.attitude[s.induk]) || { discipline: "A", activity: "A", teamwork: "A", note: "" };
+
+        let countH = 0, countS = 0, countI = 0, countA = 0;
+        const sessMap = {};
+        for (let w = 1; w <= 10; w++) {
+          const raw = rec[`w${w}`] || "";
+          const code = window.DKVExcelExporter ? window.DKVExcelExporter.normalizeAttendanceCode(raw) : raw;
+          sessMap[`w${w}`] = code;
+          if (code === "H") countH++;
+          else if (code === "S") countS++;
+          else if (code === "I") countI++;
+          else if (code === "A") countA++;
+        }
+
+        const parseNum = (v) => {
+          if (v === null || v === undefined || v === "") return null;
+          const n = parseFloat(v);
+          return Number.isFinite(n) ? n : null;
+        };
+
+        return {
+          nis: s.induk,
+          name: s.name,
+          gender: s.gender || "-",
+          status: s.status || "aktif",
+          sessions: sessMap,
+          countH,
+          countS,
+          countI,
+          countA,
+          tpScores: [parseNum(g.t1), parseNum(g.t2), parseNum(g.t3), parseNum(g.t4), parseNum(g.t5)],
+          pts: parseNum(g.uts),
+          pas: parseNum(g.uas),
+          discipline: att.discipline || "A",
+          activity: att.activity || "A",
+          teamwork: att.teamwork || "A",
+          predicate: computeAttitudePred(att),
+          note: att.note || ""
+        };
+      });
+
+      const tpLabels = window.DKVExcelExporter
+        ? window.DKVExcelExporter.getDefaultTpDescriptions(currentSubject)
+        : [];
+
+      return {
+        teacherName: "Adrian Ali Muthi, S.Ds",
+        subjectKey: currentSubject,
+        subjectCode: meta.slug,
+        subjectLabel: meta.name,
+        academicYear: "2026/2027",
+        className: clsLabel,
+        sessions,
+        tpLabels,
+        students
+      };
+    }
+
+    function exportAttendance10wExcel() {
+      if (!window.DKVExcelExporter) {
+        exportAttendance10wCSV();
+        return;
+      }
+      AudioFX.playSuccess();
+      launchConfetti();
+      const data = buildAbsensiClassExcelData();
+      const res = window.DKVExcelExporter.exportDaftarAbsensiXlsx({
+        teacherName: data.teacherName,
+        subjectCode: data.subjectCode,
+        subjectLabel: data.subjectLabel,
+        academicYear: data.academicYear,
+        sessions: data.sessions,
+        classes: [{
+          className: data.className,
+          subjectLabel: data.subjectLabel,
+          sessions: data.sessions,
+          students: data.students
+        }]
+      });
+      showToast(`Berhasil mengunduh Excel: ${res.filename}`);
+    }
+
+    function exportGradesExcel() {
+      if (!window.DKVExcelExporter) {
+        exportGradesCSV();
+        return;
+      }
+      AudioFX.playSuccess();
+      launchConfetti();
+      const data = buildAbsensiClassExcelData();
+      const res = window.DKVExcelExporter.exportDaftarNilaiXlsx({
+        teacherName: data.teacherName,
+        subjectKey: data.subjectKey,
+        subjectCode: data.subjectCode,
+        subjectLabel: data.subjectLabel,
+        academicYear: data.academicYear,
+        kkm: 75,
+        formatifWeight: 50,
+        sumatifWeight: 50,
+        classes: [{
+          className: data.className,
+          sheetName: data.className,
+          subjectKey: data.subjectKey,
+          subjectLabel: data.subjectLabel,
+          tpLabels: data.tpLabels,
+          students: data.students
+        }]
+      });
+      showToast(`Berhasil mengunduh Excel: ${res.filename}`);
+    }
+
+    function exportAttitudeExcel() {
+      if (!window.DKVExcelExporter) {
+        exportAttitudeCSV();
+        return;
+      }
+      AudioFX.playSuccess();
+      launchConfetti();
+      const data = buildAbsensiClassExcelData();
+      const res = window.DKVExcelExporter.exportSikapXlsx({
+        teacherName: data.teacherName,
+        subjectCode: data.subjectCode,
+        subjectLabel: data.subjectLabel,
+        academicYear: data.academicYear,
+        className: data.className,
+        students: data.students
+      });
+      showToast(`Berhasil mengunduh Excel: ${res.filename}`);
+    }
+
+    function exportMasterExcel() {
+      if (!window.DKVExcelExporter) {
+        exportMasterCSV();
+        return;
+      }
+      AudioFX.playSuccess();
+      launchConfetti();
+      const data = buildAbsensiClassExcelData();
+      const res = window.DKVExcelExporter.exportLaporanLengkapXlsx({
+        teacherName: data.teacherName,
+        subjectKey: data.subjectKey,
+        subjectCode: data.subjectCode,
+        subjectLabel: data.subjectLabel,
+        academicYear: data.academicYear,
+        kkm: 75,
+        formatifWeight: 50,
+        sumatifWeight: 50,
+        includeSikap: true,
+        sessions: data.sessions,
+        classes: [{
+          className: data.className,
+          subjectKey: data.subjectKey,
+          subjectLabel: data.subjectLabel,
+          tpLabels: data.tpLabels,
+          sessions: data.sessions,
+          students: data.students,
+          sikapStudents: data.students
+        }]
+      });
+      showToast(`Berhasil mengunduh Laporan Excel Lengkap: ${res.filename}`);
     }
 
     function exportAttendance10wCSV() {
