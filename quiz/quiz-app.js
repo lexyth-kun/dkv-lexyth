@@ -2198,6 +2198,12 @@
       }
     });
 
+    if (typeof window.BinaBangsaDB.flushDirtyGradebookNow === "function") {
+      try {
+        await window.BinaBangsaDB.flushDirtyGradebookNow();
+      } catch (err) {}
+    }
+
     closeModal("modalPushNilaiTp");
     showToast(`${matchedCount} nilai peserta berhasil disimpan ke Buku Nilai TP (${slotId}).`);
   }
