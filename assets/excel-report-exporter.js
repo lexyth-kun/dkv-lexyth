@@ -2391,8 +2391,177 @@
     return triggerXlsxDownload(wb.toBytes(), filename);
   }
 
+  /**
+   * 6) Export Hasil Quiz Arena & Log Pengawas Anti-Curang (.xlsx)
+   */
+  function addHasilQuizSheet(wb, P, opts) {
+    const sh = wb.addSheet(opts.sheetName || "Hasil Nilai Quiz");
+    sh.setTabColor("C93B0B");
+
+    const teacherName = opts.teacherName || "Adrian Ali Muthi, S.Ds";
+    const quizTitle = opts.quizTitle || "Evaluasi Kuis DKV";
+    const subjectLabel = opts.subjectLabel || "Desain Komunikasi Visual";
+    const pin = opts.pin || "-";
+    const players = Array.isArray(opts.players) ? opts.players : [];
+
+    sh.setColWidths([6, 13, 30, 28, 17, 11, 11, 12, 13, 15, 16]);
+
+    sh.setRowHeight(1, 44);
+    sh.setMergedValue(1, 1, 1, 11, `DAFTAR NILAI QUIZ ARENA (${quizTitle.toUpperCase()})`, P.banner);
+
+    sh.setRowHeight(2, 22);
+    sh.setMergedValue(2, 1, 2, 3, "Guru & Kode Ruang  :", P.metaLabel);
+    sh.setMergedValue(2, 4, 2, 11, `${teacherName}   |   Kode PIN: ${pin}`, P.metaValue);
+
+    sh.setRowHeight(3, 22);
+    sh.setMergedValue(3, 1, 3, 3, "Mata Pelajaran  :", P.metaLabel);
+    sh.setMergedValue(3, 4, 3, 11, `${subjectLabel}   |   Diekspor: ${formatIndonesianDate(new Date())}`, P.metaValue);
+
+    sh.setRowHeight(4, 8);
+    sh.setRowHeight(5, 28);
+    const headers = [
+      "RANK", "KELAS", "NAMA PESERTA", "EMAIL GMAIL", "KARAKTER",
+      "BENAR", "TOTAL SOAL", "NILAI (0-100)", "POIN ARENA", "PELANGGARAN", "STATUS"
+    ];
+    headers.forEach((h, i) => sh.setCell(5, i + 1, h, i < 5 ? P.thGray : P.thGreenSub));
+
+    const dataStartRow = 6;
+    let r = dataStartRow;
+    const scores = [];
+
+    players.forEach((p, idx) => {
+      sh.setRowHeight(r, 22);
+      const alt = idx % 2 === 1;
+      const sc = Number(p.academicScore || 0);
+      scores.push(sc);
+      const warns = Number(p.warningCount || 0);
+      const stLabel = p.status === "locked" ? "TERKUNCI" : (p.status === "finished" ? "Selesai" : "Aktif");
+
+      sh.setCell(r, 1, idx + 1, alt ? P.tdNoAlt : P.tdNo);
+      sh.setCell(r, 2, String(p.classCode || "-"), alt ? P.tdCenterAlt : P.tdCenter);
+      sh.setCell(r, 3, String(p.name || "-"), alt ? P.tdNameAlt : P.tdName);
+      sh.setCell(r, 4, String(p.email || "-"), alt ? P.tdWrapAlt : P.tdWrap);
+      sh.setCell(r, 5, String(p.characterName || p.characterId || "-"), alt ? P.tdCenterAlt : P.tdCenter);
+      sh.setCell(r, 6, Number(p.correctCount || 0), alt ? P.tdCenterAlt : P.tdCenter);
+      sh.setCell(r, 7, Number(p.totalQuestions || 0), alt ? P.tdCenterAlt : P.tdCenter);
+      sh.setCell(r, 8, sc, sc < 75 ? P.tdScoreRemedial : P.tdNr);
+      sh.setCell(r, 9, Number(p.totalPoints || 0), alt ? P.tdCenterAlt : P.tdCenter);
+      sh.setCell(r, 10, warns, warns > 2 ? P.attA : (warns > 0 ? P.attS : P.attH));
+      sh.setCell(r, 11, stLabel, p.status === "locked" ? P.attA : P.attH);
+      r++;
+    });
+
+    const dataEndRow = Math.max(dataStartRow, r - 1);
+    if (players.length > 0) {
+      sh.setRowHeight(r, 24);
+      sh.setMergedValue(r, 1, r, 7, "RATA-RATA NILAI KELAS & REKAP PESERTA", P.sumLabel);
+      const avgVal = Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 10) / 10;
+      sh.setCell(r, 8, avgVal, P.sumHighlight, {
+        formula: `IF(COUNT(H${dataStartRow}:H${dataEndRow})=0,"",ROUND(AVERAGE(H${dataStartRow}:H${dataEndRow}),1))`,
+        resultType: "num"
+      });
+      sh.setMergedValue(r, 9, r, 11, `Total Peserta: ${players.length}`, P.infoStrip);
+      r += 2;
+    }
+
+    addSignatureBlock(sh, P, r, 9, 11, teacherName, "Guru Mata Pelajaran,");
+    sh.freeze(5, 3);
+    sh.setPrint({ orientation: "landscape", fitToWidth: 1, fitToHeight: players.length <= 40 ? 1 : 0, repeatRows: "$1:$5" });
+    return sh;
+  }
+
+  function addAnalisisDanLogQuizSheet(wb, P, opts) {
+    const sh = wb.addSheet("Analisis & Log Pengawas");
+    sh.setTabColor("1849A9");
+
+    const items = Array.isArray(opts.itemAnalysis) ? opts.itemAnalysis : [];
+    const players = Array.isArray(opts.players) ? opts.players : [];
+
+    sh.setColWidths([7, 46, 26, 12, 12, 14, 28]);
+    sh.setRowHeight(1, 38);
+    sh.setMergedValue(1, 1, 1, 7, "ANALISIS BUTIR SOAL & LOG PENGAWAS ANTI-CURANG", P.banner);
+
+    sh.setRowHeight(3, 26);
+    ["NO", "PERTANYAAN", "KUNCI JAWABAN (GURU)", "MENJAWAB", "BENAR", "KETEPATAN %", "TIPE SOAL"].forEach((h, i) => {
+      sh.setCell(3, i + 1, h, i < 3 ? P.thGray : P.thGreenSub);
+    });
+
+    let r = 4;
+    items.forEach((it, idx) => {
+      const alt = idx % 2 === 1;
+      let keyText = "-";
+      if (it.type === "short") {
+        keyText = (it.acceptedAnswers || []).join(" / ");
+      } else if (it.type === "multi") {
+        keyText = (it.correctIndices || []).map(ci => (it.options || [])[ci] || ci).join("; ");
+      } else {
+        keyText = (it.options || [])[it.correctIndex] || String(it.correctIndex ?? "-");
+      }
+      sh.setRowHeight(r, 24);
+      sh.setCell(r, 1, it.number || idx + 1, alt ? P.tdNoAlt : P.tdNo);
+      sh.setCell(r, 2, String(it.prompt || ""), alt ? P.tdWrapAlt : P.tdWrap);
+      sh.setCell(r, 3, String(keyText), alt ? P.tdWrapAlt : P.tdWrap);
+      sh.setCell(r, 4, Number(it.attempts || 0), alt ? P.tdCenterAlt : P.tdCenter);
+      sh.setCell(r, 5, Number(it.correct || 0), alt ? P.tdCenterAlt : P.tdCenter);
+      sh.setCell(r, 6, Number(it.accuracyPct || 0), Number(it.accuracyPct || 0) < 60 ? P.tdScoreRemedial : P.tdNr);
+      sh.setCell(r, 7, String(it.type || "mcq").toUpperCase(), alt ? P.tdCenterAlt : P.tdCenter);
+      r++;
+    });
+
+    r += 2;
+    sh.setRowHeight(r, 26);
+    ["NO", "NAMA PESERTA", "EMAIL GMAIL", "KELAS", "KE-N", "WAKTU (WIB)", "JENIS PELANGGARAN TERDETEKSI"].forEach((h, i) => {
+      sh.setCell(r, i + 1, h, P.thGray);
+    });
+    r++;
+
+    let vSeq = 0;
+    players.forEach(p => {
+      (p.violations || []).forEach((v, vIdx) => {
+        vSeq++;
+        const alt = vSeq % 2 === 0;
+        sh.setRowHeight(r, 22);
+        sh.setCell(r, 1, vSeq, alt ? P.tdNoAlt : P.tdNo);
+        sh.setCell(r, 2, String(p.name || "-"), alt ? P.tdNameAlt : P.tdName);
+        sh.setCell(r, 3, String(p.email || "-"), alt ? P.tdWrapAlt : P.tdWrap);
+        sh.setCell(r, 4, String(p.classCode || "-"), alt ? P.tdCenterAlt : P.tdCenter);
+        sh.setCell(r, 5, vIdx + 1, P.attA);
+        sh.setCell(r, 6, String(v.at || "").replace("T", " ").slice(0, 19), alt ? P.tdCenterAlt : P.tdCenter);
+        sh.setCell(r, 7, String(v.label || v.type || "-"), alt ? P.tdWrapAlt : P.tdWrap);
+        r++;
+      });
+    });
+
+    if (vSeq === 0) {
+      sh.setRowHeight(r, 22);
+      sh.setMergedValue(r, 1, r, 7, "Tidak ada pelanggaran layar yang tercatat pada sesi kuis ini.", P.infoStrip);
+    }
+
+    sh.setPrint({ orientation: "landscape", fitToWidth: 1, fitToHeight: 0 });
+    return sh;
+  }
+
+  function buildHasilQuizWorkbook(payload) {
+    const p = payload || {};
+    const wb = createWorkbook({
+      title: `Hasil Quiz Arena (${p.quizTitle || "DKV"})`,
+      creator: p.teacherName || "SMK Bina Bangsa"
+    });
+    const P = createOfficialPaletteStyles(wb.styles);
+    addHasilQuizSheet(wb, P, p);
+    addAnalisisDanLogQuizSheet(wb, P, p);
+    return wb;
+  }
+
+  function exportHasilQuizXlsx(payload) {
+    const wb = buildHasilQuizWorkbook(payload);
+    const p = payload || {};
+    const filename = p.filename || `Hasil_Quiz_${safeFilename(p.pin || "DKV")}_${safeFilename(p.quizTitle || "Kuis")}.xlsx`;
+    return triggerXlsxDownload(wb.toBytes(), filename);
+  }
+
   return {
-    version: "1.0.0",
+    version: "1.1.0",
     getDefaultTpDescriptions,
     normalizeAttendanceCode,
     buildDaftarNilaiWorkbook,
@@ -2400,10 +2569,12 @@
     buildLaporanLengkapWorkbook,
     buildSikapWorkbook,
     buildRekapTugasWorkbook,
+    buildHasilQuizWorkbook,
     exportDaftarNilaiXlsx,
     exportDaftarAbsensiXlsx,
     exportLaporanLengkapXlsx,
     exportSikapXlsx,
-    exportRekapTugasXlsx
+    exportRekapTugasXlsx,
+    exportHasilQuizXlsx
   };
 });

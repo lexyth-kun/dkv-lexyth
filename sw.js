@@ -1,7 +1,7 @@
 /* ============================================================================
  * BINA BANGSA NEXUS — SERVICE WORKER (PWA OFFLINE SHELL & SMART CACHE)
  * ============================================================================ */
-const SW_VERSION = "bb-nexus-pwa-v41";
+const SW_VERSION = "bb-nexus-pwa-v42";
 const STATIC_CACHE = `bb-static-${SW_VERSION}`;
 const RUNTIME_CACHE = `bb-runtime-${SW_VERSION}`;
 
@@ -22,6 +22,13 @@ const APP_SHELL_URLS = [
   "/absensi/",
   "/nilai.html",
   "/nilai/",
+  "/quiz.html",
+  "/quiz/",
+  "/quiz/quiz.css",
+  "/quiz/quiz-qrcode.js",
+  "/quiz/quiz-characters.js",
+  "/quiz/quiz-anticheat.js",
+  "/quiz/quiz-app.js",
   "/panduan-guru.html",
   "/script-mengajar-kelas.html",
   "/manifest.webmanifest",
@@ -94,6 +101,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (
+    url.pathname.startsWith("/api/") ||
     url.hostname.includes("script.google.com") ||
     url.hostname.includes("script.googleusercontent.com") ||
     url.pathname.endsWith(".mp4")
@@ -102,10 +110,11 @@ self.addEventListener("fetch", (event) => {
   }
 
   // Navigasi HTML, PDF materi, slide PPT, drive-config.json, serta core DB/UI JS & CSS -> Network First agar semua perangkat selalu pakai versi terbaru
-  const isNav = req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname === "/" || url.pathname === "/about" || url.pathname === "/about/" || url.pathname.endsWith("/drive-config.json");
+  const isNav = req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname === "/" || url.pathname === "/about" || url.pathname === "/about/" || url.pathname === "/quiz" || url.pathname === "/quiz/" || url.pathname.endsWith("/drive-config.json");
   const isCoreAsset =
     url.pathname.toLowerCase().endsWith(".pdf") ||
     url.pathname.startsWith("/assets/slides/") ||
+    url.pathname.startsWith("/quiz/") ||
     url.pathname.endsWith("/assets/bina-bangsa-db.js") ||
     url.pathname.endsWith("/assets/bina-bangsa-seed.js") ||
     url.pathname.endsWith("/assets/excel-report-exporter.js") ||
