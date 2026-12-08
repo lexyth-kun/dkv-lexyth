@@ -57,4 +57,5 @@
 /guru-dashboard        /dashboard-guru.html     302
 /absensi               /absensi/index.html      302
 /presensi              /absensi/index.html      302
-/nilai                 /absensi/index.html      302
+/nilai                 /nilai/index.html        302
+/nilai-tp              /nilai/index.html        302

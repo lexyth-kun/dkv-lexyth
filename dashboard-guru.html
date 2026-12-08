@@ -1360,6 +1360,10 @@
               <span>Buku Absen M1&ndash;M10</span>
               <span>&rarr;</span>
             </a>
+            <a href="/nilai" class="side-ext-link">
+              <span>Daftar Nilai TP (/nilai)</span>
+              <span>&rarr;</span>
+            </a>
             <a href="/database-tugas" class="side-ext-link">
               <span>Galeri Karya Siswa</span>
               <span>&rarr;</span>
@@ -5821,8 +5825,14 @@
           const v = directMap[sl.id];
           return (v !== null && v !== undefined && Number.isFinite(Number(v))) ? Number(v) : null;
         });
-        const pts = ptsSlot && directMap[ptsSlot.id] != null ? Number(directMap[ptsSlot.id]) : null;
-        const pas = pasSlot && directMap[pasSlot.id] != null ? Number(directMap[pasSlot.id]) : null;
+        const sumPtsEntry = BinaBangsaDB.getDirectGrade(AppState.db, `${subjMeta.code}_SUM_PTS`, nis);
+        const sumPasEntry = BinaBangsaDB.getDirectGrade(AppState.db, `${subjMeta.code}_SUM_PAS`, nis);
+        const pts = (ptsSlot && directMap[ptsSlot.id] != null)
+          ? Number(directMap[ptsSlot.id])
+          : (sumPtsEntry && sumPtsEntry.score !== null && Number.isFinite(Number(sumPtsEntry.score)) ? Number(sumPtsEntry.score) : null);
+        const pas = (pasSlot && directMap[pasSlot.id] != null)
+          ? Number(directMap[pasSlot.id])
+          : (sumPasEntry && sumPasEntry.score !== null && Number.isFinite(Number(sumPasEntry.score)) ? Number(sumPasEntry.score) : null);
 
         const sessMap = {};
         let countH = 0, countS = 0, countI = 0, countA = 0;
@@ -7264,6 +7274,9 @@
           </button>
           <a href="/absensi" class="mobile-menu-item" onclick="closeMobileMenuSheet()">
             <span>Buku Absen M1&ndash;M10 &rarr;</span>
+          </a>
+          <a href="/nilai" class="mobile-menu-item" onclick="closeMobileMenuSheet()">
+            <span>Daftar Nilai TP (/nilai) &rarr;</span>
           </a>
           <a href="/database-tugas" class="mobile-menu-item" onclick="closeMobileMenuSheet()">
             <span>Galeri Karya Tugas &rarr;</span>

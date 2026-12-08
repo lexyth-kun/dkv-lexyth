@@ -868,11 +868,110 @@
       justify-content: center;
       transition: all 0.15s;
       user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
     }
 
     .week-box-btn:hover {
       border-color: var(--primary-blue);
       box-shadow: 0 0 0 2px rgba(37,99,235,0.15);
+    }
+
+    .week-box-btn.is-drag-painted {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.48);
+      border-color: #10b981;
+    }
+
+    body.is-drag-selecting {
+      user-select: none !important;
+      -webkit-user-select: none !important;
+      cursor: crosshair !important;
+    }
+
+    .drag-brush-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .drag-brush-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .drag-brush-btn:hover {
+      border-color: #2563eb;
+      color: #1d4ed8;
+    }
+
+    .drag-brush-btn.active[data-brush="."] {
+      background: #059669;
+      border-color: #059669;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.28);
+    }
+
+    .drag-brush-btn.active[data-brush="S"] {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
+    }
+
+    .drag-brush-btn.active[data-brush="I"] {
+      background: #d97706;
+      border-color: #d97706;
+      color: #ffffff;
+    }
+
+    .drag-brush-btn.active[data-brush="A"] {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+
+    .drag-brush-btn.active[data-brush=""] {
+      background: #334155;
+      border-color: #334155;
+      color: #ffffff;
+    }
+
+    .drag-live-badge {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #065f46;
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(6, 95, 70, 0.34);
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drag-live-badge.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     .week-box-btn.val-dot {
@@ -1253,6 +1352,10 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
           <span>Dashboard Guru</span>
         </a>
+        <a href="/nilai" class="btn-header" style="text-decoration:none; color:#166534; font-weight:700; background:#f0fdf4; border-color:#86efac;" title="Buka Halaman Daftar Nilai Tujuan Pembelajaran (TP)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Nilai TP</span>
+        </a>
         <button type="button" class="status-badge-save is-syncing" id="saveBadge" onclick="syncAbsensiFromCloud(true)" title="Klik untuk sinkronisasi cloud antar perangkat">
           <span class="save-dot"></span>
           <span id="saveBadgeText">Memeriksa Cloud...</span>
@@ -1474,6 +1577,11 @@
     <span id="toastText">Perubahan berhasil disimpan</span>
   </div>
 
+  <!-- FLOATING DRAG-MARK LIVE COUNTER -->
+  <div class="drag-live-badge" id="dragLiveBadge" aria-live="polite">
+    <span id="dragLiveBadgeText">Drag Hadir: 0 siswa</span>
+  </div>
+
   <script>
     // Master Raw Data from Photos
     const RAW_STUDENTS = {"DKV1": {"name": "Kelas XI - 1", "students": [{"no": 1, "induk": "1.25.10952", "name": "ADIKA PRAWIRA PUTRA MILANO", "gender": "L", "status": "aktif"}, {"no": 2, "induk": "1.25.10953", "name": "AL FATHYA PUTRI HIDAYAT", "gender": "P", "status": "aktif"}, {"no": 3, "induk": "1.25.10954", "name": "ANDREAS NEHEMIA MAIL", "gender": "P", "status": "keluar"}, {"no": 4, "induk": "1.25.10955", "name": "ATHALA RAFIT ODANG", "gender": "L", "status": "aktif"}, {"no": 5, "induk": "1.25.10956", "name": "BARRON PRAWIRO WASKITO", "gender": "L", "status": "aktif"}, {"no": 6, "induk": "1.25.10957", "name": "CARISSA AURELLIA RIHADATUL'AISYI", "gender": "P", "status": "aktif"}, {"no": 7, "induk": "1.25.10958", "name": "DAVA ADITYA", "gender": "L", "status": "aktif"}, {"no": 8, "induk": "1.25.10959", "name": "DEKA ROHMAT SUCIPTO", "gender": "L", "status": "aktif"}, {"no": 9, "induk": "1.25.10960", "name": "DEWA PAMUNGKAS", "gender": "L", "status": "aktif"}, {"no": 10, "induk": "1.25.10961", "name": "DIANA NABILAH", "gender": "P", "status": "aktif"}, {"no": 11, "induk": "1.25.10962", "name": "DJAZKA AHMAD RIZKI", "gender": "L", "status": "aktif"}, {"no": 12, "induk": "1.25.10963", "name": "ERLITA DIAZ NUR ALIIFA", "gender": "P", "status": "aktif"}, {"no": 13, "induk": "1.25.10964", "name": "FAHRISHALBAYU SAPUTRA", "gender": "L", "status": "aktif"}, {"no": 14, "induk": "1.25.10965", "name": "FARIZ MUHAMMAD RIZKY SUDRAJAT", "gender": "L", "status": "aktif"}, {"no": 15, "induk": "1.25.10966", "name": "FITRI RAMADHAN NINGRUM", "gender": "P", "status": "aktif"}, {"no": 16, "induk": "1.25.10967", "name": "FRISYLLA ANINDIA PUTRIE", "gender": "P", "status": "aktif"}, {"no": 17, "induk": "1.25.10968", "name": "IBNU ZAIDAN KAMIL", "gender": "L", "status": "aktif"}, {"no": 18, "induk": "1.25.10969", "name": "IRFAN FIRMANSYAH", "gender": "L", "status": "aktif"}, {"no": 19, "induk": "1.25.10970", "name": "KAINDRA RAFA ISKANDAR", "gender": "L", "status": "aktif"}, {"no": 20, "induk": "1.25.10971", "name": "KHOIRULYAN MURSAHDAT", "gender": "L", "status": "aktif"}, {"no": 21, "induk": "1.25.10972", "name": "MARIAM", "gender": "P", "status": "aktif"}, {"no": 22, "induk": "1.25.10973", "name": "MUHAMAD GALUH PRASETYO", "gender": "L", "status": "aktif"}, {"no": 23, "induk": "1.25.10974", "name": "MUHAMAD WAHYU HIDAYAT", "gender": "L", "status": "aktif"}, {"no": 24, "induk": "1.25.10976", "name": "MUHAMMAD FATHIR AL LUKMAN", "gender": "L", "status": "aktif"}, {"no": 25, "induk": "1.25.10977", "name": "MUHAMMAD MARSZAIDAN ARIEFYANTO", "gender": "L", "status": "aktif"}, {"no": 26, "induk": "1.25.10978", "name": "MUHAMMAD VINO ALVIAN", "gender": "L", "status": "aktif"}, {"no": 27, "induk": "1.25.10979", "name": "NEYZA ZULAYKHA SIMATUPANG", "gender": "P", "status": "aktif"}, {"no": 28, "induk": "1.25.10980", "name": "NUR AINI SYAFA'AH", "gender": "P", "status": "aktif"}, {"no": 29, "induk": "1.25.10981", "name": "RADITYA AHMAD", "gender": "L", "status": "aktif"}, {"no": 30, "induk": "1.25.10982", "name": "RAFI HIDAYATULLAH", "gender": "L", "status": "aktif"}, {"no": 31, "induk": "1.25.10983", "name": "RASYA INDRA PRATAMA", "gender": "L", "status": "aktif"}, {"no": 32, "induk": "1.25.10984", "name": "SAFIRA NURHAFIZAH", "gender": "P", "status": "aktif"}, {"no": 33, "induk": "1.25.10986", "name": "TEGAR PUTRA RISMAWAN", "gender": "L", "status": "aktif"}, {"no": 34, "induk": "1.25.10987", "name": "UZEL VICKY QURUNNUL BACHRI", "gender": "L", "status": "aktif"}, {"no": 35, "induk": "2.26.11135", "name": "FATHURRAHMAN GHAZALI", "gender": "L", "status": "aktif"}]}, "DKV2": {"name": "Kelas XI - 2", "students": [{"no": 1, "induk": "1.25.10988", "name": "ADLI IRSYAD", "gender": "L", "status": "aktif"}, {"no": 2, "induk": "1.25.10989", "name": "ALIF FAKHRY MAULANA", "gender": "L", "status": "aktif"}, {"no": 3, "induk": "1.25.10990", "name": "ALMIRA LUTHFIA RADIVA", "gender": "P", "status": "aktif"}, {"no": 4, "induk": "1.25.10991", "name": "ALYSYA NOVIA WIJAYA", "gender": "P", "status": "aktif"}, {"no": 5, "induk": "1.25.10992", "name": "AREL VA ANANDA BOY LUKITA", "gender": "L", "status": "aktif"}, {"no": 6, "induk": "1.25.10993", "name": "AULIA RAMADHANI", "gender": "P", "status": "aktif"}, {"no": 7, "induk": "1.25.10994", "name": "BIMA PRAYOGA ARIFIYANTO", "gender": "L", "status": "aktif"}, {"no": 8, "induk": "1.25.10995", "name": "CHAIRUL RACHMAT RAMADHAN", "gender": "L", "status": "aktif"}, {"no": 9, "induk": "1.25.10996", "name": "DEZZAN RAMADHAN IRAWAN PUTRA", "gender": "L", "status": "keluar"}, {"no": 10, "induk": "1.25.10997", "name": "DIMAS MAULANA", "gender": "L", "status": "aktif"}, {"no": 11, "induk": "1.25.10998", "name": "DWI ERI PRASETYO", "gender": "L", "status": "aktif"}, {"no": 12, "induk": "1.25.10999", "name": "EXHEL VANHOUTEN JUNAIDY", "gender": "L", "status": "keluar"}, {"no": 13, "induk": "1.25.11000", "name": "FAMELA AURORA JASMINE", "gender": "P", "status": "aktif"}, {"no": 14, "induk": "1.25.11001", "name": "FARREL CHRISTIAN KENT POLII", "gender": "L", "status": "keluar"}, {"no": 15, "induk": "1.25.11002", "name": "FRAMIS AHMADBANU MIBRAZ", "gender": "L", "status": "aktif"}, {"no": 16, "induk": "1.25.11003", "name": "HANIF FAKHRIANSYAH ZAIDAN", "gender": "L", "status": "aktif"}, {"no": 17, "induk": "1.25.11004", "name": "IDO ALFANDI", "gender": "L", "status": "aktif"}, {"no": 18, "induk": "1.25.11005", "name": "JASMINE CAHYA KHARISMA", "gender": "P", "status": "aktif"}, {"no": 19, "induk": "1.25.11006", "name": "KENKA FITRAH ARNANDUTA", "gender": "L", "status": "aktif"}, {"no": 20, "induk": "1.25.11007", "name": "M FARDAN AKBAR", "gender": "L", "status": "aktif"}, {"no": 21, "induk": "1.25.11008", "name": "MEGA NOR FADZILAH", "gender": "P", "status": "aktif"}, {"no": 22, "induk": "1.25.11009", "name": "MUHAMAD HADRIYAN", "gender": "L", "status": "aktif"}, {"no": 23, "induk": "1.25.11010", "name": "MUHAMAD YUSRON", "gender": "L", "status": "aktif"}, {"no": 24, "induk": "1.25.11011", "name": "MUHAMMAD DIMAS SAPUTRA", "gender": "L", "status": "aktif"}, {"no": 25, "induk": "1.25.11012", "name": "MUHAMMAD IKHSAN MAULANA", "gender": "L", "status": "aktif"}, {"no": 26, "induk": "1.25.11013", "name": "MUHAMMAD RAFFI", "gender": "L", "status": "aktif"}, {"no": 27, "induk": "1.25.11014", "name": "NABILA AZALIA DAMARA", "gender": "P", "status": "aktif"}, {"no": 28, "induk": "1.25.11015", "name": "NOVAL AZZURA ADITYA", "gender": "L", "status": "aktif"}, {"no": 29, "induk": "1.25.11016", "name": "NOVITA PUTRI MAHARANI", "gender": "P", "status": "aktif"}, {"no": 30, "induk": "1.25.11017", "name": "PANDU CAHYA PRATAMA", "gender": "L", "status": "aktif"}, {"no": 31, "induk": "1.25.11018", "name": "RAFA INDRA RAMADHAN", "gender": "L", "status": "aktif"}, {"no": 32, "induk": "1.25.11019", "name": "REVA FIRDHANIA AL-RIDHA", "gender": "P", "status": "aktif"}, {"no": 33, "induk": "1.25.11020", "name": "SATRIO FALENDRA", "gender": "L", "status": "aktif"}, {"no": 34, "induk": "1.25.11021", "name": "SIRIN NABILA", "gender": "P", "status": "aktif"}, {"no": 35, "induk": "1.25.11023", "name": "WAFRI RIZAL AKMAL", "gender": "L", "status": "aktif"}, {"no": 36, "induk": "2.26.11138", "name": "NAJIHAN AULIA FITRI", "gender": "P", "status": "aktif"}]}, "DKV3": {"name": "Kelas XI - 3", "students": [{"no": 1, "induk": "1.25.11024", "name": "AINI ASHARI", "gender": "P", "status": "aktif"}, {"no": 2, "induk": "1.25.11025", "name": "ALIKA AZKA PRADANA", "gender": "P", "status": "aktif"}, {"no": 3, "induk": "1.25.11026", "name": "ANANDA CALLISTA YULIANSYAH", "gender": "P", "status": "aktif"}, {"no": 4, "induk": "1.25.11027", "name": "ARIF RAKHMAN HAKIM AL BANJARI", "gender": "L", "status": "aktif"}, {"no": 5, "induk": "1.25.11028", "name": "ATHALLAH RADITHYA HARDEWA", "gender": "L", "status": "aktif"}, {"no": 6, "induk": "1.25.11029", "name": "BIMO DASHA ALFARIZI", "gender": "L", "status": "aktif"}, {"no": 7, "induk": "1.25.11030", "name": "CHARLOTE BENEDICT TSABITUL AZMI", "gender": "L", "status": "aktif"}, {"no": 8, "induk": "1.25.11031", "name": "DESTINA MAHARANI", "gender": "P", "status": "aktif"}, {"no": 9, "induk": "1.25.11032", "name": "DHEKA RAKA KAYAFI", "gender": "L", "status": "aktif"}, {"no": 10, "induk": "1.25.11033", "name": "DINA ZAHRA", "gender": "P", "status": "aktif"}, {"no": 11, "induk": "1.25.11034", "name": "ERJI MAULANA RAYA", "gender": "L", "status": "aktif"}, {"no": 12, "induk": "1.25.11035", "name": "FAHREZI HIDAYATULLOH", "gender": "L", "status": "aktif"}, {"no": 13, "induk": "1.25.11036", "name": "FAREL AHMAD BY HAQI", "gender": "L", "status": "aktif"}, {"no": 14, "induk": "1.25.11037", "name": "FAUZAN ALFIKRI", "gender": "L", "status": "aktif"}, {"no": 15, "induk": "1.25.11038", "name": "FRISYA AZHAR WHYLIANI", "gender": "P", "status": "aktif"}, {"no": 16, "induk": "1.25.11039", "name": "HASBY ROSIQI", "gender": "L", "status": "aktif"}, {"no": 17, "induk": "1.25.11040", "name": "IKHSAN SYAHRU RAMADHAN", "gender": "L", "status": "aktif"}, {"no": 18, "induk": "1.25.11041", "name": "JAUZA SITI AZ-ZAHRA", "gender": "P", "status": "aktif"}, {"no": 19, "induk": "1.25.11042", "name": "KEVIN ADITYA AKMAL RAMADHAN", "gender": "L", "status": "aktif"}, {"no": 20, "induk": "1.25.11043", "name": "MAHENDRA WIJAYA", "gender": "L", "status": "aktif"}, {"no": 21, "induk": "1.25.11044", "name": "MUHAMAD AZRIL FAUZI", "gender": "L", "status": "aktif"}, {"no": 22, "induk": "1.25.11045", "name": "MUHAMMAD RAIHAN", "gender": "L", "status": "aktif"}, {"no": 23, "induk": "1.25.11046", "name": "MUHAMMAD AISY FAJRIE", "gender": "L", "status": "aktif"}, {"no": 24, "induk": "1.25.11047", "name": "MUHAMMAD FADIL ALBAIS", "gender": "L", "status": "keluar"}, {"no": 25, "induk": "1.25.11048", "name": "MUHAMMAD ILHAM GUNAWAN", "gender": "L", "status": "aktif"}, {"no": 26, "induk": "1.25.11049", "name": "MUHAMMAD RIZKY AKBAR", "gender": "L", "status": "aktif"}, {"no": 27, "induk": "1.25.11050", "name": "NAJMI SHAHADA", "gender": "P", "status": "aktif"}, {"no": 28, "induk": "1.25.11051", "name": "PRICILLIA PUTRI", "gender": "P", "status": "aktif"}, {"no": 29, "induk": "1.25.11052", "name": "RAFAEL RAMADHAN", "gender": "L", "status": "aktif"}, {"no": 30, "induk": "1.25.11053", "name": "RAHMAN HAKIM MAULANA", "gender": "L", "status": "aktif"}, {"no": 31, "induk": "1.25.11054", "name": "RAKA PUTRA HAMDALAH", "gender": "L", "status": "aktif"}, {"no": 32, "induk": "1.25.11055", "name": "ROBY ARDIANSYAH", "gender": "L", "status": "aktif"}, {"no": 33, "induk": "1.25.11056", "name": "SHAFA APRILIA SALSABILAH", "gender": "P", "status": "aktif"}, {"no": 34, "induk": "1.25.11057", "name": "SURI ABU KHORI", "gender": "L", "status": "aktif"}, {"no": 35, "induk": "1.26.11133", "name": "RIZKY ARMANDA", "gender": "L", "status": "aktif"}, {"no": 36, "induk": "2.26.11134", "name": "NESA DWI AMELIA", "gender": "P", "status": "aktif"}, {"no": 37, "induk": "2.26.11136", "name": "ZAHRA JULITA ABIDIN", "gender": "P", "status": "aktif"}]}};
@@ -1538,6 +1646,7 @@
     let currentView = "attendance";           // 'attendance' | 'grades' | 'attitude' | 'rekap'
     let filterStatus = "aktif";               // 'all' | 'aktif' | 'keluar'
     let searchQuery = "";
+    let dragBrushStatus = ".";                // '.' (Hadir) | 'S' | 'I' | 'A' | '' (Kosongkan)
 
     // Cloud Sync State
     let cachedAbsGasUrl = "";
@@ -2377,14 +2486,22 @@
         bar.innerHTML = `
           <div style="display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 240px;">
             <div class="att-legend-items">
-              <span style="font-size: 0.78rem; font-weight: 600; color: #334155; margin-right: 4px;">Klik kotak untuk ubah status:</span>
+              <span style="font-size: 0.78rem; font-weight: 700; color: #0f172a; margin-right: 4px;">Klik 1x untuk ganti status, atau <strong>tahan &amp; seret (drag)</strong> kotak M1&ndash;M10:</span>
               <span class="att-legend-pill leg-h">&bull; = Hadir</span>
               <span class="att-legend-pill leg-s">S = Sakit</span>
               <span class="att-legend-pill leg-i">I = Izin</span>
               <span class="att-legend-pill leg-a">A = Alfa</span>
               <span class="att-legend-pill leg-w">- = Kosong</span>
             </div>
-            <div class="swipe-hint-mobile">Geser tabel ke kanan untuk melihat Minggu M1&ndash;M10 &rarr;</div>
+            <div class="drag-brush-row" role="group" aria-label="Pilih status kuas drag presensi">
+              <span style="font-size: 0.73rem; font-weight: 700; color: #059669;">Kuas Drag:</span>
+              <button type="button" class="drag-brush-btn ${dragBrushStatus === '.' ? 'active' : ''}" data-brush="." onclick="setDragBrush('.')">&#8226; Hadir</button>
+              <button type="button" class="drag-brush-btn ${dragBrushStatus === 'S' ? 'active' : ''}" data-brush="S" onclick="setDragBrush('S')">S Sakit</button>
+              <button type="button" class="drag-brush-btn ${dragBrushStatus === 'I' ? 'active' : ''}" data-brush="I" onclick="setDragBrush('I')">I Izin</button>
+              <button type="button" class="drag-brush-btn ${dragBrushStatus === 'A' ? 'active' : ''}" data-brush="A" onclick="setDragBrush('A')">A Alfa</button>
+              <button type="button" class="drag-brush-btn ${dragBrushStatus === '' ? 'active' : ''}" data-brush="" onclick="setDragBrush('')">- Kosongkan</button>
+            </div>
+            <div class="swipe-hint-mobile">Geser tabel di kolom nama, atau seret langsung kotak M1&ndash;M10 untuk menghadirkan siswa &rarr;</div>
           </div>
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
             <button type="button" class="btn-act btn-green" onclick="fillAllActivePresent('w1')">
@@ -2657,7 +2774,7 @@
           </tr>
         `;
 
-        tbody.innerHTML = list.map(s => {
+        tbody.innerHTML = list.map((s, rowIdx) => {
           const rec = cls.attendance10w[s.induk] || {};
           const isKeluar = s.status === 'keluar';
 
@@ -2670,18 +2787,19 @@
             else if (val === "A") a++;
           }
           const pct = Math.round((h / 10) * 100);
+          const safeInduk = escapeHtml(s.induk);
 
           return `
-            <tr class="${isKeluar ? 'row-keluar' : ''}">
+            <tr class="${isKeluar ? 'row-keluar' : ''}" data-row-induk="${safeInduk}" data-row-idx="${rowIdx}">
               <td style="text-align:center; font-variant-numeric:tabular-nums; font-size:0.8rem; color:#64748b;">${s.no}</td>
-              <td style="font-variant-numeric:tabular-nums; font-size:0.78rem; font-weight:700; color:var(--primary-blue);">${escapeHtml(s.induk)}</td>
+              <td style="font-variant-numeric:tabular-nums; font-size:0.78rem; font-weight:700; color:var(--primary-blue);">${safeInduk}</td>
               <td>
                 <span class="name-text">${escapeHtml(s.name)}</span>
                 ${isKeluar ? '<span class="badge-keluar">KELUAR</span>' : ''}
               </td>
               <td style="text-align:center; font-variant-numeric:tabular-nums; font-size:0.78rem; font-weight:700;">${escapeHtml(s.gender)}</td>
               <td style="text-align:center;">
-                <span class="${isKeluar ? 'badge-status-keluar' : 'badge-status-aktif'}" onclick="toggleStudentStatus('${escapeHtml(s.induk)}')">
+                <span class="${isKeluar ? 'badge-status-keluar' : 'badge-status-aktif'}" onclick="toggleStudentStatus('${safeInduk}')">
                   ${isKeluar ? 'Keluar' : 'Aktif'}
                 </span>
               </td>
@@ -2696,17 +2814,17 @@
 
                 return `
                   <td class="td-week-cell">
-                    <button type="button" class="week-box-btn ${clsVal}" onclick="cycleAttendanceBox('${escapeHtml(s.induk)}', '${wKey}')">
+                    <button type="button" class="week-box-btn ${clsVal}" data-induk="${safeInduk}" data-week="${wKey}" data-row-idx="${rowIdx}" data-col-idx="${i}" onclick="cycleAttendanceBox('${safeInduk}', '${wKey}')">
                       ${val === "." ? "•" : (val || "-")}
                     </button>
                   </td>
                 `;
               }).join("")}
-              <td style="text-align:center; font-variant-numeric:tabular-nums; font-weight:700; color:#059669;">${h}</td>
-              <td style="text-align:center; font-variant-numeric:tabular-nums; font-weight:700; color:#0284c7;">${sc}</td>
-              <td style="text-align:center; font-variant-numeric:tabular-nums; font-weight:700; color:#d97706;">${ic}</td>
-              <td style="text-align:center; font-variant-numeric:tabular-nums; font-weight:700; color:#dc2626;">${a}</td>
-              <td style="text-align:center; font-variant-numeric:tabular-nums; font-weight:700;">${pct}%</td>
+              <td data-row-stat="h" style="text-align:center; font-variant-numeric:tabular-nums; font-weight:700; color:#059669;">${h}</td>
+              <td data-row-stat="s" style="text-align:center; font-variant-numeric:tabular-nums; font-weight:700; color:#0284c7;">${sc}</td>
+              <td data-row-stat="i" style="text-align:center; font-variant-numeric:tabular-nums; font-weight:700; color:#d97706;">${ic}</td>
+              <td data-row-stat="a" style="text-align:center; font-variant-numeric:tabular-nums; font-weight:700; color:#dc2626;">${a}</td>
+              <td data-row-stat="pct" style="text-align:center; font-variant-numeric:tabular-nums; font-weight:700;">${pct}%</td>
             </tr>
           `;
         }).join("");
@@ -2909,8 +3027,286 @@
       return "D (Kurang)";
     }
 
+    // =========================================================================
+    // DRAG-TO-MARK PRESENSI (SERET KOTAK M1-M10 UNTUK MENGHADIRKAN SISWA)
+    // =========================================================================
+    const DragMark = {
+      isDown: false,
+      isDragging: false,
+      justDragged: false,
+      pointerId: null,
+      startX: 0,
+      startY: 0,
+      startBtn: null,
+      lastRowIdx: -1,
+      lastColIdx: -1,
+      paintedKeys: new Set(),
+      paintedCount: 0,
+      lastSoundTs: 0
+    };
+
+    function getDragBrushMeta(brush) {
+      if (brush === ".") return { label: "Hadir (•)", text: "•", cls: "val-dot", bg: "#065f46" };
+      if (brush === "S") return { label: "Sakit (S)", text: "S", cls: "val-S", bg: "#0369a1" };
+      if (brush === "I") return { label: "Izin (I)", text: "I", cls: "val-I", bg: "#b45309" };
+      if (brush === "A") return { label: "Alfa (A)", text: "A", cls: "val-A", bg: "#b91c1c" };
+      return { label: "Kosong (-)", text: "-", cls: "", bg: "#334155" };
+    }
+
+    function setDragBrush(statusVal) {
+      dragBrushStatus = statusVal;
+      AudioFX.playPop(640);
+      document.querySelectorAll(".drag-brush-btn").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-brush") === statusVal);
+      });
+      const meta = getDragBrushMeta(statusVal);
+      showToast(`Kuas drag aktif: ${meta.label}. Tahan & seret kotak M1–M10.`);
+    }
+
+    function updateDragLiveBadge(show) {
+      const badge = document.getElementById("dragLiveBadge");
+      const txt = document.getElementById("dragLiveBadgeText");
+      if (!badge || !txt) return;
+      if (!show) {
+        badge.classList.remove("show");
+        return;
+      }
+      const meta = getDragBrushMeta(dragBrushStatus);
+      badge.style.background = meta.bg;
+      txt.textContent = `Drag ${meta.label}: ${DragMark.paintedCount} kotak ditandai`;
+      badge.classList.add("show");
+    }
+
+    function updateSingleRowStatsDOM(induk) {
+      const cls = db.subjects[currentSubject] && db.subjects[currentSubject].classes[currentClass];
+      if (!cls) return;
+      const rec = cls.attendance10w[induk] || {};
+      let h = 0, sc = 0, ic = 0, a = 0;
+      for (let w = 1; w <= 10; w++) {
+        const val = rec[`w${w}`] || "";
+        if (val === "." || val === "H") h++;
+        else if (val === "S") sc++;
+        else if (val === "I") ic++;
+        else if (val === "A") a++;
+      }
+      const pct = Math.round((h / 10) * 100);
+      const esc = (window.CSS && CSS.escape) ? CSS.escape(induk) : induk.replace(/"/g, '\\"');
+      const tr = document.querySelector(`#tableBody tr[data-row-induk="${esc}"]`);
+      if (!tr) return;
+      const setStat = (k, v) => {
+        const td = tr.querySelector(`td[data-row-stat="${k}"]`);
+        if (td) td.textContent = v;
+      };
+      setStat("h", h);
+      setStat("s", sc);
+      setStat("i", ic);
+      setStat("a", a);
+      setStat("pct", pct + "%");
+    }
+
+    function paintAttendanceBtnDirect(btn) {
+      if (!btn || !btn.dataset) return;
+      const induk = btn.dataset.induk;
+      const weekKey = btn.dataset.week;
+      if (!induk || !weekKey) return;
+      const cellId = `${induk}__${weekKey}`;
+      if (DragMark.paintedKeys.has(cellId)) return;
+
+      const cls = db.subjects[currentSubject] && db.subjects[currentSubject].classes[currentClass];
+      if (!cls) return;
+      if (!cls.attendance10w[induk]) cls.attendance10w[induk] = {};
+      if (!cls.attendance10wTs) cls.attendance10wTs = {};
+      if (!cls.attendance10wTs[induk]) cls.attendance10wTs[induk] = {};
+
+      DragMark.paintedKeys.add(cellId);
+      DragMark.paintedCount++;
+
+      cls.attendance10w[induk][weekKey] = dragBrushStatus;
+      cls.attendance10wTs[induk][weekKey] = new Date().toISOString();
+
+      const meta = getDragBrushMeta(dragBrushStatus);
+      btn.classList.remove("val-dot", "val-S", "val-I", "val-A");
+      if (meta.cls) btn.classList.add(meta.cls);
+      btn.classList.add("is-drag-painted");
+      btn.textContent = meta.text;
+
+      updateSingleRowStatsDOM(induk);
+      updateDragLiveBadge(true);
+
+      const now = Date.now();
+      if (now - DragMark.lastSoundTs > 55) {
+        DragMark.lastSoundTs = now;
+        AudioFX.playPop(540 + Math.min(DragMark.paintedCount * 10, 220));
+      }
+    }
+
+    function paintInterpolatedGrid(r0, c0, r1, c1) {
+      if (r0 < 0 || c0 < 0 || r1 < 0 || c1 < 0) return;
+      const tbody = document.getElementById("tableBody");
+      if (!tbody) return;
+      // Bresenham line interpolation so rapid vertical/horizontal drags never skip students
+      let dr = Math.abs(r1 - r0);
+      let dc = Math.abs(c1 - c0);
+      let sr = r0 < r1 ? 1 : -1;
+      let sc = c0 < c1 ? 1 : -1;
+      let err = dr - dc;
+      let r = r0, c = c0;
+      let safety = 0;
+      while (safety++ < 250) {
+        const target = tbody.querySelector(`.week-box-btn[data-row-idx="${r}"][data-col-idx="${c}"]`);
+        if (target) paintAttendanceBtnDirect(target);
+        if (r === r1 && c === c1) break;
+        const e2 = 2 * err;
+        if (e2 > -dc) { err -= dc; r += sr; }
+        if (e2 < dr) { err += dr; c += sc; }
+      }
+    }
+
+    function finishAttendanceDrag() {
+      if (!DragMark.isDown) return;
+      const wasDragging = DragMark.isDragging;
+      const count = DragMark.paintedCount;
+
+      DragMark.isDown = false;
+      DragMark.isDragging = false;
+      DragMark.pointerId = null;
+      DragMark.startBtn = null;
+      DragMark.lastRowIdx = -1;
+      DragMark.lastColIdx = -1;
+      DragMark.paintedKeys.clear();
+      DragMark.paintedCount = 0;
+
+      document.body.classList.remove("is-drag-selecting");
+      updateDragLiveBadge(false);
+
+      if (wasDragging) {
+        DragMark.justDragged = true;
+        setTimeout(() => { DragMark.justDragged = false; }, 140);
+        if (count > 0) {
+          saveDatabase();
+          renderStatsTiles();
+          renderTable();
+          const meta = getDragBrushMeta(dragBrushStatus);
+          showToast(`${count} kotak presensi ditandai ${meta.label} melalui drag.`);
+        }
+      }
+    }
+
+    (function bindAttendanceDragEvents() {
+      let autoScrollRaf = null;
+      let lastClientX = 0;
+      let lastClientY = 0;
+
+      function resolveWeekBtnAtPoint(x, y) {
+        const el = document.elementFromPoint(x, y);
+        if (!el || !el.closest) return null;
+        const direct = el.closest("#tableBody .week-box-btn");
+        if (direct) return direct;
+        const td = el.closest("#tableBody td.td-week-cell");
+        return td ? td.querySelector(".week-box-btn") : null;
+      }
+
+      function stopAutoScroll() {
+        if (autoScrollRaf) {
+          cancelAnimationFrame(autoScrollRaf);
+          autoScrollRaf = null;
+        }
+      }
+
+      function stepAutoScroll() {
+        if (!DragMark.isDragging) {
+          stopAutoScroll();
+          return;
+        }
+        const edge = 72;
+        const vh = window.innerHeight || 800;
+        let dy = 0;
+        if (lastClientY > vh - edge) dy = Math.min(18, Math.ceil((lastClientY - (vh - edge)) / 4));
+        else if (lastClientY < edge) dy = -Math.min(18, Math.ceil((edge - lastClientY) / 4));
+
+        if (dy !== 0) {
+          window.scrollBy(0, dy);
+          const hit = resolveWeekBtnAtPoint(lastClientX, Math.max(4, Math.min(vh - 4, lastClientY)));
+          if (hit) {
+            const curR = Number(hit.dataset.rowIdx);
+            const curC = Number(hit.dataset.colIdx);
+            if (DragMark.lastRowIdx >= 0 && DragMark.lastColIdx >= 0) {
+              paintInterpolatedGrid(DragMark.lastRowIdx, DragMark.lastColIdx, curR, curC);
+            } else {
+              paintAttendanceBtnDirect(hit);
+            }
+            DragMark.lastRowIdx = curR;
+            DragMark.lastColIdx = curC;
+          }
+        }
+        autoScrollRaf = requestAnimationFrame(stepAutoScroll);
+      }
+
+      document.addEventListener("pointerdown", (e) => {
+        if (currentView !== "attendance") return;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        const btn = e.target && e.target.closest ? e.target.closest("#tableBody .week-box-btn") : null;
+        if (!btn) return;
+
+        DragMark.isDown = true;
+        DragMark.isDragging = false;
+        DragMark.pointerId = e.pointerId;
+        DragMark.startX = e.clientX;
+        DragMark.startY = e.clientY;
+        lastClientX = e.clientX;
+        lastClientY = e.clientY;
+        DragMark.startBtn = btn;
+        DragMark.lastRowIdx = Number(btn.dataset.rowIdx);
+        DragMark.lastColIdx = Number(btn.dataset.colIdx);
+        DragMark.paintedKeys.clear();
+        DragMark.paintedCount = 0;
+      });
+
+      document.addEventListener("pointermove", (e) => {
+        if (!DragMark.isDown || currentView !== "attendance") return;
+        if (DragMark.pointerId !== null && e.pointerId !== DragMark.pointerId) return;
+
+        lastClientX = e.clientX;
+        lastClientY = e.clientY;
+        const hitBtn = resolveWeekBtnAtPoint(e.clientX, e.clientY);
+        const dist = Math.hypot(e.clientX - DragMark.startX, e.clientY - DragMark.startY);
+
+        if (!DragMark.isDragging) {
+          const movedToOtherCell = hitBtn && hitBtn !== DragMark.startBtn;
+          if (!movedToOtherCell && dist < 10) return;
+          DragMark.isDragging = true;
+          document.body.classList.add("is-drag-selecting");
+          if (DragMark.startBtn) paintAttendanceBtnDirect(DragMark.startBtn);
+          if (!autoScrollRaf) autoScrollRaf = requestAnimationFrame(stepAutoScroll);
+        }
+
+        if (DragMark.isDragging) {
+          e.preventDefault();
+          if (hitBtn) {
+            const curR = Number(hitBtn.dataset.rowIdx);
+            const curC = Number(hitBtn.dataset.colIdx);
+            if (DragMark.lastRowIdx >= 0 && DragMark.lastColIdx >= 0) {
+              paintInterpolatedGrid(DragMark.lastRowIdx, DragMark.lastColIdx, curR, curC);
+            } else {
+              paintAttendanceBtnDirect(hitBtn);
+            }
+            DragMark.lastRowIdx = curR;
+            DragMark.lastColIdx = curC;
+          }
+        }
+      }, { passive: false });
+
+      const onEnd = () => {
+        stopAutoScroll();
+        finishAttendanceDrag();
+      };
+      window.addEventListener("pointerup", onEnd);
+      window.addEventListener("pointercancel", onEnd);
+    })();
+
     // State Updates (dengan per-cell timestamp agar sinkron antar perangkat tanpa konflik)
     function cycleAttendanceBox(induk, weekKey) {
+      if (DragMark.justDragged) return;
       AudioFX.playPop();
       const cls = db.subjects[currentSubject].classes[currentClass];
       if (!cls.attendance10w[induk]) cls.attendance10w[induk] = {};
