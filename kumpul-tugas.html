@@ -913,6 +913,17 @@
                 <span>Pilih Tugas / Pertemuan Yang Dikumpulkan</span>
               </label>
               <select id="taskSelect" class="form-control" onchange="onTaskChange(this.value)">
+                <optgroup label="XI DKV · Semester 2 · ILM 30 Detik (sampai STS)">
+                  <option value="s2-01">Tugas 1 · Pertemuan 01: Footage &amp; VO ILM</option>
+                  <option value="s2-02">Tugas 2 · Pertemuan 02: Rough Cut ILM &amp; VO Bersih</option>
+                  <option value="s2-06">Tugas 3 · Pertemuan 06: ILM Final 30 Detik (STS)</option>
+                </optgroup>
+                <optgroup label="XI DKV · Semester 2 · Short Movie (sampai SAS)">
+                  <option value="s2-08">Tugas 4 · Pertemuan 08: Footage Lengkap Short Movie</option>
+                  <option value="s2-09">Tugas 5 · Pertemuan 09: Rough Cut dengan J Cut &amp; L Cut</option>
+                  <option value="s2-12">Tugas 6 · Pertemuan 12: Short Movie Final (SAS)</option>
+                </optgroup>
+                <!-- Tugas semester 1 disembunyikan sementara. Hapus tanda komentar ini untuk menampilkannya lagi.
                 <optgroup label="1. Editing Audio &amp; Video (Kelas XI DKV)">
                   <option value="pr-01">Tugas 01: Pra-Produksi Iklan Produk &amp; Storyboard Produk</option>
                   <option value="pr-02">Tugas 02: Foldering (5 Folder) &amp; Rough Cut Cepat (Tombol Q &amp; W)</option>
@@ -928,8 +939,9 @@
                   <option value="ae-05">Tugas 4 PL (Pertemuan 05): Pengerjaan Animasi Logo (Komposisi 3D, Integrasi Teks, Lighting &amp; Glow)</option>
                   <option value="ae-06">Tugas 5 PL (Pertemuan 06 - Final): Sound Design &amp; Animasi Logo Master Bumper (5–7 Detik .MP4 Full HD)</option>
                 </optgroup>
-                <optgroup label="Dasar-Dasar DKV (Kelas X DKV)">
-                  <option value="dkvx-01">Tugas Kelas X DKV: Karya Praktik Dasar Desain Komunikasi Visual</option>
+                -->
+                <optgroup label="X DKV · Dasar-Dasar DKV">
+                  <option value="dkvx-01">Tugas 1: Karya Praktik Dasar Desain Komunikasi Visual</option>
                 </optgroup>
               </select>
               <div id="taskGuideBox" style="margin-top:12px; padding:12px 14px; background:rgba(37,99,235,0.06); border-left:3.5px solid #2563eb; border-radius:0 10px 10px 0; font-size:0.84rem; color:#1e293b; line-height:1.55;"></div>
@@ -1244,6 +1256,60 @@
         deadline: "Akhir November 2026, 23:59 WIB",
         guide: "<strong>Apa yang dikumpulkan?</strong> File Video Akhir (<strong>format .MP4 Full HD 1080p, Ctrl + M H.264</strong>) yang sudah melalui tahap: (1) <strong>Color Grading</strong> (Lumetri Color / Adjustment Layer), (2) Suara Narator -6 dB &amp; Musik Audio Ducking -24 dB, (3) B-Roll &amp; Green Screen rapi, (4) Lower Third / Running Text bebas typo, dan (5) Lolos cek Quality Control 5 titik. Unggah file atau tautan Google Drive (akses publik) di bawah!"
       },
+      "s2-01": {
+        id: "s2-01",
+        subjectKey: "editing_audio_video",
+        subject: "Editing Audio & Video (Semester 2)",
+        week: "Semester 2 Pertemuan 01",
+        title: "Tugas 1 · Pertemuan 01: Footage & VO ILM",
+        deadline: "Sebelum Pertemuan 02",
+        guide: "<strong>Apa yang dikumpulkan?</strong> Kelompok mengunggah footage untuk semua panel storyboard, rekaman VO, dan room tone dalam satu folder Drive.<br>• Foto naskah dua kolom dan storyboard dengan paraf ACC guru.<br>• Footage untuk setiap panel storyboard, direkam landscape 1080p, minimal 2 take tiap shot.<br>• Rekaman VO 2 sampai 3 versi.<br>• Rekaman room tone 5 detik.<br><strong>Nama file:</strong> <code>S2-01_Kelas_NamaKelompok_FootageVO</code>"
+      },
+      "s2-02": {
+        id: "s2-02",
+        subjectKey: "editing_audio_video",
+        subject: "Editing Audio & Video (Semester 2)",
+        week: "Semester 2 Pertemuan 02",
+        title: "Tugas 2 · Pertemuan 02: Rough Cut ILM & VO Bersih",
+        deadline: "Pertemuan Berikutnya, 23:59 WIB",
+        guide: "<strong>Apa yang dikumpulkan?</strong> Kelompok mengumpulkan screenshot timeline rough cut 30 detik dan screenshot pengaturan denoise pada VO.<br>• Footage dan VO dari Pertemuan 01 sudah ada di folder 01. Footage dan 02. Audio.<br>• Screenshot 5 folder proyek di Drive D:.<br>• Screenshot timeline rough cut sesuai storyboard, durasi sekitar 30 detik.<br>• VO di track A1 dengan Reduce Noise atau DeNoise aktif.<br>• Level VO berada di sekitar -6 dB (meter tidak menyentuh merah).<br><strong>Nama file:</strong> <code>S2-02_Kelas_NamaKelompok_RoughCut</code>"
+      },
+      "s2-06": {
+        id: "s2-06",
+        subjectKey: "editing_audio_video",
+        subject: "Editing Audio & Video (Semester 2)",
+        week: "Semester 2 Pertemuan 06",
+        title: "Tugas 3 · Pertemuan 06: ILM Final 30 Detik (STS)",
+        deadline: "Hari Penilaian Sumatif Tengah Semester",
+        guide: "<strong>Apa yang dikumpulkan?</strong> Kelompok mengumpulkan file ILM final format MP4 1080p berdurasi 30 detik, lalu mempresentasikannya di kelas.<br>• File MP4 H.264 1920x1080, durasi 30 detik.<br>• Pesan dan kalimat ajakan tersampaikan dengan jelas.<br>• VO bersih dan musik memakai audio ducking.<br>• Teks dan penutup di dalam safe margin, warna antar shot sudah disamakan.<br>• Presentasi kelompok di depan kelas.<br><strong>Nama file:</strong> <code>S2-06_Kelas_NamaKelompok_ILM_Final</code>"
+      },
+      "s2-08": {
+        id: "s2-08",
+        subjectKey: "editing_audio_video",
+        subject: "Editing Audio & Video (Semester 2)",
+        week: "Semester 2 Pertemuan 08",
+        title: "Tugas 4 · Pertemuan 08: Footage Lengkap Short Movie",
+        deadline: "Akhir Pertemuan 08",
+        guide: "<strong>Apa yang dikumpulkan?</strong> Kelompok mengunggah link Drive berisi semua footage dan rekaman suara dari lokasi 1 dan lokasi 2 yang sudah diberi nama rapi.<br>• Footage semua shot di shot list dari 2 lokasi, minimal 2 take tiap shot.<br>• Rekaman suara dari HP kedua untuk semua adegan dialog.<br>• Nama file mengikuti pola adegan, shot, dan take.<br>• Foto shot list yang sudah dicentang.<br><strong>Nama file:</strong> <code>S2-08_Kelas_NamaKelompok_Footage</code>"
+      },
+      "s2-09": {
+        id: "s2-09",
+        subjectKey: "editing_audio_video",
+        subject: "Editing Audio & Video (Semester 2)",
+        week: "Semester 2 Pertemuan 09",
+        title: "Tugas 5 · Pertemuan 09: Rough Cut dengan J Cut & L Cut",
+        deadline: "Pertemuan Berikutnya, 23:59 WIB",
+        guide: "<strong>Apa yang dikumpulkan?</strong> Kelompok mengumpulkan screenshot timeline rough cut dan menandai bagian yang memakai J cut dan L cut.<br>• Rough cut sesuai urutan naskah, durasi 2 sampai 3 menit.<br>• Suara dialog sudah sinkron dengan gambar.<br>• Minimal satu J cut dan satu L cut dengan marker.<br>• Take yang tidak terpakai tidak tertinggal di timeline.<br><strong>Nama file:</strong> <code>S2-09_Kelas_NamaKelompok_RoughCut</code>"
+      },
+      "s2-12": {
+        id: "s2-12",
+        subjectKey: "editing_audio_video",
+        subject: "Editing Audio & Video (Semester 2)",
+        week: "Semester 2 Pertemuan 12",
+        title: "Tugas 6 · Pertemuan 12: Short Movie Final (SAS)",
+        deadline: "Hari Penilaian Sumatif Akhir Semester",
+        guide: "<strong>Apa yang dikumpulkan?</strong> Kelompok mengumpulkan film pendek final format MP4 1080p berdurasi 2 sampai 3 menit, lalu memutarnya di kelas.<br>• File MP4 H.264 1920x1080, durasi 2 sampai 3 menit.<br>• Cerita mengikuti struktur tiga babak dengan paling banyak 2 lokasi.<br>• Minimal satu J cut dan satu L cut.<br>• Audio tertata di 3 track dengan dialog jelas.<br>• Color grading, judul pembuka, dan credit penutup lengkap.<br><strong>Nama file:</strong> <code>S2-12_Kelas_NamaKelompok_ShortMovie_Final</code>"
+      },
       "ae-01": {
         id: "ae-01",
         subjectKey: "perangkat_lunak",
@@ -1332,7 +1398,7 @@
     let gasWebAppUrl = "https://script.google.com/macros/s/AKfycbwFaoP2y-oVHt3Ta7pgcS2ncljzRNZ0MtKAIdECVdmDeFFYkUQ8M3Q2uURo5twhDz2XxA/exec";
 
     let currentMethod = 'file';
-    let selectedTaskId = 'pr-03';
+    let selectedTaskId = 's2-01';
     let currentSelectedFile = null;
     let isFileValid = true;
 
@@ -1421,7 +1487,7 @@
       // 1. Baca query param ?id=... dan ?kelas=...
       const urlParams = new URLSearchParams(window.location.search);
       const queryId = urlParams.get('id');
-      if (queryId && ASSIGNMENTS[queryId]) {
+      if (queryId && ASSIGNMENTS[queryId] && document.querySelector('#taskSelect option[value="' + queryId + '"]')) {
         selectedTaskId = queryId;
       }
       const taskSelectEl = document.getElementById('taskSelect');
@@ -1576,7 +1642,7 @@
     function onTaskChange(taskId) {
       AudioFX.playWhoosh();
       selectedTaskId = taskId;
-      const task = ASSIGNMENTS[taskId] || ASSIGNMENTS['pr-03'];
+      const task = ASSIGNMENTS[taskId] || ASSIGNMENTS['s2-01'];
 
       document.getElementById('taskSubjectTag').textContent = task.subject;
       document.getElementById('taskDeadlineTag').textContent = task.deadline;
@@ -1713,7 +1779,7 @@
           .join(', ');
       }
 
-      const task = ASSIGNMENTS[selectedTaskId] || ASSIGNMENTS['pr-03'];
+      const task = ASSIGNMENTS[selectedTaskId] || ASSIGNMENTS['s2-01'];
       const taskTitle = task.title;
 
       let detailKarya = '';
@@ -1743,7 +1809,7 @@
 
     function updatePreview() {
       const className = (document.getElementById('classSelect') && document.getElementById('classSelect').value) || 'Kelas XI - 1';
-      const task = ASSIGNMENTS[selectedTaskId] || ASSIGNMENTS['pr-03'];
+      const task = ASSIGNMENTS[selectedTaskId] || ASSIGNMENTS['s2-01'];
       const dlTag = document.getElementById('taskDeadlineTag');
       if (dlTag && task) {
         if (task.classDeadlines && task.classDeadlines[className]) {
@@ -1853,7 +1919,7 @@
 
       const now = new Date();
       const subId = "sub_" + now.getTime() + "_" + Math.random().toString(36).slice(2, 7);
-      const task = ASSIGNMENTS[selectedTaskId] || ASSIGNMENTS['pr-03'];
+      const task = ASSIGNMENTS[selectedTaskId] || ASSIGNMENTS['s2-01'];
       const cleanClass = className.replace(/\s+/g, "_");
       const cleanGroup = groupNum.replace(/\s+/g, "_");
       const fileSizeMB = currentSelectedFile ? (currentSelectedFile.size / (1024 * 1024)).toFixed(2) + " MB" : "-";
