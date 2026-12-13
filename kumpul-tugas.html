@@ -146,9 +146,18 @@
     /* Grid Layout: Form on Left, Live Preview on Right */
     .form-layout-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
       gap: 26px;
       align-items: start;
+    }
+    .form-col, .preview-col, .portal-card, .task-select-box {
+      min-width: 0;
+      max-width: 100%;
+    }
+    select.form-control {
+      max-width: 100%;
+      min-width: 0;
+      text-overflow: ellipsis;
     }
 
     /* Card Panels */
@@ -646,7 +655,7 @@
     /* Responsive for Tablet & Mobile (up to 1080x1920) */
     @media (max-width: 820px) {
       .form-layout-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 24px;
       }
 
@@ -847,8 +856,8 @@
       color: var(--text-main);
     }
   </style>
-  <link rel="stylesheet" href="/assets/pwa-mobile.css?v=20261213b">
-  <script defer src="/assets/pwa-shell.js?v=20261213b"></script>
+  <link rel="stylesheet" href="/assets/pwa-mobile.css?v=20261213c">
+  <script defer src="/assets/pwa-shell.js?v=20261213c"></script>
 </head>
 <body class="lusion-canvas kumpul-tugas-page" data-kumpul-tab="form">
 
@@ -873,7 +882,7 @@
             Kirim tautan Google Drive / YouTube atau unggah berkas karya langsung. Data otomatis masuk ke Rekap Tugas Guru.
           </p>
           <div class="hero-meta-chips">
-            <span class="hero-meta-chip">Premiere Pro &amp; After Effects</span>
+            <span class="hero-meta-chip">Editing Audio &amp; Video • Premiere Pro</span>
             <span class="hero-meta-chip">Upload Berkas atau Tautan Drive</span>
             <span class="hero-meta-chip">Tercatat ke Dashboard Guru</span>
           </div>

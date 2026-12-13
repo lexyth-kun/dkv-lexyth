@@ -2373,45 +2373,48 @@ function waveToDeckProgress(idx) {
 
 const CURRICULUM_LEDGER_GROUPS = [
   {
-    title: "Editing Audio & Video (Adobe Premiere Pro)",
+    title: "Semester 2 • Editing Audio & Video (Aktif — 11 Pertemuan)",
     rows: [
-      { code: "M01", label: "Pra-Produksi & Storyboard 6 Frame (TVC)", note: "Ide, Tema, Konsep, Monolog & 6 Frame", weekId: "pr-01" },
-      { code: "M02", label: "Rough Cut & Foldering (Q, W, I, O)", note: "5 Subfolder Drive D:, 4 Panel & Ripple Edit", weekId: "pr-02" },
-      { code: "M03", label: "Tata Suara: Audio Denoise & Ducking", note: "3 Jalur A1–A3, Gain -6 dB & Ducking 4 Titik", weekId: "pr-03" },
-      { code: "M04", label: "Grafis Siaran: Lower Third & Running Text", note: "Safe Margins, Track V4 & Tipografi Berita", weekId: "pr-04" },
+      { code: "S2-01", label: "Shooting Profesional di Area Sekolah", note: "Standar set komersial, cahaya & A-Roll ILM", weekId: "s2-01" },
+      { code: "S2-02", label: "Dailies Audit, B-Roll & Rekam VO", note: "5-Shot B-Roll, Continuity & Room Tone 30d", weekId: "s2-02" },
+      { code: "S2-03", label: "Lab Editing 1: Rough Cut, B-Roll & Ultra Key", note: "5 Folder Drive D:, V1–V3 & Chroma Key", weekId: "s2-03" },
+      { code: "S2-04", label: "Lab Editing 2: Audio Finishing & Grafis CTA", note: "VO -6 dB, Ducking -24 dB & Safe Margins", weekId: "s2-04" },
+      { code: "S2-05", label: "PROYEK STS: ILM Proper 45–60 Detik", note: "Lumetri Color Grading, QC 5 Titik & Export", weekId: "s2-05" },
+      { code: "S2-06", label: "Pra-Produksi Short Movie 3 Menit", note: "3 Babak, Floor Plan 180° & Table Read", weekId: "s2-06" },
+      { code: "S2-11", label: "PROYEK SAS: Short Movie 3 Menit Full HD", note: "J/L-Cut, Sound 5 Track, Scopes & Credits", weekId: "s2-11" },
     ],
   },
   {
-    title: "Motion Graphics (Adobe After Effects)",
+    title: "Arsip Semester 1 (4 Pertemuan) & Semester 3 Lanjutan",
     rows: [
-      { code: "AE01", label: "Dasar Composition & Keyframe", note: "Modul Pertemuan 01 AE", href: "/ae-pertemuan-1.html" },
-      { code: "AE02", label: "Shape Layer & Kinetic Motion", note: "Modul Pertemuan 02 AE", href: "/ae-pertemuan-2.html" },
-      { code: "AE03", label: "Masking, Track Matte & Transitions", note: "Modul Pertemuan 03 AE", href: "/ae-pertemuan-3.html" },
-      { code: "AE04", label: "Tipografi Gerak & Lower Third AE", note: "Modul Pertemuan 04 AE", href: "/ae-pertemuan-4.html" },
-      { code: "AE05", label: "Motion Tracking & Visual Compositing", note: "Modul Pertemuan 05 AE", href: "/ae-pertemuan-5.html" },
-      { code: "AE06", label: "Finishing Bumper Studio & Render", note: "Modul Pertemuan 06 AE", href: "/ae-pertemuan-6.html" },
+      { code: "S1-01", label: "Pra-Produksi & Storyboard 6 Frame (Arsip)", note: "Ide, Tema, Konsep, Monolog & 6 Frame", weekId: "pr-01" },
+      { code: "S1-02", label: "Rough Cut & Foldering Q, W, I, O (Arsip)", note: "5 Subfolder Drive D:, 4 Panel & Ripple Edit", weekId: "pr-02" },
+      { code: "S1-03", label: "Tata Suara: Audio DeNoise & Ducking (Arsip)", note: "3 Jalur A1–A3, Gain -6 dB & Ducking 4 Titik", weekId: "pr-03" },
+      { code: "S1-04", label: "Grafis Siaran: Lower Third & Running Text", note: "Safe Margins, Track V4 & Tipografi Berita", weekId: "pr-04" },
+      { code: "S3-05", label: "Semester 3 Pra-STS: TVC Komersial 16:9 + 9:16", note: "60fps Hero Shot, Speed Ramp & Auto Reframe", weekId: "s3-05" },
+      { code: "S3-11", label: "Semester 3 Pra-SAS: Mini Dokumenter + Showreel", note: "Wawancara 2 Cam, Radio Cut & -14 LUFS", weekId: "s3-11" },
     ],
   },
   {
-    title: "Portal & Kanal Resmi Kelas XI DKV",
+    title: "Portal & Kanal Resmi Kelas DKV",
     rows: [
-      { code: "001", label: "Absensi Digital Kelas", note: "Presensi siswa XI DKV SMK Bina Bangsa", href: "/absensi" },
-      { code: "002", label: "Kumpul Tugas Karya", note: "Upload link tugas video & storyboard", href: "/kumpul-tugas" },
-      { code: "003", label: "Materi Siswa Terpadu", note: "Akses slide PDF & panduan belajar", href: "/materi-siswa" },
-      { code: "004", label: "Galeri & Database Tugas", note: "Arsip progres & hasil proyek kelas", href: "/database-tugas" },
+      { code: "001", label: "Panduan Shooting Profesional", note: "Diagram 180°, cahaya, kru & Call Sheet A4", href: "/panduan-shooting-pro.html" },
+      { code: "002", label: "Kumpul Tugas Karya Siswa", note: "Upload link tugas video & storyboard", href: "/kumpul-tugas" },
+      { code: "003", label: "Materi Siswa Terpadu", note: "Akses slide 2 semester & kuis singkat", href: "/materi-siswa" },
+      { code: "004", label: "RuangKuis Pra-STS & Pra-SAS", note: "Bank soal resmi di quiz.smkbinabangsa.biz.id", href: "https://quiz.smkbinabangsa.biz.id" },
     ],
   },
 ];
 
 const ECOSYSTEM_TOOLS = [
   { badge: "Pr", name: "Premiere Pro", sub: "Editing & Timeline" },
-  { badge: "Ae", name: "After Effects", sub: "Motion Graphics" },
   { badge: "Au", name: "Audio Mixing", sub: "DeNoise & Ducking" },
-  { badge: "Ps", name: "Graphic Design", sub: "Poster & Broadcast" },
-  { badge: "Lu", name: "Lumetri Color", sub: "Grading & QC" },
-  { badge: "AI", name: "AI Creative", sub: "Ideation & Riset" },
-  { badge: "UI", name: "Web Design", sub: "Portal Interaktif" },
-  { badge: "TV", name: "TVC & Berita", sub: "Storyboard 16:9" },
+  { badge: "Lu", name: "Lumetri Color", sub: "Scopes & Grading" },
+  { badge: "Cam", name: "Field Shooting", sub: "16:9 & 180° Rule" },
+  { badge: "Fx", name: "Ultra Key", sub: "Chroma & B-Roll" },
+  { badge: "Eg", name: "Essential Graphics", sub: "Lower Third & Roll" },
+  { badge: "UI", name: "Web Portal", sub: "dkv.smkbinabangsa" },
+  { badge: "Qz", name: "RuangKuis", sub: "Pra-STS & Pra-SAS" },
 ];
 
 export function mountLusionAboutView({ container, profile, soundEngine, onNavigate, onOpenDetail }) {
@@ -2577,11 +2580,11 @@ export function mountLusionAboutView({ container, profile, soundEngine, onNaviga
                 <h2 class="dkv-deck-title" id="dkvLedgerHeading">Struktur Kelas</h2>
 
                 <div class="dkv-ledger-metric">
-                  <span class="dkv-ledger-big">10</span>
-                  <span class="dkv-ledger-unit">Modul</span>
+                  <span class="dkv-ledger-big">26</span>
+                  <span class="dkv-ledger-unit">Pertemuan</span>
                 </div>
                 <p class="dkv-ledger-caption">
-                  4 Pertemuan Editing Audio &amp; Video (Premiere Pro) + 6 Modul Motion Graphics (After Effects) dan 4 Portal Kelas Digital.
+                  Arsip Semester 1 (4 Pertemuan) + Semester 2 (11 Pertemuan ILM &amp; Short Movie) + Semester 3 (11 Pertemuan TVC &amp; Dokumenter).
                 </p>
 
                 <a href="/materi-siswa" class="dkv-btn-ghost dkv-ledger-cta" data-cursor="hover">

@@ -750,7 +750,7 @@
             },
             {
                   "id": "q2",
-                  "question": "Saat syuting di ruang kelas siang hari, penempatan talent yang menghasilkan pencahayaan lembut paling sinematik seperti iklan Fore/Scarlett adalah...",
+                  "question": "Saat syuting di ruang kelas siang hari, penempatan talent yang menghasilkan pencahayaan lembut paling sinematik seperti standar iklan beauty/lifestyle adalah...",
                   "options": [
                         "Talent membelakangi jendela terang agar menjadi siluet",
                         "Talent tepat di bawah lampu neon tengah ruangan",
@@ -794,7 +794,7 @@
             },
             {
                   "id": "e2",
-                  "question": "Jelaskan teknik 'Overlap Action' yang biasa dipakai di produksi iklan seperti Tango agar potongan gambar dari Medium Shot ke Close-Up terlihat mulus di Premiere Pro!",
+                  "question": "Jelaskan teknik 'Overlap Action' yang biasa dipakai di produksi iklan komersial dinamis agar potongan gambar dari Medium Shot ke Close-Up terlihat mulus di Premiere Pro!",
                   "placeholder": "Tulis jawaban singkatmu di sini...",
                   "keywords": [
                         "ulang",
@@ -1591,7 +1591,7 @@
     "s3-01": {
       "id": "s3-01",
       "subject": "Editing Audio & Video • Semester 3 M01",
-      "title": "Bedah TVC Komersial (Mitsubishi–Susu Kido) & Shooting Hero Product Tabletop/Outdoor",
+      "title": "Bedah TVC Komersial & Shooting Hero Product Tabletop/Outdoor",
       "mcq": [
             {
                   "id": "q1",

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Panduan Shooting Profesional | Editing Audio &amp; Video — SMK Bina Bangsa</title>
-  <meta name="description" content="Panduan bimbingan shooting layaknya profesional di area sekolah SMK Bina Bangsa berbasis pengalaman produksi iklan komersial Mitsubishi, Fore, Scarlett, Tango, dan Susu Kido." />
+  <meta name="description" content="Panduan bimbingan shooting layaknya profesional di area sekolah SMK Bina Bangsa: standar set produksi komersial, pencahayaan alami, diagram 180 derajat, protokol kru & checklist Pra-REC." />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=bb2" />
   <link rel="icon" href="/favicon.ico?v=bb2" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=bb2" />
@@ -233,13 +233,14 @@
     .slate-row {
       display: flex;
       justify-content: space-between;
-      gap: 1rem;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
       padding: 0.5rem 0;
       border-bottom: 1px dashed rgba(148, 163, 184, 0.25);
     }
     .slate-row:last-child { border-bottom: none; padding-bottom: 0; }
     .slate-key { color: #94A3B8; }
-    .slate-val { color: #F8FAFC; font-weight: 700; text-align: right; }
+    .slate-val { color: #F8FAFC; font-weight: 700; text-align: right; min-width: 0; overflow-wrap: anywhere; }
 
     /* Main Content Flow */
     .page-main {
@@ -250,6 +251,7 @@
       flex-direction: column;
       gap: 3rem;
     }
+    .page-main > section { min-width: 0; max-width: 100%; }
 
     .section-head {
       margin-bottom: 1.25rem;
@@ -369,7 +371,7 @@
     /* Section 2: Bespoke SVG Cinematography Diagrams */
     .diagram-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
       gap: 1.25rem;
     }
     .diagram-card {
@@ -515,7 +517,7 @@
     }
     .check-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
       gap: 0.65rem;
     }
     .check-item {
@@ -590,7 +592,7 @@
     }
     .callsheet-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
       gap: 0.75rem;
       margin-top: 0.85rem;
     }
@@ -614,6 +616,17 @@
 
     @media (max-width: 860px) {
       .hero-inner, .brand-panel-inner, .two-col-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .header-inner { padding: 0.75rem 0.9rem; }
+      .hero-inner { padding: 1.5rem 0.9rem; gap: 1.25rem; }
+      .page-main { padding: 1.5rem 0.9rem 3rem; gap: 2.25rem; }
+      .brand-panel-inner { padding: 1.05rem; gap: 1rem; }
+      .panel-card, .checklist-shell, .callsheet-box { padding: 1.05rem; }
+      .slate-row { flex-direction: column; gap: 0.15rem; }
+      .slate-val { text-align: left; }
+      .nav-btn { font-size: 0.78rem; padding: 0.4rem 0.72rem; }
+      .btn-action { width: 100%; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -657,10 +670,10 @@
         </div>
         <h1>Panduan Bimbingan Shooting Layaknya Profesional</h1>
         <p class="hero-lead">
-          Standar kerja set produksi iklan komersial yang diterjemahkan langsung ke lapangan SMK Bina Bangsa — diangkat dari pengalaman produksi iklan <strong>Mitsubishi, Fore, Scarlett, Tango, dan Susu Kido</strong> untuk membimbing siswa menghasilkan <strong>ILM Proper (STS)</strong>, <strong>Short Movie 3 Menit (SAS)</strong>, dan <strong>TVC Komersial</strong>.
+          Standar kerja set produksi komersial yang diterjemahkan langsung ke lapangan SMK Bina Bangsa — mencakup <strong>5 pilar teknis produksi (Otomotif/Motion, F&amp;B Lifestyle, Beauty Clean Light, Dynamic Action &amp; Drama Continuity)</strong> untuk membimbing siswa menghasilkan <strong>ILM Proper (STS)</strong>, <strong>Short Movie 3 Menit (SAS)</strong>, dan <strong>TVC Komersial</strong>.
         </p>
         <div class="hero-actions">
-          <a href="#studi-brand" class="btn-action solid">Bedah 5 Standar Iklan</a>
+          <a href="#studi-genre" class="btn-action solid">Bedah 5 Pilar Produksi</a>
           <a href="#checklist-set" class="btn-action outline">Buka Checklist Pra-REC</a>
           <button type="button" class="btn-action outline" onclick="window.print()">Cetak Lembar Call Sheet (A4)</button>
         </div>
@@ -672,7 +685,7 @@
           <div class="slate-row"><span class="slate-key">PRODUCTION</span><span class="slate-val">XI–XII DKV SMK BINA BANGSA</span></div>
           <div class="slate-row"><span class="slate-key">MENTOR / GURU</span><span class="slate-val">ADRIAN ALI MUTHI</span></div>
           <div class="slate-row"><span class="slate-key">MAPEL</span><span class="slate-val">EDITING AUDIO &amp; VIDEO</span></div>
-          <div class="slate-row"><span class="slate-key">REFERENSI SET</span><span class="slate-val">MITSUBISHI • FORE • SCARLETT • TANGO • KIDO</span></div>
+          <div class="slate-row"><span class="slate-key">STANDAR SET</span><span class="slate-val">MOTION • DEPTH • LIGHT • ACTION • CONTINUITY</span></div>
           <div class="slate-row"><span class="slate-key">ATURAN UTAMA</span><span class="slate-val">90% KUALITAS SEBELUM TEKAN REC</span></div>
         </div>
       </aside>
@@ -680,28 +693,28 @@
   </section>
 
   <main id="main-content" class="page-main" tabindex="-1">
-    <!-- SECTION 1: 5 BRAND CASE STUDY TABS -->
-    <section id="studi-brand" aria-labelledby="heading-brands">
+    <!-- SECTION 1: 5 COMMERCIAL GENRE PILLARS TABS -->
+    <section id="studi-genre" aria-labelledby="heading-brands">
       <div class="section-head">
-        <h2 id="heading-brands">1. Menerjemahkan Standar 5 Produksi Iklan Komersial ke Area Sekolah</h2>
-        <p>Alat boleh memakai kamera HP + tripod + reflektor karton sekolah, tetapi disiplin set, cara membaca cahaya, dan penyutradaraan tetap mengikuti standar industri. Pilih setiap studi iklan di bawah ini:</p>
+        <h2 id="heading-brands">1. Menerjemahkan 5 Pilar Standar Set Komersial ke Area Sekolah</h2>
+        <p>Alat boleh memakai kamera HP + tripod + reflektor karton sekolah, tetapi disiplin set, cara membaca cahaya, dan penyutradaraan tetap mengikuti standar produksi industri. Pilih setiap pilar teknis di bawah ini:</p>
       </div>
 
       <div class="brand-tabs-shell">
-        <div class="brand-tablist" role="tablist" aria-label="Studi Kasus 5 Produksi Iklan Komersial">
-          <button type="button" class="brand-tab" role="tab" id="tab-mitsubishi" aria-selected="true" data-panel="panel-mitsubishi">1. Mitsubishi</button>
-          <button type="button" class="brand-tab" role="tab" id="tab-fore" aria-selected="false" data-panel="panel-fore">2. Fore Coffee</button>
-          <button type="button" class="brand-tab" role="tab" id="tab-scarlett" aria-selected="false" data-panel="panel-scarlett">3. Scarlett</button>
-          <button type="button" class="brand-tab" role="tab" id="tab-tango" aria-selected="false" data-panel="panel-tango">4. Tango</button>
-          <button type="button" class="brand-tab" role="tab" id="tab-kido" aria-selected="false" data-panel="panel-kido">5. Susu Kido</button>
+        <div class="brand-tablist" role="tablist" aria-label="5 Pilar Standar Set Produksi Komersial">
+          <button type="button" class="brand-tab" role="tab" id="tab-motion" aria-selected="true" data-panel="panel-motion">1. Otomotif &amp; Motion</button>
+          <button type="button" class="brand-tab" role="tab" id="tab-fnb" aria-selected="false" data-panel="panel-fnb">2. F&amp;B &amp; Lifestyle</button>
+          <button type="button" class="brand-tab" role="tab" id="tab-beauty" aria-selected="false" data-panel="panel-beauty">3. Beauty &amp; Clean Light</button>
+          <button type="button" class="brand-tab" role="tab" id="tab-action" aria-selected="false" data-panel="panel-action">4. Snack &amp; Action</button>
+          <button type="button" class="brand-tab" role="tab" id="tab-drama" aria-selected="false" data-panel="panel-drama">5. Drama &amp; Continuity</button>
         </div>
 
-        <div id="panel-mitsubishi" role="tabpanel" aria-labelledby="tab-mitsubishi" tabindex="0">
+        <div id="panel-motion" role="tabpanel" aria-labelledby="tab-motion" tabindex="0">
           <div class="brand-panel-inner">
             <div>
-              <span class="brand-tag">AUTOMOTIVE • HERO ANGLE &amp; MOTION</span>
-              <h3>Mitsubishi — Skala Gagah, Leading Lines &amp; Gerakan Kamera Berniat</h3>
-              <p>Pada produksi iklan otomotif, kekuatan visual lahir dari sudut pandang sedikit rendah (low-angle), garis perspektif jalan/ruang yang memandu mata ke subjek, dan pergerakan kamera mulus tanpa goyang asal jalan.</p>
+              <span class="brand-tag">PILAR 01 • HERO ANGLE &amp; MOTION</span>
+              <h3>Iklan Otomotif &amp; Dynamic Motion — Skala Gagah, Leading Lines &amp; Gerak Berniat</h3>
+              <p>Pada produksi visual otomotif dan dinamis, kekuatan gambar lahir dari sudut pandang sedikit rendah (low-angle), garis perspektif jalan/ruang yang memandu mata ke subjek, dan pergerakan kamera mulus tanpa goyang asal jalan.</p>
               <p>Prinsip yang diajarkan ke siswa: setiap kali kamera bergerak (push-in, tracking, atau pan), harus ada motivasi cerita — jika tidak ada alasan kuat, kunci kamera di tripod agar gambar kokoh seperti film layar lebar.</p>
             </div>
             <div class="school-practice-box">
@@ -715,12 +728,12 @@
           </div>
         </div>
 
-        <div id="panel-fore" role="tabpanel" aria-labelledby="tab-fore" hidden="until-found">
+        <div id="panel-fnb" role="tabpanel" aria-labelledby="tab-fnb" hidden="until-found">
           <div class="brand-panel-inner">
             <div>
-              <span class="brand-tag">F&amp;B LIFESTYLE • DEPTH &amp; APPETITE ECU</span>
-              <h3>Fore Coffee — Komposisi 3 Lapis, Cahaya Jendela Lembut &amp; Detail ECU</h3>
-              <p>Iklan minuman dan gaya hidup selalu membuat penonton "ikut merasakan" suasana: ada elemen depan tipis (<em>foreground</em>), subjek tajam di tengah, latar belakang bersih dengan kedalaman (<em>depth</em>), plus <em>Extreme Close-Up</em> aktivitas tangan.</p>
+              <span class="brand-tag">PILAR 02 • DEPTH &amp; APPETITE ECU</span>
+              <h3>Iklan F&amp;B &amp; Lifestyle — Komposisi 3 Lapis, Cahaya Jendela Lembut &amp; Detail ECU</h3>
+              <p>Produksi minuman dan gaya hidup selalu membuat penonton "ikut merasakan" suasana: ada elemen depan tipis (<em>foreground</em>), subjek tajam di tengah, latar belakang bersih dengan kedalaman (<em>depth</em>), plus <em>Extreme Close-Up</em> aktivitas tangan.</p>
               <p>Alih-alih menempelkan subjek ke dinding datar di bawah lampu neon pucat, set komersial memisahkan subjek dari latar dan memanfaatkan cahaya jendela menyamping yang lembut.</p>
             </div>
             <div class="school-practice-box">
@@ -734,12 +747,12 @@
           </div>
         </div>
 
-        <div id="panel-scarlett" role="tabpanel" aria-labelledby="tab-scarlett" hidden="until-found">
+        <div id="panel-beauty" role="tabpanel" aria-labelledby="tab-beauty" hidden="until-found">
           <div class="brand-panel-inner">
             <div>
-              <span class="brand-tag">BEAUTY &amp; SKINCARE • CLEAN LIGHTING &amp; SKIN TONE</span>
-              <h3>Scarlett — Cahaya Bersih, Reflektor &amp; Disiplin Exposure/White Balance</h3>
-              <p>Di set iklan perawatan kulit, musuh utama adalah bayangan hitam kasar di bawah mata (terik jam 12 siang) dan warna kulit yang berubah-ubah belang antar-shot karena kamera dibiarkan mode otomatis penuh.</p>
+              <span class="brand-tag">PILAR 03 • CLEAN LIGHTING &amp; SKIN TONE</span>
+              <h3>Iklan Skincare &amp; Beauty — Cahaya Bersih, Reflektor &amp; Disiplin Exposure/WB</h3>
+              <p>Di set visual perawatan diri dan potret bersih, musuh utama adalah bayangan hitam kasar di bawah mata (terik jam 12 siang) dan warna kulit yang berubah-ubah belang antar-shot karena kamera dibiarkan mode otomatis penuh.</p>
               <p>Kunci gambar bersih bukan lampu puluhan juta, melainkan kemampuan membaca arah cahaya alami dan mengunci eksposur sebelum menekan tombol rekam.</p>
             </div>
             <div class="school-practice-box">
@@ -753,12 +766,12 @@
           </div>
         </div>
 
-        <div id="panel-tango" role="tabpanel" aria-labelledby="tab-tango" hidden="until-found">
+        <div id="panel-action" role="tabpanel" aria-labelledby="tab-action" hidden="until-found">
           <div class="brand-panel-inner">
             <div>
-              <span class="brand-tag">SNACK &amp; DYNAMIC STORY • OVERLAP ACTION &amp; FOLEY</span>
-              <h3>Tango — Timing Aksi Presisi, Overlap Action &amp; Suara Hidup</h3>
-              <p>Iklan produk camilan terasa lincah dan renyah karena potongan antar-jarak kamera (Medium ke Close-Up) dipotong persis di tengah gerakan aksi — bukan diam kaku — serta didukung suara efek yang dekat dan tegas.</p>
+              <span class="brand-tag">PILAR 04 • OVERLAP ACTION &amp; FOLEY</span>
+              <h3>Iklan Snack &amp; Dynamic Action — Timing Presisi, Overlap Action &amp; Suara Hidup</h3>
+              <p>Visual komersial berenergi tinggi terasa lincah dan renyah karena potongan antar-jarak kamera (Medium ke Close-Up) dipotong persis di tengah gerakan aksi — bukan diam kaku — serta didukung suara efek yang dekat dan tegas.</p>
               <p>Siswa sering merekam satu gerakan hanya sekali dari jauh; hasilnya editor terpaksa memotong melompat. Solusi set komersial adalah <strong>Overlap Action</strong>.</p>
             </div>
             <div class="school-practice-box">
@@ -772,12 +785,12 @@
           </div>
         </div>
 
-        <div id="panel-kido" role="tabpanel" aria-labelledby="tab-kido" hidden="until-found">
+        <div id="panel-drama" role="tabpanel" aria-labelledby="tab-drama" hidden="until-found">
           <div class="brand-panel-inner">
             <div>
-              <span class="brand-tag">FAMILY &amp; YOUTH • DIRECTING NATURAL &amp; CONTINUITY</span>
-              <h3>Susu Kido — Mengarahkan Aktor Natural &amp; Disiplin Continuity Set</h3>
-              <p>Tantangan terbesar menyutradarai pelajar atau talent muda adalah mencegah akting kaku dan rasa gugup melihat lensa. Di set iklan keluarga/remaja, sutradara membangun suasana nyaman lewat gladi resik singkat dan catatan kontinuitas ketat.</p>
+              <span class="brand-tag">PILAR 05 • DIRECTING NATURAL &amp; CONTINUITY</span>
+              <h3>Iklan Keluarga &amp; Drama Remaja — Mengarahkan Aktor Natural &amp; Disiplin Continuity</h3>
+              <p>Tantangan terbesar menyutradarai pelajar atau talent muda adalah mencegah akting kaku dan rasa gugup melihat lensa. Di set drama dan komersial keluarga, sutradara membangun suasana nyaman lewat gladi resik singkat dan catatan kontinuitas ketat.</p>
               <p>Selain akting, satu kru khusus wajib mengawasi kesinambungan tangan, posisi properti, kostum, dan garis pandang <strong>180-Degree Rule</strong> agar film pendek 3 menit tidak membingungkan penonton.</p>
             </div>
             <div class="school-practice-box">

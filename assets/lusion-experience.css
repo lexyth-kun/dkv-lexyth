@@ -1888,30 +1888,38 @@ textarea {
 
 @media (max-width: 520px) {
   .lusion-nav-bar {
-    padding: 4px 8px !important;
+    padding: 4px 7px !important;
     gap: 4px !important;
   }
 
   .brand-name {
-    font-size: 0.64rem !important;
+    font-size: 0.62rem !important;
     letter-spacing: 0.02em !important;
   }
 
   .nav-center-pill {
     gap: 2px !important;
-    justify-content: center !important;
+    justify-content: flex-start !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
   }
 
   .lusion-nav-bar .nav-item {
     font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif !important;
-    font-size: 0.58rem !important;
+    font-size: 0.56rem !important;
     font-weight: 800 !important;
-    letter-spacing: 0.02em !important;
-    padding: 7px 6px !important;
+    letter-spacing: 0.015em !important;
+    padding: 6px 5px !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
   }
 
   .audio-toggle-btn {
-    padding: 6px 8px !important;
+    padding: 5px 7px !important;
+    flex-shrink: 0 !important;
   }
 }
 

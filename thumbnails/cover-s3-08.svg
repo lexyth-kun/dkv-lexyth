@@ -24,18 +24,18 @@
     <path d="M28 392 V422 H58"/>
     <path d="M742 422 H772 V392"/>
   </g>
-  <!-- Top HUD bar -->
-  <rect x="48" y="46" width="215" height="30" rx="6" fill="#6366F1" fill-opacity="0.22" stroke="#6366F1" stroke-opacity="0.7"/>
-  <text x="64" y="66" fill="#E0F2FE" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">SEMESTER 3 • LANJUTAN</text>
-  <circle cx="578" cy="61" r="6" fill="#38BDF8"/>
-  <text x="594" y="66" fill="#CBD5E1" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">FLY ON WALL • NAT</text>
+  <!-- Top HUD bar (positioned below HTML card badge overlay zone) -->
+  <rect x="48" y="96" width="215" height="28" rx="6" fill="#6366F1" fill-opacity="0.22" stroke="#6366F1" stroke-opacity="0.7"/>
+  <text x="64" y="115" fill="#E0F2FE" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">SEMESTER 3 • LANJUTAN</text>
+  <circle cx="578" cy="110" r="6" fill="#38BDF8"/>
+  <text x="594" y="115" fill="#CBD5E1" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">FLY ON WALL • NAT</text>
   <!-- Big typographic centerpiece -->
-  <text x="52" y="164" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.6">M08 • B-ROLL DOC</text>
-  <rect x="52" y="182" width="128" height="5" rx="2.5" fill="url(#bar)"/>
-  <text x="52" y="226" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="600">Shooting Dokumenter Hari 2: B-Roll…</text>
-  <text x="52" y="264" fill="#94A3B8" font-family="ui-monospace, Menlo, monospace" font-size="14">Pra-SAS • Shooting Dokumenter • Shooting B-Roll Observasional (Hari 2)</text>
+  <text x="52" y="182" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" letter-spacing="-0.6">M08 • B-ROLL DOC</text>
+  <rect x="52" y="198" width="128" height="5" rx="2.5" fill="url(#bar)"/>
+  <text x="52" y="240" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="600">Shooting Dokumenter Hari 2: B-Roll…</text>
+  <text x="52" y="274" fill="#94A3B8" font-family="ui-monospace, Menlo, monospace" font-size="14">Pra-SAS • Shooting Dokumenter • Shooting B-Roll Observasional (Hari 2)</text>
   <!-- Stylized Premiere Timeline & Audio Track schematic -->
-  <g transform="translate(52, 312)">
+  <g transform="translate(52, 318)">
     <rect x="0" y="0" width="696" height="80" rx="10" fill="#070D19" fill-opacity="0.78" stroke="#334155"/>
     <rect x="16" y="14" width="170" height="20" rx="4" fill="#6366F1" fill-opacity="0.88"/>
     <rect x="194" y="14" width="220" height="20" rx="4" fill="#0284C7" fill-opacity="0.82"/>
