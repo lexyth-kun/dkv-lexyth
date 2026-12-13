@@ -7,6 +7,7 @@
   const INSTALL_DISMISS_KEY = "BB_NEXUS_PWA_INSTALL_DISMISSED_AT";
   let deferredPrompt = null;
   let pillTimer = null;
+  let dismissedInSession = false;
 
   function isStandaloneMode() {
     return (
@@ -68,6 +69,7 @@
   }
 
   function shouldShowInstallBanner() {
+    if (dismissedInSession) return false;
     if (isStandaloneMode()) return false;
     if (!isMobileAppViewport()) return false;
     const p = (global.location && global.location.pathname) || "/";
@@ -138,11 +140,29 @@
   }
 
   function hideInstallBanner(persistDismiss) {
-    const b = document.getElementById("pwaInstallBanner");
-    if (b) b.classList.remove("visible");
     if (persistDismiss) {
+      dismissedInSession = true;
       try { localStorage.setItem(INSTALL_DISMISS_KEY, String(Date.now())); } catch (e) {}
     }
+    const b = document.getElementById("pwaInstallBanner");
+    if (!b) return;
+    b.classList.remove("visible");
+    b.setAttribute("aria-hidden", "true");
+    b.style.pointerEvents = "none";
+
+    const reduced = global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const removeNow = () => {
+      if (b.dataset.removed === "1") return;
+      b.dataset.removed = "1";
+      b.hidden = true;
+      if (b.parentNode) b.parentNode.removeChild(b);
+    };
+    if (reduced) {
+      removeNow();
+      return;
+    }
+    b.addEventListener("transitionend", removeNow, { once: true });
+    setTimeout(removeNow, 380);
   }
 
   function renderInstallBanner() {

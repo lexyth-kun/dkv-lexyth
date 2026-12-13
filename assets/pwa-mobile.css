@@ -7,7 +7,10 @@
   position: fixed;
   left: 50%;
   bottom: 20px;
-  transform: translateX(-50%) translateY(130%);
+  transform: translateX(-50%) translateY(calc(100% + 140px + env(safe-area-inset-bottom)));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
   width: min(94vw, 430px);
   z-index: 9500;
   background: rgba(10, 15, 29, 0.96);
@@ -21,10 +24,17 @@
   display: flex;
   align-items: center;
   gap: 11px;
-  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease, visibility 0s linear 0.34s;
 }
 .pwa-install-banner.visible {
   transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease, visibility 0s linear 0s;
+}
+.pwa-install-banner[hidden] {
+  display: none !important;
 }
 .pwa-install-icon {
   width: 36px !important;
@@ -50,15 +60,23 @@
   cursor: pointer;
 }
 .pwa-install-close {
-  background: rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.9);
   border: none;
-  width: 28px;
-  height: 28px;
+  min-width: 34px;
+  min-height: 34px;
   border-radius: 50%;
-  font-size: 0.88rem;
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
+}
+.pwa-install-close:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
 }
 
 /* PWA Offline / Network Status Pill */
