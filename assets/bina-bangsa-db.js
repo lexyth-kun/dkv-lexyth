@@ -1023,7 +1023,7 @@
     const subjMeta = getSubjectMeta(subjKey, cls);
     const compactCls = cls.replace(/[^A-Z0-9]/gi, "").toUpperCase();
     const token = `BB-${compactCls}-${subjMeta.code}-${wk}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
-    const base = String(originUrl || (typeof window !== "undefined" ? window.location.origin : "https://dkv.lexyth.my.id")).replace(/\/+$/, "");
+    const base = String(originUrl || (typeof window !== "undefined" ? window.location.origin : "https://dkv.smkbinabangsa.biz.id")).replace(/\/+$/, "");
     const parsedBack = parseQrTokenInfo(token);
     const isStandardSelfDescribing = !!(parsedBack && parsedBack.classCode === cls && parsedBack.weekKey === wk && parsedBack.subjectKey === subjKey);
     const scanUrl = isStandardSelfDescribing

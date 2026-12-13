@@ -1,6 +1,6 @@
 /* ============================================================================
  * LUSION.CO FLUID CURSOR, 6-WORLD SPACE PORTAL & ABOUT EXPERIENCE
- * For dkv.lexyth.my.id (aligned with amc.web.id Lusion system)
+ * For dkv.smkbinabangsa.biz.id (aligned with amc.web.id Lusion system)
  * ============================================================================ */
 
 function clamp01(v) {

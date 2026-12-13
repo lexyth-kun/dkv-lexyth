@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S3 Pertemuan 05 — PROYEK STS SEM 3: Commercial Color Pop (HSL Secondary) &amp; Multi-Aspect Delivery (16:9 + 9:16) | SMK Bina Bangsa</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=bb2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Pinyon+Script&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script defer src="/assets/kuis-materi.js?v=20261213a"></script>
+  <style>
+    :root {
+      --primary: #DC2626;
+      --cobalt: #1D4ED8;
+      --bg-stage: #070B12;
+      --slide-bg: #FFFFFF;
+      --ink-head: #0C4A6E;
+      --ink-body: #1E293B;
+      --ink-muted: #475569;
+      --border: #CBD5E1;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-script: 'Pinyon Script', cursive;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    @page { size: 1440px 810px; margin: 0; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg-stage);
+      font-family: var(--font-sans);
+      color: var(--ink-body);
+      padding: 6.25rem 1rem 5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+    :where(a:any-link, button):focus-visible { outline: 3px solid #38BDF8; outline-offset: 3px; }
+    .floating-nav {
+      position: fixed;
+      top: 0.9rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      width: max-content;
+      max-width: calc(100vw - 1.5rem);
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    }
+    .floating-nav::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      color: #E2E8F0;
+      text-decoration: none;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(148,163,184,0.28);
+      border-radius: 999px;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .nav-btn:hover { background: #0284C7; border-color: #38BDF8; color: #FFFFFF; }
+    .counter-pill {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #BAE6FD;
+      padding: 0.25rem 0.65rem;
+    }
+    .slide {
+      width: min(1320px, 96vw);
+      min-height: 680px;
+      background: var(--slide-bg);
+      border: 1.5px solid rgba(2, 132, 199, 0.25);
+      border-radius: 1.25rem;
+      padding: clamp(1.5rem, 3vw, 3rem) clamp(1.5rem, 4vw, 3.75rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      page-break-after: always;
+    }
+    body.deck-mode .slide { display: none; }
+    body.deck-mode .slide.is-active { display: flex; }
+    .slide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .slide-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--primary);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+    }
+    .slide-page-num {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .slide-title-mixed {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 0.35rem;
+    }
+    .title-script {
+      font-family: var(--font-script);
+      font-size: clamp(2.4rem, 4vw, 3.8rem);
+      color: var(--primary);
+      line-height: 0.9;
+    }
+    .title-serif {
+      margin: 0;
+      font-size: clamp(1.25rem, 2vw, 1.85rem);
+      font-weight: 800;
+      color: var(--ink-head);
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+    .slide-subtitle {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--ink-muted);
+      max-width: 72ch;
+    }
+    .slide-content { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .cover-box {
+      background: #F0F9FF;
+      border: 1.5px solid #BAE6FD;
+      border-radius: 1rem;
+      padding: 1.6rem 1.8rem;
+    }
+    .cover-bullets {
+      margin: 0 0 1.4rem;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #0F172A;
+    }
+    .cover-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 0.7rem;
+      background: var(--cobalt);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid var(--cobalt);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .cta-pill:hover { background: #1E40AF; }
+    .cta-pill.ghost { background: #FFFFFF; color: #0F172A; border-color: #94A3B8; }
+    .cta-pill.ghost:hover { border-color: var(--cobalt); color: var(--cobalt); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.15rem; }
+    .card-surface {
+      background: #F8FAFC;
+      border: 1.5px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .card-surface.highlight { background: #F0F9FF; border-color: #7DD3FC; }
+    .card-surface.danger { background: #FEF2F2; border-color: #FCA5A5; }
+    .card-surface.danger .card-heading { color: #B91C1C; }
+    .card-surface.solid-blue { background: #1D4ED8; border-color: #1D4ED8; color: #FFFFFF; }
+    .card-surface.solid-blue .card-heading { color: #FFFFFF; }
+    .step-pill {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.45rem;
+    }
+    .card-heading { margin: 0; font-size: 1.08rem; font-weight: 800; color: var(--ink-head); }
+    .card-desc { margin: 0; font-size: 0.96rem; line-height: 1.55; }
+    .bullet-list { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.96rem; }
+    .steps-stack { display: flex; flex-direction: column; gap: 0.9rem; }
+    .step-row {
+      display: grid;
+      grid-template-columns: 2.6rem minmax(0, 1fr);
+      gap: 1rem;
+      align-items: start;
+      padding: 1rem 1.25rem;
+      border-radius: 0.9rem;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+    }
+    .step-circle {
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brief-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    .brief-table th, .brief-table td { padding: 0.85rem 1rem; border: 1px solid #CBD5E1; text-align: left; vertical-align: top; }
+    .brief-table thead th { background: #1D4ED8; color: #FFFFFF; }
+    .brief-table tbody th { background: #F1F5F9; color: #0F172A; font-weight: 700; }
+    .slide-foot {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: #64748B;
+      border-top: 1px solid #E2E8F0;
+      padding-top: 0.85rem;
+    }
+    @media print {
+      .floating-nav { display: none !important; }
+      body { background: #FFFFFF; padding: 0; gap: 0; }
+      body.deck-mode .slide { display: flex !important; }
+      .slide { width: 100%; min-height: auto; border-radius: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body class="deck-mode">
+  <nav class="floating-nav" aria-label="Kontrol Slide">
+    <a href="/materi-siswa" class="nav-btn">← Katalog Materi</a>
+    <button type="button" class="nav-btn" id="btnPrevSlide">← Prev</button>
+    <span class="counter-pill" id="slideCounter">Slide 1 / 3</span>
+    <button type="button" class="nav-btn" id="btnNextSlide">Next →</button>
+    <button type="button" class="nav-btn" id="btnToggleMode">📜 Lihat Semua</button>
+    <button type="button" class="nav-btn" onclick="window.print()">🖨️ Cetak PDF</button>
+  </nav>
+  
+    <section class="slide is-active" data-slide="1" aria-label="Slide 1 dari 3">
+      <div class="slide-top">
+        <span class="slide-badge">S3 • MINGGU 05 (PROYEK STS)</span>
+        <span class="slide-page-num">01 / 03</span>
+      </div>
+      <div class="slide-head">
+        <div class="slide-title-mixed">
+          <span class="title-script">Deliver</span>
+          <h2 class="title-serif">COLOR POP HSL &amp; MULTI-ASPECT 16:9 + 9:16</h2>
+        </div>
+        <p class="slide-subtitle">Finishing Standar Agensi Klien + Kuis Pra-STS Semester 3</p>
+      </div>
+      <div class="slide-content">
+              <div class="cover-box">
+                <ul class="cover-bullets"><li>Fokus: HSL Secondary Color Pop • Auto Reframe Sequence 9:16</li><li>Output STS: Dual Master (1920×1080 &amp; 1080×1920 .MP4)</li><li>Kuis Live: quiz.smkbinabangsa.biz.id</li></ul>
+                <div class="cover-actions">
+                  <a href="/kumpul-tugas?id=s3-05" class="cta-pill">📥 Form Kumpul Tugas S3-05</a>
+                  <button type="button" class="cta-pill ghost" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s3-05', 'dark')">📝 Kuis Singkat (5 Soal)</button>
+                  <a href="/panduan-shooting-pro.html" class="cta-pill ghost">🎬 Panduan Shooting Pro</a>
+                </div>
+              </div></div>
+      <div class="slide-foot">
+        <span>Editing Audio &amp; Video (PAV) • Adrian Ali Muthi • SMK Bina Bangsa</span>
+        <span>dkv.smkbinabangsa.biz.id</span>
+      </div>
+    </section>
+    <section class="slide" data-slide="2" aria-label="Slide 2 dari 3">
+      <div class="slide-top">
+        <span class="slide-badge">DELIVERY AGENSI</span>
+        <span class="slide-page-num">02 / 03</span>
+      </div>
+      <div class="slide-head">
+        <div class="slide-title-mixed">
+          <span class="title-script">Dual</span>
+          <h2 class="title-serif">HSL SECONDARY &amp; AUTO REFRAME 9:16</h2>
+        </div>
+        <p class="slide-subtitle">Satu produksi, dua format siap tayang di YouTube sekaligus Reels/TikTok</p>
+      </div>
+      <div class="slide-content"><div class="steps-stack">
+                  <div class="step-row">
+                    <div class="step-circle">1</div>
+                    <div>
+                      <h3 class="card-heading">HSL Secondary → Isolasi Warna Produk</h3>
+                      <p class="card-desc">Gunakan Pipet + Color/Gray, lalu angkat Saturation &amp; Sharpen khusus produk tanpa mengganggu warna kulit.</p>
+                    </div>
+                  </div>
+                  <div class="step-row">
+                    <div class="step-circle">2</div>
+                    <div>
+                      <h3 class="card-heading">Klik Kanan Sequence → Auto Reframe Sequence (9:16)</h3>
+                      <p class="card-desc">Cek ulang skala &amp; posisi grafis Packshot di rasio 1080×1920 agar tidak terpotong.</p>
+                    </div>
+                  </div>
+                  <div class="step-row">
+                    <div class="step-circle">3</div>
+                    <div>
+                      <h3 class="card-heading">Export Kedua Master (Ctrl + M) &amp; Ikuti Kuis Pra-STS</h3>
+                      <p class="card-desc">Unggah ke /kumpul-tugas?id=s3-05 &amp; akses quiz.smkbinabangsa.biz.id.</p>
+                    </div>
+                  </div></div></div>
+      <div class="slide-foot">
+        <span>Editing Audio &amp; Video (PAV) • Adrian Ali Muthi • SMK Bina Bangsa</span>
+        <span>dkv.smkbinabangsa.biz.id</span>
+      </div>
+    </section>
+    <section class="slide" data-slide="3" aria-label="Slide 3 dari 3">
+      <div class="slide-top">
+        <span class="slide-badge">PENILAIAN STS SEM 3</span>
+        <span class="slide-page-num">03 / 03</span>
+      </div>
+      <div class="slide-head">
+        <div class="slide-title-mixed">
+          <span class="title-script">STS 3</span>
+          <h2 class="title-serif">PENGUMPULAN PROYEK STS TVC KOMERSIAL</h2>
+        </div>
+        <p class="slide-subtitle">Paket delivery profesional siap portofolio komersialmu!</p>
+      </div>
+      <div class="slide-content">
+              <table class="brief-table">
+                <thead><tr><th scope="col" style="width:24%;">Komponen</th><th scope="col">Rincian Pengerjaan</th></tr></thead>
+                <tbody><tr><th scope="row">1. Karya STS</th><td>2 File Master H.264: TVC 16:9 (1920×1080) &amp; Reels 9:16 (1080×1920).</td></tr><tr><th scope="row">2. Portal Kumpul</th><td>dkv.smkbinabangsa.biz.id/kumpul-tugas?id=s3-05</td></tr><tr><th scope="row">3. Evaluasi Kuis</th><td>Ikuti Kuis Pra-STS Semester 3 (15 Soal PG) di quiz.smkbinabangsa.biz.id</td></tr></tbody>
+              </table>
+              <div class="cover-actions" style="margin-top:20px;">
+                <a href="/kumpul-tugas?id=s3-05" class="cta-pill">🚀 Buka Form Kumpul Tugas (S3-05)</a>
+                <button type="button" class="cta-pill ghost" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s3-05', 'dark')">📝 Kerjakan Kuis Singkat (5 Soal)</button>
+                <a href="https://quiz.smkbinabangsa.biz.id" target="_blank" rel="noopener noreferrer" class="cta-pill ghost">🏆 RuangKuis STS/SAS</a>
+              </div></div>
+      <div class="slide-foot">
+        <span>Editing Audio &amp; Video (PAV) • Adrian Ali Muthi • SMK Bina Bangsa</span>
+        <span>dkv.smkbinabangsa.biz.id</span>
+      </div>
+    </section>
+  <script>
+    (function () {
+      var slides = Array.from(document.querySelectorAll('.slide'));
+      var idx = 0;
+      var counter = document.getElementById('slideCounter');
+      var btnPrev = document.getElementById('btnPrevSlide');
+      var btnNext = document.getElementById('btnNextSlide');
+      var btnMode = document.getElementById('btnToggleMode');
+      function update() {
+        slides.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); });
+        if (counter) counter.textContent = 'Slide ' + (idx + 1) + ' / ' + slides.length;
+        if (btnPrev) btnPrev.disabled = idx === 0;
+        if (btnNext) btnNext.disabled = idx === slides.length - 1;
+      }
+      if (btnPrev) btnPrev.addEventListener('click', function () { if (idx > 0) { idx--; update(); } });
+      if (btnNext) btnNext.addEventListener('click', function () { if (idx < slides.length - 1) { idx++; update(); } });
+      if (btnMode) btnMode.addEventListener('click', function () {
+        var isDeck = document.body.classList.toggle('deck-mode');
+        btnMode.textContent = isDeck ? '📜 Lihat Semua' : '🖥️ Mode Slide';
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!document.body.classList.contains('deck-mode')) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') { if (idx < slides.length - 1) { idx++; update(); } }
+        if (e.key === 'ArrowLeft' || e.key === 'PageUp') { if (idx > 0) { idx--; update(); } }
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>

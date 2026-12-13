@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Panduan Shooting Profesional | Editing Audio &amp; Video — SMK Bina Bangsa</title>
+  <meta name="description" content="Panduan bimbingan shooting layaknya profesional di area sekolah SMK Bina Bangsa berbasis pengalaman produksi iklan komersial Mitsubishi, Fore, Scarlett, Tango, dan Susu Kido." />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=bb2" />
+  <link rel="icon" href="/favicon.ico?v=bb2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=bb2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F5F9;
+      --ink-strong: #0F172A;
+      --ink-body: #334155;
+      --ink-muted: #475569;
+      --viewfinder: #0B1220;
+      --viewfinder-panel: #131E33;
+      --cobalt: #1D4ED8;
+      --cobalt-bright: #0284C7;
+      --cobalt-tint: #EFF6FF;
+      --tally-red: #DC2626;
+      --tally-tint: #FEF2F2;
+      --tungsten: #B45309;
+      --tungsten-tint: #FFFBEB;
+      --emerald: #047857;
+      --emerald-tint: #ECFDF5;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius-lg: 1rem;
+      --radius-md: 0.75rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--ink-body);
+      background: var(--bg-paper);
+      overflow-x: clip;
+    }
+
+    :where(a:any-link, button, input, summary, [tabindex]):focus-visible {
+      outline: 3px solid var(--cobalt-bright);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0.75rem;
+      z-index: 9999;
+      background: var(--cobalt);
+      color: #FFFFFF;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.5rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 1rem; }
+
+    /* Top Site Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(11, 18, 32, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      color: #F8FAFC;
+    }
+    .header-inner {
+      max-width: 74rem;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .tally-dot {
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 999px;
+      background: var(--tally-red);
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.25);
+      flex-shrink: 0;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-block-size: 2.5rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 0.6rem;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #E2E8F0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.16); border-color: #7DD3FC; color: #FFFFFF; }
+    .nav-btn.primary { background: var(--cobalt-bright); border-color: #38BDF8; color: #FFFFFF; }
+    .nav-btn.primary:hover { background: var(--cobalt); }
+
+    /* Viewfinder Hero */
+    .hero-monitor {
+      background: linear-gradient(155deg, #0B1220 0%, #10203E 62%, #0B172A 100%);
+      color: #F8FAFC;
+      border-bottom: 3px solid var(--cobalt-bright);
+    }
+    .hero-inner {
+      max-width: 74rem;
+      margin: 0 auto;
+      padding: clamp(2rem, 4vw, 3.5rem) 1.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 2rem;
+      align-items: center;
+    }
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+    .meta-chip {
+      padding: 0.3rem 0.65rem;
+      border-radius: 0.4rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #BAE6FD;
+    }
+    .meta-chip.rec {
+      background: rgba(220, 38, 38, 0.2);
+      border-color: rgba(248, 113, 113, 0.5);
+      color: #FECACA;
+    }
+    .hero-monitor h1 {
+      margin: 0 0 0.85rem;
+      font-size: clamp(1.75rem, 1.2rem + 2.1vw, 2.85rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      color: #FFFFFF;
+    }
+    .hero-lead {
+      margin: 0 0 1.4rem;
+      max-width: 62ch;
+      font-size: 1.02rem;
+      color: #CBD5E1;
+      text-wrap: pretty;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-block-size: 2.75rem;
+      padding: 0.6rem 1.15rem;
+      border-radius: 0.65rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-action.solid { background: #FFFFFF; color: var(--viewfinder); }
+    .btn-action.solid:hover { background: #E0F2FE; }
+    .btn-action.outline { background: transparent; border-color: rgba(148, 163, 184, 0.45); color: #F8FAFC; }
+    .btn-action.outline:hover { border-color: #7DD3FC; background: rgba(56, 189, 248, 0.12); }
+
+    /* Clapperboard Slate Card in Hero */
+    .slate-card {
+      background: var(--viewfinder-panel);
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .slate-stripes {
+      height: 1.15rem;
+      background: repeating-linear-gradient(
+        -55deg,
+        #F8FAFC 0 14px,
+        #0F172A 14px 28px
+      );
+      border-bottom: 2px solid rgba(56, 189, 248, 0.4);
+    }
+    .slate-body {
+      padding: 1.15rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+    .slate-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.25);
+    }
+    .slate-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .slate-key { color: #94A3B8; }
+    .slate-val { color: #F8FAFC; font-weight: 700; text-align: right; }
+
+    /* Main Content Flow */
+    .page-main {
+      max-width: 74rem;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    .section-head {
+      margin-bottom: 1.25rem;
+    }
+    .section-head h2 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.35rem, 1.05rem + 1.1vw, 1.9rem);
+      line-height: 1.25;
+      color: var(--ink-strong);
+      font-weight: 800;
+      text-wrap: balance;
+    }
+    .section-head p {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--ink-muted);
+      text-wrap: pretty;
+    }
+
+    /* Section 1: 5-Brand Commercial Case Study Tabs (WCAG Compliant) */
+    .brand-tabs-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .brand-tablist {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: inline proximity;
+      border-bottom: 1px solid var(--border-soft);
+      background: var(--surface-soft);
+      padding: 0 0.5rem;
+      gap: 0.25rem;
+      scrollbar-width: none;
+    }
+    .brand-tablist::-webkit-scrollbar { display: none; }
+    .brand-tab {
+      position: relative;
+      flex: none;
+      scroll-snap-align: start;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 0.95rem 1.15rem;
+      min-block-size: 3rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+    .brand-tab:hover { color: var(--ink-strong); }
+    .brand-tab[aria-selected="true"] {
+      color: var(--cobalt);
+    }
+    /* Non-color indicator (WCAG 1.4.1 & forced-colors safe border) */
+    .brand-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0.5rem 0;
+      border-block-end: 3px solid var(--cobalt);
+    }
+
+    /* No padding/borders on role=tabpanel itself so hidden=until-found leaves zero empty strip */
+    .brand-panel-inner {
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .brand-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cobalt);
+      background: var(--cobalt-tint);
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.4rem;
+      margin-bottom: 0.6rem;
+    }
+    .brand-panel-inner h3 {
+      margin: 0 0 0.55rem;
+      font-size: 1.25rem;
+      color: var(--ink-strong);
+      line-height: 1.3;
+    }
+    .brand-panel-inner p {
+      margin: 0 0 0.9rem;
+      max-width: 60ch;
+      text-wrap: pretty;
+    }
+    .school-practice-box {
+      background: var(--cobalt-tint);
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid var(--cobalt);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+    }
+    .school-practice-box h4 {
+      margin: 0 0 0.6rem;
+      font-size: 0.95rem;
+      color: var(--ink-strong);
+    }
+    .school-practice-box ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.92rem;
+    }
+
+    /* Section 2: Bespoke SVG Cinematography Diagrams */
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+      gap: 1.25rem;
+    }
+    .diagram-card {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .diagram-canvas {
+      background: #0B1220;
+      padding: 1rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .diagram-canvas svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .diagram-card figcaption {
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .diagram-card figcaption strong {
+      color: var(--ink-strong);
+      font-size: 1rem;
+    }
+    .diagram-card figcaption span {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* Section 3: Set Protocol & Crew Roles */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.45rem;
+    }
+    .panel-card h3 {
+      margin: 0 0 0.85rem;
+      font-size: 1.12rem;
+      color: var(--ink-strong);
+    }
+    .protocol-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .protocol-list li {
+      display: grid;
+      grid-template-columns: 2rem minmax(0, 1fr);
+      gap: 0.75rem;
+      align-items: start;
+      padding: 0.65rem 0.8rem;
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 1.8rem;
+      min-block-size: 1.8rem;
+      border-radius: 999px;
+      background: var(--cobalt);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .protocol-list strong { display: block; color: var(--ink-strong); font-size: 0.94rem; }
+    .protocol-list span { font-size: 0.87rem; color: var(--ink-muted); }
+
+    .crew-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .crew-list li {
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border-soft);
+      border-left: 3.5px solid var(--cobalt-bright);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      background: #FFFFFF;
+    }
+    .crew-list strong { color: var(--ink-strong); display: block; font-size: 0.94rem; }
+    .crew-list span { font-size: 0.87rem; color: var(--ink-muted); }
+
+    /* Section 4: Interactive Pre-REC Field Checklist */
+    .checklist-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.45rem;
+    }
+    .checklist-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .checklist-status {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--emerald);
+      background: var(--emerald-tint);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid #A7F3D0;
+    }
+    .checklist-progress {
+      width: 100%;
+      height: 0.55rem;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.15rem;
+    }
+    .checklist-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cobalt-bright), #059669);
+      transition: width 0.25s ease;
+    }
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+      gap: 0.65rem;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.8rem 0.9rem;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      background: var(--bg-paper);
+      min-block-size: 3rem;
+    }
+    .check-item:has(input:checked) {
+      background: var(--emerald-tint);
+      border-color: #6EE7B7;
+    }
+    .check-item input[type="checkbox"] {
+      width: 1.2rem;
+      height: 1.2rem;
+      margin-top: 0.15rem;
+      accent-color: var(--emerald);
+      flex-shrink: 0;
+    }
+    .check-item strong { display: block; font-size: 0.92rem; color: var(--ink-strong); }
+    .check-item span { font-size: 0.84rem; color: var(--ink-muted); }
+
+    /* Section 5: Responsive Table (10 Mistakes vs Pro Fix) */
+    .table-scroll {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+    table.field-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    table.field-table caption {
+      text-align: left;
+      padding: 1rem 1.2rem 0.75rem;
+      font-weight: 800;
+      color: var(--ink-strong);
+      font-size: 1rem;
+    }
+    table.field-table th {
+      background: var(--surface-soft);
+      color: var(--ink-strong);
+      font-weight: 700;
+      padding: 0.75rem 1rem;
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border);
+      text-wrap: balance;
+    }
+    table.field-table td {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+    table.field-table tr:last-child td { border-bottom: none; }
+    .err-label { color: var(--tally-red); font-weight: 700; }
+    .fix-label { color: var(--emerald); font-weight: 600; }
+
+    /* Printable Call Sheet & Teacher Script */
+    .callsheet-box {
+      background: var(--surface);
+      border: 1.5px dashed var(--cobalt);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+    }
+    .callsheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+    .cs-field {
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.65rem 0.85rem;
+      background: var(--bg-paper);
+    }
+    .cs-field span { display: block; font-size: 0.78rem; color: var(--ink-muted); font-weight: 700; }
+    .cs-field strong { display: block; margin-top: 0.35rem; min-block-size: 1.35rem; color: var(--ink-strong); font-weight: 500; border-bottom: 1px dotted #94A3B8; }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner, .brand-panel-inner, .two-col-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+    @media print {
+      .site-header, .hero-actions, .no-print { display: none !important; }
+      body { background: #FFFFFF; color: #000000; }
+      .hero-monitor { background: #FFFFFF; color: #000000; border-bottom: 2px solid #000; }
+      .hero-monitor h1, .hero-lead { color: #000000; }
+      .slate-card, .panel-card, .checklist-shell, .callsheet-box, .brand-tabs-shell { break-inside: avoid; border-color: #999; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Lewati ke isi utama panduan shooting</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand-link">
+        <span class="tally-dot" aria-hidden="true"></span>
+        <span>Field Guide Shooting Pro • SMK Bina Bangsa</span>
+      </a>
+      <nav class="site-nav" aria-label="Navigasi Portal">
+        <a href="/#silabus" class="nav-btn">Silabus 2 Semester</a>
+        <a href="/materi-siswa" class="nav-btn">Materi Siswa</a>
+        <a href="/kumpul-tugas?id=s2-01" class="nav-btn primary">Kumpul Tugas Shooting</a>
+        <a href="https://quiz.smkbinabangsa.biz.id" target="_blank" rel="noopener noreferrer" class="nav-btn">RuangKuis STS/SAS</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-monitor">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-meta-strip">
+          <span class="meta-chip rec">REC • 16:9 LANDSCAPE</span>
+          <span class="meta-chip">1080p 30/60fps</span>
+          <span class="meta-chip">AE/AF LOCK</span>
+          <span class="meta-chip">AREA SEKOLAH</span>
+        </div>
+        <h1>Panduan Bimbingan Shooting Layaknya Profesional</h1>
+        <p class="hero-lead">
+          Standar kerja set produksi iklan komersial yang diterjemahkan langsung ke lapangan SMK Bina Bangsa — diangkat dari pengalaman produksi iklan <strong>Mitsubishi, Fore, Scarlett, Tango, dan Susu Kido</strong> untuk membimbing siswa menghasilkan <strong>ILM Proper (STS)</strong>, <strong>Short Movie 3 Menit (SAS)</strong>, dan <strong>TVC Komersial</strong>.
+        </p>
+        <div class="hero-actions">
+          <a href="#studi-brand" class="btn-action solid">Bedah 5 Standar Iklan</a>
+          <a href="#checklist-set" class="btn-action outline">Buka Checklist Pra-REC</a>
+          <button type="button" class="btn-action outline" onclick="window.print()">Cetak Lembar Call Sheet (A4)</button>
+        </div>
+      </div>
+
+      <aside class="slate-card" aria-label="Papan Slate Produksi Kelas">
+        <div class="slate-stripes" aria-hidden="true"></div>
+        <div class="slate-body">
+          <div class="slate-row"><span class="slate-key">PRODUCTION</span><span class="slate-val">XI–XII DKV SMK BINA BANGSA</span></div>
+          <div class="slate-row"><span class="slate-key">MENTOR / GURU</span><span class="slate-val">ADRIAN ALI MUTHI</span></div>
+          <div class="slate-row"><span class="slate-key">MAPEL</span><span class="slate-val">EDITING AUDIO &amp; VIDEO</span></div>
+          <div class="slate-row"><span class="slate-key">REFERENSI SET</span><span class="slate-val">MITSUBISHI • FORE • SCARLETT • TANGO • KIDO</span></div>
+          <div class="slate-row"><span class="slate-key">ATURAN UTAMA</span><span class="slate-val">90% KUALITAS SEBELUM TEKAN REC</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main id="main-content" class="page-main" tabindex="-1">
+    <!-- SECTION 1: 5 BRAND CASE STUDY TABS -->
+    <section id="studi-brand" aria-labelledby="heading-brands">
+      <div class="section-head">
+        <h2 id="heading-brands">1. Menerjemahkan Standar 5 Produksi Iklan Komersial ke Area Sekolah</h2>
+        <p>Alat boleh memakai kamera HP + tripod + reflektor karton sekolah, tetapi disiplin set, cara membaca cahaya, dan penyutradaraan tetap mengikuti standar industri. Pilih setiap studi iklan di bawah ini:</p>
+      </div>
+
+      <div class="brand-tabs-shell">
+        <div class="brand-tablist" role="tablist" aria-label="Studi Kasus 5 Produksi Iklan Komersial">
+          <button type="button" class="brand-tab" role="tab" id="tab-mitsubishi" aria-selected="true" data-panel="panel-mitsubishi">1. Mitsubishi</button>
+          <button type="button" class="brand-tab" role="tab" id="tab-fore" aria-selected="false" data-panel="panel-fore">2. Fore Coffee</button>
+          <button type="button" class="brand-tab" role="tab" id="tab-scarlett" aria-selected="false" data-panel="panel-scarlett">3. Scarlett</button>
+          <button type="button" class="brand-tab" role="tab" id="tab-tango" aria-selected="false" data-panel="panel-tango">4. Tango</button>
+          <button type="button" class="brand-tab" role="tab" id="tab-kido" aria-selected="false" data-panel="panel-kido">5. Susu Kido</button>
+        </div>
+
+        <div id="panel-mitsubishi" role="tabpanel" aria-labelledby="tab-mitsubishi" tabindex="0">
+          <div class="brand-panel-inner">
+            <div>
+              <span class="brand-tag">AUTOMOTIVE • HERO ANGLE &amp; MOTION</span>
+              <h3>Mitsubishi — Skala Gagah, Leading Lines &amp; Gerakan Kamera Berniat</h3>
+              <p>Pada produksi iklan otomotif, kekuatan visual lahir dari sudut pandang sedikit rendah (low-angle), garis perspektif jalan/ruang yang memandu mata ke subjek, dan pergerakan kamera mulus tanpa goyang asal jalan.</p>
+              <p>Prinsip yang diajarkan ke siswa: setiap kali kamera bergerak (push-in, tracking, atau pan), harus ada motivasi cerita — jika tidak ada alasan kuat, kunci kamera di tripod agar gambar kokoh seperti film layar lebar.</p>
+            </div>
+            <div class="school-practice-box">
+              <h4>Praktik Langsung di Area Sekolah:</h4>
+              <ul>
+                <li>Manfaatkan koridor panjang, tangga sekolah, dan garis lapangan sebagai <strong>leading lines</strong> menuju tokoh utama.</li>
+                <li>Latih pegangan <strong>3-Point Contact</strong> (dua tangan + siku dikunci ke tulang rusuk) dan jalan lutut sedikit ditekuk (<em>ninja walk</em>) untuk gerak <em>push-in</em> 3 detik yang stabil.</li>
+                <li>Untuk shot <em>establishing</em> gedung/aktivitas sekolah, ambil sedikit <em>low-angle</em> agar visual langsung terasa berwibawa.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-fore" role="tabpanel" aria-labelledby="tab-fore" hidden="until-found">
+          <div class="brand-panel-inner">
+            <div>
+              <span class="brand-tag">F&amp;B LIFESTYLE • DEPTH &amp; APPETITE ECU</span>
+              <h3>Fore Coffee — Komposisi 3 Lapis, Cahaya Jendela Lembut &amp; Detail ECU</h3>
+              <p>Iklan minuman dan gaya hidup selalu membuat penonton "ikut merasakan" suasana: ada elemen depan tipis (<em>foreground</em>), subjek tajam di tengah, latar belakang bersih dengan kedalaman (<em>depth</em>), plus <em>Extreme Close-Up</em> aktivitas tangan.</p>
+              <p>Alih-alih menempelkan subjek ke dinding datar di bawah lampu neon pucat, set komersial memisahkan subjek dari latar dan memanfaatkan cahaya jendela menyamping yang lembut.</p>
+            </div>
+            <div class="school-practice-box">
+              <h4>Praktik Langsung di Area Sekolah:</h4>
+              <ul>
+                <li>Jauhkan talent minimal <strong>1,5–2 meter</strong> dari dinding belakang agar terbentuk pemisahan ruang (<em>depth</em>).</li>
+                <li>Tambahkan <em>foreground</em> alami di tepi frame (daun tanaman taman, sudut meja perpustakaan, atau bingkai pintu).</li>
+                <li>Rekam minimal 2 klip <strong>ECU tangan/objek</strong> (membuka buku, memegang botol/produk, menulis) selama 6 detik stabil di 60 fps.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-scarlett" role="tabpanel" aria-labelledby="tab-scarlett" hidden="until-found">
+          <div class="brand-panel-inner">
+            <div>
+              <span class="brand-tag">BEAUTY &amp; SKINCARE • CLEAN LIGHTING &amp; SKIN TONE</span>
+              <h3>Scarlett — Cahaya Bersih, Reflektor &amp; Disiplin Exposure/White Balance</h3>
+              <p>Di set iklan perawatan kulit, musuh utama adalah bayangan hitam kasar di bawah mata (terik jam 12 siang) dan warna kulit yang berubah-ubah belang antar-shot karena kamera dibiarkan mode otomatis penuh.</p>
+              <p>Kunci gambar bersih bukan lampu puluhan juta, melainkan kemampuan membaca arah cahaya alami dan mengunci eksposur sebelum menekan tombol rekam.</p>
+            </div>
+            <div class="school-practice-box">
+              <h4>Praktik Langsung di Area Sekolah:</h4>
+              <ul>
+                <li>Pindahkan talent ke <strong>Open Shade</strong> (teduh tepi koridor/kanopi menghadap langit terang) atau <strong>45° menghadap jendela kelas</strong>.</li>
+                <li>Gunakan <strong>karton putih A3 / papan styrofoam</strong> di sisi gelap wajah sebagai reflektor pemantul cahaya gratis.</li>
+                <li>Wajib aktifkan <strong>AE/AF Lock</strong> pada wajah talent (turunkan sedikit slider cahaya bila seragam putih/langit terlalu silau).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-tango" role="tabpanel" aria-labelledby="tab-tango" hidden="until-found">
+          <div class="brand-panel-inner">
+            <div>
+              <span class="brand-tag">SNACK &amp; DYNAMIC STORY • OVERLAP ACTION &amp; FOLEY</span>
+              <h3>Tango — Timing Aksi Presisi, Overlap Action &amp; Suara Hidup</h3>
+              <p>Iklan produk camilan terasa lincah dan renyah karena potongan antar-jarak kamera (Medium ke Close-Up) dipotong persis di tengah gerakan aksi — bukan diam kaku — serta didukung suara efek yang dekat dan tegas.</p>
+              <p>Siswa sering merekam satu gerakan hanya sekali dari jauh; hasilnya editor terpaksa memotong melompat. Solusi set komersial adalah <strong>Overlap Action</strong>.</p>
+            </div>
+            <div class="school-practice-box">
+              <h4>Praktik Langsung di Area Sekolah:</h4>
+              <ul>
+                <li>Setiap aksi penting (membuang sampah, membuka pintu, mengambil buku/produk), rekam <strong>gerakan penuh di Medium Shot</strong> lalu <strong>ulangi gerakan yang sama di Close-Up</strong>.</li>
+                <li>Instruksikan talent menunda tawa 2 detik setelah aksi selesai (<strong>Post-Roll</strong>) agar klip dapat dipotong persis di puncak energi.</li>
+                <li>Rekam suara detail aksinya (<strong>Wild Foley</strong>) dari jarak 15–20 cm tanpa dialog untuk memperkaya Track A2/A3 di Premiere Pro.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-kido" role="tabpanel" aria-labelledby="tab-kido" hidden="until-found">
+          <div class="brand-panel-inner">
+            <div>
+              <span class="brand-tag">FAMILY &amp; YOUTH • DIRECTING NATURAL &amp; CONTINUITY</span>
+              <h3>Susu Kido — Mengarahkan Aktor Natural &amp; Disiplin Continuity Set</h3>
+              <p>Tantangan terbesar menyutradarai pelajar atau talent muda adalah mencegah akting kaku dan rasa gugup melihat lensa. Di set iklan keluarga/remaja, sutradara membangun suasana nyaman lewat gladi resik singkat dan catatan kontinuitas ketat.</p>
+              <p>Selain akting, satu kru khusus wajib mengawasi kesinambungan tangan, posisi properti, kostum, dan garis pandang <strong>180-Degree Rule</strong> agar film pendek 3 menit tidak membingungkan penonton.</p>
+            </div>
+            <div class="school-practice-box">
+              <h4>Praktik Langsung di Area Sekolah:</h4>
+              <ul>
+                <li>Lakukan <strong>1× Gladi Resik (Rehearsal)</strong> tanpa merekam agar talent terbiasa dengan posisi duduk, dialog, dan gerakan.</li>
+                <li>Ingatkan talent: <strong>jangan menatap lensa kamera</strong> saat adegan cerita/film (tatap lawan bicara atau objek aksi).</li>
+                <li>Foto kostum, posisi tas, dan tangan pemegang properti di akhir Hari 1 sebagai bukti <strong>Continuity</strong> untuk syuting Hari 2!</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 3 BESPOKE CINEMATOGRAPHY SVG DIAGRAMS -->
+    <section aria-labelledby="heading-diagrams">
+      <div class="section-head">
+        <h2 id="heading-diagrams">2. Tiga Diagram Visual Wajib di Lokasi Syuting Sekolah</h2>
+        <p>Tunjukkan 3 skema ini ke siswa sebelum turun ke koridor atau ruang kelas agar komposisi, pencahayaan, dan posisi kamera langsung rapi sejak take pertama.</p>
+      </div>
+
+      <div class="diagram-grid">
+        <!-- Diagram 1: Rule of Thirds & Looking Room -->
+        <figure class="diagram-card">
+          <div class="diagram-canvas">
+            <svg viewBox="0 0 360 202" role="img" aria-label="Diagram Rule of Thirds, Headroom dan Looking Room dalam frame 16:9">
+              <title>Rule of Thirds, Headroom, dan Looking Room 16:9</title>
+              <rect x="6" y="6" width="348" height="190" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5" />
+              <!-- Grid 3x3 -->
+              <line x1="122" y1="6" x2="122" y2="196" stroke="#38BDF8" stroke-opacity="0.35" stroke-dasharray="4 4" />
+              <line x1="238" y1="6" x2="238" y2="196" stroke="#38BDF8" stroke-opacity="0.35" stroke-dasharray="4 4" />
+              <line x1="6" y1="69" x2="354" y2="69" stroke="#38BDF8" stroke-opacity="0.55" stroke-dasharray="4 4" />
+              <line x1="6" y1="133" x2="354" y2="133" stroke="#38BDF8" stroke-opacity="0.35" stroke-dasharray="4 4" />
+              <!-- Subject silhouette on left-third looking right -->
+              <circle cx="122" cy="74" r="24" fill="#1D4ED8" stroke="#93C5FD" stroke-width="2" />
+              <path d="M84 196 C84 134 160 134 160 196 Z" fill="#1E40AF" stroke="#93C5FD" stroke-width="1.5" />
+              <!-- Eye-line dot -->
+              <circle cx="132" cy="69" r="3.5" fill="#FBBF24" />
+              <!-- Looking room arrow -->
+              <line x1="142" y1="69" x2="310" y2="69" stroke="#FBBF24" stroke-width="2" />
+              <polygon points="310,64 322,69 310,74" fill="#FBBF24" />
+              <text x="165" y="58" fill="#FDE68A" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">LOOKING ROOM (2/3)</text>
+              <!-- Headroom bracket -->
+              <line x1="66" y1="12" x2="66" y2="48" stroke="#34D399" stroke-width="2" />
+              <text x="16" y="34" fill="#6EE7B7" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">HEADROOM</text>
+              <text x="16" y="186" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">16:9 • GARIS MATA DI SEPERTIGA ATAS</text>
+            </svg>
+          </div>
+          <figcaption>
+            <strong>Rule of Thirds &amp; Looking Room</strong>
+            <span>Taruh mata subjek di garis sepertiga atas, sisakan sedikit headroom, dan beri ruang kosong ke arah tatapan subjek.</span>
+          </figcaption>
+        </figure>
+
+        <!-- Diagram 2: 45-Degree Window Key Light + Karton Reflector -->
+        <figure class="diagram-card">
+          <div class="diagram-canvas">
+            <svg viewBox="0 0 360 202" role="img" aria-label="Diagram pencahayaan ruang kelas 45 derajat dari jendela ditambah karton reflektor putih">
+              <title>Setup Cahaya Jendela 45 Derajat dan Reflektor Karton Putih</title>
+              <rect x="6" y="6" width="348" height="190" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5" />
+              <!-- Window on left wall -->
+              <rect x="6" y="38" width="12" height="92" fill="#FBBF24" />
+              <text x="24" y="34" fill="#FDE68A" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">JENDELA (KEY LIGHT)</text>
+              <!-- Soft light rays -->
+              <polygon points="18,48 165,78 165,112 18,122" fill="#FBBF24" fill-opacity="0.16" />
+              <!-- Talent top-down -->
+              <circle cx="176" cy="96" r="20" fill="#1D4ED8" stroke="#93C5FD" stroke-width="2" />
+              <text x="155" y="132" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">TALENT 45°</text>
+              <!-- Karton Putih Reflector on right side -->
+              <line x1="252" y1="68" x2="268" y2="122" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+              <text x="220" y="54" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">KARTON PUTIH A3</text>
+              <text x="235" y="140" fill="#BAE6FD" font-family="JetBrains Mono, monospace" font-size="8.5">(REFLEKTOR FILL)</text>
+              <!-- Bounce arrows -->
+              <line x1="248" y1="95" x2="202" y2="95" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="3 3" />
+              <!-- Camera bottom -->
+              <rect x="156" y="160" width="40" height="22" rx="4" fill="#0284C7" stroke="#7DD3FC" stroke-width="1.5" />
+              <text x="163" y="175" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">CAM</text>
+              <!-- Distance line to back wall -->
+              <line x1="176" y1="12" x2="176" y2="72" stroke="#34D399" stroke-width="1.5" stroke-dasharray="3 3" />
+              <text x="184" y="28" fill="#6EE7B7" font-family="JetBrains Mono, monospace" font-size="8.5">JARAK DINDING ≥1.5m</text>
+            </svg>
+          </div>
+          <figcaption>
+            <strong>Cahaya Jendela 45° + Karton Putih</strong>
+            <span>Matikan lampu neon pucat, hadapkan wajah 45° ke jendela kelas, lalu pantulkan cahaya ke pipi gelap memakai karton A3.</span>
+          </figcaption>
+        </figure>
+
+        <!-- Diagram 3: 180-Degree Rule & OTS Coverage -->
+        <figure class="diagram-card">
+          <div class="diagram-canvas">
+            <svg viewBox="0 0 360 202" role="img" aria-label="Diagram aturan 180-Degree Rule dengan Garis Aksi dan 3 posisi kamera aman">
+              <title>Aturan 180-Degree Rule dan Posisi Kamera Master serta OTS</title>
+              <rect x="6" y="6" width="348" height="190" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5" />
+              <!-- Forbidden top zone -->
+              <rect x="8" y="8" width="344" height="72" fill="#DC2626" fill-opacity="0.14" />
+              <text x="84" y="34" fill="#FCA5A5" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">ZONA TERLARANG (MELANGGAR 180°)</text>
+              <!-- Safe bottom arc -->
+              <path d="M56 82 A124 94 0 0 0 304 82" fill="#059669" fill-opacity="0.16" stroke="#34D399" stroke-width="1.8" stroke-dasharray="5 4" />
+              <!-- Line of Action -->
+              <line x1="20" y1="82" x2="340" y2="82" stroke="#FBBF24" stroke-width="2" stroke-dasharray="6 4" />
+              <text x="122" y="75" fill="#FDE68A" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">GARIS AKSI (180°)</text>
+              <!-- Actors -->
+              <circle cx="96" cy="82" r="15" fill="#2563EB" stroke="#FFFFFF" stroke-width="2" />
+              <text x="91" y="86" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">A</text>
+              <circle cx="264" cy="82" r="15" fill="#7C3AED" stroke="#FFFFFF" stroke-width="2" />
+              <text x="259" y="86" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">B</text>
+              <!-- 3 Safe Cameras -->
+              <rect x="155" y="158" width="50" height="22" rx="4" fill="#059669" />
+              <text x="161" y="172" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">MASTER</text>
+              <rect x="64" y="132" width="44" height="22" rx="4" fill="#0284C7" />
+              <text x="70" y="146" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">OTS B</text>
+              <rect x="252" y="132" width="44" height="22" rx="4" fill="#0284C7" />
+              <text x="258" y="146" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">OTS A</text>
+            </svg>
+          </div>
+          <figcaption>
+            <strong>180-Degree Rule &amp; Coverage Dialog</strong>
+            <span>Kunci Kamera Master, OTS A, dan OTS B di satu sisi Garis Aksi agar tatapan Aktor A dan B saling bertemu di layar.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SET PROTOCOL & CREW ROLES -->
+    <section aria-labelledby="heading-protocol">
+      <div class="section-head">
+        <h2 id="heading-protocol">3. Protokol Aba-Aba Set &amp; Pembagian 5 Peran Kru (Zero Siswa Nganggur)</h2>
+        <p>Setiap kelompok berisi 4–5 siswa wajib menetapkan peran tertulis sebelum keluar ruang kelas dan mengucapkan urutan aba-aba resmi sebelum merekam.</p>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="panel-card">
+          <h3>Urutan Aba-Aba Set Profesional (Wajib)</h3>
+          <ol class="protocol-list">
+            <li><span class="step-badge">1</span><div><strong>"Quiet on set! Standby semua!"</strong><span>Seluruh kru dan teman sekitar diam, semua HP dalam Mode Pesawat / DND.</span></div></li>
+            <li><span class="step-badge">2</span><div><strong>"Sound speed!" → "Sound rolling!"</strong><span>Sound Recordist menekan tombol rekam audio eksternal terlebih dahulu.</span></div></li>
+            <li><span class="step-badge">3</span><div><strong>"Camera rolling!" → "Rolling!"</strong><span>DOP menekan tombol REC video dan menunggu 2 detik sampai indikator stabil.</span></div></li>
+            <li><span class="step-badge">4</span><div><strong>Slate Clap: "Scene 1, Shot 2, Take 1 — CLAP!"</strong><span>1× tepukan tangan keras di depan lensa untuk titik sinkronisasi audio di Premiere Pro.</span></div></li>
+            <li><span class="step-badge">5</span><div><strong>2 Detik Hening → "Action!" → Tahan 2 Detik → "Cut!"</strong><span>Pre-roll &amp; post-roll 2–3 detik mencegah kalimat terpotong dan memudahkan transisi J/L-Cut.</span></div></li>
+          </ol>
+        </div>
+
+        <div class="panel-card">
+          <h3>Pembagian 5 Peran Kru Set Mini Sekolah</h3>
+          <ul class="crew-list">
+            <li><strong>1. Director (Sutradara)</strong><span>Memegang Shot List, memberi aba-aba set, mengarahkan emosi &amp; blocking talent, serta mengesahkan good take.</span></li>
+            <li><strong>2. DOP / Camera Operator</strong><span>Mengatur 16:9 Landscape, 1080p 30/60fps, Grid 3×3, AE/AF Lock, framing Rule of Thirds &amp; kestabilan kamera.</span></li>
+            <li><strong>3. Sound Recordist</strong><span>Memasang mic clip-on / HP perekam kedua 30–50 cm di luar frame + merekam 30 detik Room Tone &amp; Wild Foley.</span></li>
+            <li><strong>4. Lighting, Art &amp; Continuity Keeper</strong><span>Memegang karton reflektor putih, menjaga latar dari siswa lewat, mencatat Circle Take &amp; foto Continuity kostum.</span></li>
+            <li><strong>5. Talent / Aktor</strong><span>Fokus akting natural hasil 1× gladi resik, artikulasi jelas, dan tidak melihat lensa kecuali format host/presenter.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE PRE-REC FIELD CHECKLIST -->
+    <section id="checklist-set" aria-labelledby="heading-checklist">
+      <div class="section-head">
+        <h2 id="heading-checklist">4. Checklist Interaktif Sebelum Tekan REC (Simpan di HP Kru)</h2>
+        <p>Centang seluruh 8 poin ini setiap kali kelompok berpindah lokasi syuting di area sekolah. Progres tersimpan otomatis di browser HP kamu.</p>
+      </div>
+
+      <div class="checklist-shell">
+        <div class="checklist-top">
+          <span class="checklist-status" id="checklistStatus" aria-live="polite">0 / 8 Siap Syuting</span>
+          <button type="button" class="nav-btn no-print" style="background:#F1F5F9;color:#0F172A;border-color:#CBD5E1;" id="btnResetChecklist">Reset Centang</button>
+        </div>
+        <div class="checklist-progress" aria-hidden="true">
+          <div class="checklist-progress-fill" id="checklistFill"></div>
+        </div>
+        <div class="check-grid" id="fieldChecklistGrid">
+          <label class="check-item"><input type="checkbox" data-check-id="c1" /><div><strong>Lensa Bersih &amp; Bebas Sidik Jari</strong><span>Lap lensa belakang HP/kamera sebelum take pertama agar cahaya tidak berkabut.</span></div></label>
+          <label class="check-item"><input type="checkbox" data-check-id="c2" /><div><strong>Orientasi Terkunci Landscape 16:9</strong><span>Semua klip ILM, Short Movie &amp; TVC wajib mendatar 16:9 dari awal sampai akhir.</span></div></label>
+          <label class="check-item"><input type="checkbox" data-check-id="c3" /><div><strong>Resolusi 1080p 30fps (atau 60fps Slow-Mo)</strong><span>Seragamkan frame rate seluruh kamera dalam satu kelompok agar mudah di-sync.</span></div></label>
+          <label class="check-item"><input type="checkbox" data-check-id="c4" /><div><strong>Grid 3×3 ON &amp; AE/AF Lock Aktif</strong><span>Tap-tahan wajah subjek supaya fokus &amp; eksposur tidak berubah-ubah saat rekam.</span></div></label>
+          <label class="check-item"><input type="checkbox" data-check-id="c5" /><div><strong>Mode Pesawat / DND Aktif</strong><span>Matikan notifikasi WhatsApp &amp; panggilan pada HP kamera dan HP perekam suara.</span></div></label>
+          <label class="check-item"><input type="checkbox" data-check-id="c6" /><div><strong>Cahaya 45° / Open Shade + Reflektor Siap</strong><span>Pastikan wajah terang bersih, latar rapi, dan tidak membelakangi matahari terik.</span></div></label>
+          <label class="check-item"><input type="checkbox" data-check-id="c7" /><div><strong>Audio Dekat + Rencana Room Tone 30d</strong><span>Tes rekam 5 detik dan dengarkan pakai earphone sebelum adegan inti dimulai.</span></div></label>
+          <label class="check-item"><input type="checkbox" data-check-id="c8" /><div><strong>Backup Folder RAW Harian Siap</strong><span>Sisakan minimal 3 GB ruang kosong &amp; transfer semua Circle Take sebelum pulang.</span></div></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 10 COMMON MISTAKES VS PRO FIX -->
+    <section aria-labelledby="heading-mistakes">
+      <div class="section-head">
+        <h2 id="heading-mistakes">5. Sepuluh Kesalahan Fatal Pemula vs Koreksi Cepat di Lapangan</h2>
+        <p>Gunakan tabel ini sebagai panduan pendampingan Guru saat berkeliling mengecek hasil take tiap kelompok di lokasi sekolah.</p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="field-table">
+          <caption>Panduan Diagnosis &amp; Perbaikan Cepat Shooting Siswa SMK DKV</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="width:3rem;">No</th>
+              <th scope="col">Kesalahan Umum di Area Sekolah</th>
+              <th scope="col">Solusi Cepat Standar Set Profesional</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>01</td><td class="err-label">Keluar kelas tanpa Shot List — bingung mau rekam apa.</td><td class="fix-label">Wajibkan minimal 6 baris Shot List tertulis sebelum kelompok diizinkan keluar kelas.</td></tr>
+            <tr><td>02</td><td class="err-label">Headroom terlalu luas (kepala berada di tengah bawah layar).</td><td class="fix-label">Nyalakan Grid 3×3: sejajarkan garis mata tepat di garis sepertiga atas frame.</td></tr>
+            <tr><td>03</td><td class="err-label">Kamera goyang saat berjalan atau panning tanpa tujuan.</td><td class="fix-label">Pakai tripod untuk shot dialog; jika handheld, kunci siku ke tulang rusuk (3-Point Contact).</td></tr>
+            <tr><td>04</td><td class="err-label">Latar bocor oleh siswa lain yang lewat sambil menengok lensa.</td><td class="fix-label">Tugaskan 1 kru menjaga ujung koridor 15 detik dengan sopan saat take berlangsung.</td></tr>
+            <tr><td>05</td><td class="err-label">Suara dialog bergema jauh &amp; tenggelam oleh suara kipas/bel.</td><td class="fix-label">Dekatkan HP perekam kedua/mic clip-on (30–50 cm di luar frame) + matikan kipas + rekam Room Tone 30d.</td></tr>
+            <tr><td>06</td><td class="err-label">Melanggar 180-Degree Rule sehingga arah pandang dialog tertukar.</td><td class="fix-label">Tarik garis imajiner antar-aktor; seluruh kamera Master/OTS A/OTS B wajib di satu sisi yang sama.</td></tr>
+            <tr><td>07</td><td class="err-label">Semua adegan hanya diambil dari 1 jarak (Medium terus-terusan).</td><td class="fix-label">Terapkan Formula 3 Ukuran per Adegan: 1 Wide/Master + 1 Medium/OTS + 1 Close-Up/Insert!</td></tr>
+            <tr><td>08</td><td class="err-label">Lupa merekam Insert Shot/B-Roll sehingga editing mentok Jump Cut.</td><td class="fix-label">Sebelum pindah lokasi, cek wajib: ambil 2–3 ECU detail tangan/objek selama min. 6 detik stabil.</td></tr>
+            <tr><td>09</td><td class="err-label">Wajah talent gelap siluet karena membelakangi langit/jendela terang.</td><td class="fix-label">Putar sudut 45° ke arah jendela/open shade, kunci AE/AF di wajah, dan angkat karton putih reflektor.</td></tr>
+            <tr><td>10</td><td class="err-label">File terpisah di 4 HP berbeda dan hilang saat jam Lab Premiere Pro.</td><td class="fix-label">20 menit terakhir wajib satukan semua klip ke folder RAW_HariX di Drive/Flashdisk ketua tim.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 6: PRINTABLE CALL SHEET TEMPLATE -->
+    <section aria-labelledby="heading-callsheet">
+      <div class="section-head">
+        <h2 id="heading-callsheet">6. Template Lembar Call Sheet &amp; Log Produksi Kelompok (Siap Cetak A4)</h2>
+        <p>Tekan tombol <strong>Cetak Lembar Call Sheet (A4)</strong> di bagian atas halaman atau salin format ini ke buku produksi sebelum turun syuting.</p>
+      </div>
+
+      <div class="callsheet-box">
+        <strong style="color:var(--ink-strong);font-size:1rem;">CALL SHEET &amp; SHOT LOG — EDITING AUDIO &amp; VIDEO SMK BINA BANGSA</strong>
+        <div class="callsheet-grid">
+          <div class="cs-field"><span>KELAS &amp; NAMA KELOMPOK</span><strong>&nbsp;</strong></div>
+          <div class="cs-field"><span>PROYEK (ILM STS / SHORT MOVIE SAS / TVC)</span><strong>&nbsp;</strong></div>
+          <div class="cs-field"><span>TANGGAL &amp; ZONA LOKASI SEKOLAH</span><strong>&nbsp;</strong></div>
+          <div class="cs-field"><span>DIRECTOR (SUTRADARA)</span><strong>&nbsp;</strong></div>
+          <div class="cs-field"><span>DOP / KAMERAMEN (16:9 LOCK)</span><strong>&nbsp;</strong></div>
+          <div class="cs-field"><span>SOUND RECORDIST &amp; ROOM TONE</span><strong>&nbsp;</strong></div>
+          <div class="cs-field"><span>LIGHTING / CONTINUITY / REFLEKTOR</span><strong>&nbsp;</strong></div>
+          <div class="cs-field"><span>TALENT / PEMERAN &amp; KOSTUM</span><strong>&nbsp;</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p style="margin:0;">Portal Pembelajaran Editing Audio &amp; Video • <strong>dkv.smkbinabangsa.biz.id</strong> • Guru Pengampu: Adrian Ali Muthi</p>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Accessible Tablist with keyboard arrow navigation (selection follows focus) & beforematch sync
+      var tablist = document.querySelector('.brand-tablist');
+      var tabs = Array.from(document.querySelectorAll('.brand-tab[role="tab"]'));
+      var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('data-panel')); });
+
+      function selectTab(targetTab, shouldFocus) {
+        tabs.forEach(function (tab, idx) {
+          var active = tab === targetTab;
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.setAttribute('tabindex', active ? '0' : '-1');
+          var panel = panels[idx];
+          if (panel) {
+            if (active) {
+              panel.removeAttribute('hidden');
+              panel.setAttribute('tabindex', '0');
+            } else {
+              panel.hidden = 'until-found';
+              panel.removeAttribute('tabindex');
+            }
+          }
+        });
+        if (shouldFocus) targetTab.focus();
+        if (typeof targetTab.scrollIntoView === 'function') {
+          try {
+            targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+          } catch (e) {
+            targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          }
+        }
+      }
+
+      if (tablist && tabs.length) {
+        tabs.forEach(function (tab, idx) {
+          tab.setAttribute('tabindex', idx === 0 ? '0' : '-1');
+          tab.addEventListener('click', function () { selectTab(tab, false); });
+          tab.addEventListener('keydown', function (e) {
+            var nextIdx = idx;
+            if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+            else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+            else if (e.key === 'Home') nextIdx = 0;
+            else if (e.key === 'End') nextIdx = tabs.length - 1;
+            else return;
+            e.preventDefault();
+            selectTab(tabs[nextIdx], true);
+          });
+        });
+
+        panels.forEach(function (panel, idx) {
+          if (!panel) return;
+          panel.addEventListener('beforematch', function () {
+            selectTab(tabs[idx], false);
+          });
+        });
+      }
+
+      // 2. Interactive Pre-REC Checklist with localStorage persistence
+      var STORAGE_KEY = 'BB_SHOOTING_PRO_CHECKLIST_V1';
+      var boxes = Array.from(document.querySelectorAll('#fieldChecklistGrid input[type="checkbox"]'));
+      var statusEl = document.getElementById('checklistStatus');
+      var fillEl = document.getElementById('checklistFill');
+      var resetBtn = document.getElementById('btnResetChecklist');
+
+      function loadState() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch (e) { return {}; }
+      }
+      function saveState(state) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+      function syncChecklist() {
+        var checkedCount = boxes.filter(function (b) { return b.checked; }).length;
+        var pct = boxes.length ? Math.round((checkedCount / boxes.length) * 100) : 0;
+        if (statusEl) {
+          statusEl.textContent = checkedCount === boxes.length
+            ? checkedCount + ' / ' + boxes.length + ' • SEMUA SIAP ROLLING!'
+            : checkedCount + ' / ' + boxes.length + ' Siap Syuting';
+        }
+        if (fillEl) fillEl.style.width = pct + '%';
+      }
+
+      var saved = loadState();
+      boxes.forEach(function (b) {
+        var id = b.getAttribute('data-check-id');
+        if (saved[id]) b.checked = true;
+        b.addEventListener('change', function () {
+          var st = loadState();
+          st[id] = b.checked;
+          saveState(st);
+          syncChecklist();
+        });
+      });
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          boxes.forEach(function (b) { b.checked = false; });
+          saveState({});
+          syncChecklist();
+        });
+      }
+      syncChecklist();
+    })();
+  </script>
+</body>
+</html>

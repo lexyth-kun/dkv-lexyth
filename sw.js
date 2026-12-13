@@ -1,7 +1,7 @@
 /* ============================================================================
  * BINA BANGSA NEXUS — SERVICE WORKER (PWA OFFLINE SHELL & SMART CACHE)
  * ============================================================================ */
-const SW_VERSION = "bb-nexus-pwa-v42";
+const SW_VERSION = "bb-nexus-pwa-v43";
 const STATIC_CACHE = `bb-static-${SW_VERSION}`;
 const RUNTIME_CACHE = `bb-runtime-${SW_VERSION}`;
 
@@ -30,6 +30,8 @@ const APP_SHELL_URLS = [
   "/quiz/quiz-anticheat.js",
   "/quiz/quiz-app.js",
   "/panduan-guru.html",
+  "/panduan-shooting-pro.html",
+  "/panduan-shooting/",
   "/script-mengajar-kelas.html",
   "/manifest.webmanifest",
   "/favicon.ico",

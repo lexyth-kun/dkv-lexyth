@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal Materi &amp; Slide Presentasi Siswa (12 Pertemuan) — PAV &amp; After Effects</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=bb2">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Materi Editing Audio &amp; Video (2 Semester + Arsip Sem 1) | SMK Bina Bangsa</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=bb2" />
   <link rel="icon" href="/favicon.ico?v=bb2" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=bb2">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script defer src="/assets/kuis-materi.js?v=20261213a"></script>
   <style>
     :root {
       --bg: #070C16;
@@ -18,49 +18,41 @@
       --text: #F8FAFC;
       --muted: #94A3B8;
       --sky: #38BDF8;
-      --purple: #A78BFA;
-      --border: rgba(148, 163, 184, 0.2);
+      --border: rgba(148, 163, 184, 0.22);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { max-width: 100%; overflow-x: clip; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; overflow-x: clip; }
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding-bottom: 72px;
+      padding-bottom: 4.5rem;
     }
+    :where(a:any-link, button):focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
     .nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
+      padding: 0.85rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 0.75rem;
     }
-    .nav-title { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .pill {
-      background: #0284C7;
-      color: #FFF;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-title { font-weight: 800; font-size: 0.95rem; display: flex; align-items: center; gap: 0.65rem; }
+    .pill { background: #0284C7; color: #FFF; padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+    .nav-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .btn {
       text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 9px;
-      font-size: 12.5px;
+      min-block-size: 2.5rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 0.6rem;
+      font-size: 0.82rem;
       font-weight: 700;
       background: var(--surface);
       color: var(--text);
@@ -68,467 +60,537 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: all 0.2s;
+      gap: 0.35rem;
       font-family: inherit;
     }
     .btn:hover, .btn.primary { background: #0284C7; color: #FFF; border-color: var(--sky); }
-    .btn.quiz-btn { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.42); color: #A7F3D0; }
-    .btn.quiz-btn:hover { background: #059669; border-color: #34D399; color: #FFF; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 28px 20px; }
+    .btn.quiz-btn { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.45); color: #A7F3D0; }
+    .btn.quiz-btn:hover { background: #059669; color: #FFF; border-color: #34D399; }
+    .container { max-width: 74rem; margin: 0 auto; padding: 1.75rem 1.25rem; }
     .hero {
-      background: linear-gradient(135deg, rgba(2, 132, 199, 0.22), rgba(124, 58, 237, 0.18));
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.22), rgba(30, 58, 138, 0.28));
       border: 1.5px solid rgba(56, 189, 248, 0.35);
-      border-radius: 22px;
-      padding: 26px 28px;
-      margin-bottom: 22px;
+      border-radius: 1.35rem;
+      padding: 1.65rem 1.75rem;
+      margin-bottom: 1.35rem;
     }
-    .hero h1 { font-size: clamp(20px, 2.8vw, 30px); font-weight: 800; margin-bottom: 8px; line-height: 1.25; }
-    .hero p { color: var(--muted); font-size: 14.5px; max-width: 900px; }
-
-    /* Multi-page filter & pagination toolbar */
-    .catalog-toolbar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 16px;
-      margin-bottom: 20px;
+    .hero h1 { margin: 0 0 0.5rem; font-size: clamp(1.35rem, 1rem + 1.5vw, 2rem); font-weight: 800; text-wrap: balance; }
+    .hero p { margin: 0 0 1.1rem; color: #CBD5E1; max-width: 72ch; font-size: 0.96rem; }
+    .hero-bar {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 0.65rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
     }
-    .filter-tabs {
+    .tabs-bar {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+      overflow-x: auto;
+      scroll-snap-type: inline proximity;
+      gap: 0.35rem;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 1.35rem;
+      scrollbar-width: none;
     }
-    .filter-tab {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: #CBD5E1;
-      padding: 8px 14px;
-      border-radius: 999px;
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      position: relative;
+      flex: none;
+      scroll-snap-align: start;
+      border: none;
+      background: transparent;
+      color: var(--muted);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 0.88rem;
       font-weight: 700;
+      padding: 0.85rem 1.1rem;
+      min-block-size: 2.9rem;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.2s;
     }
-    .filter-tab:hover { border-color: var(--sky); color: #FFF; }
-    .filter-tab.active {
-      background: #0284C7;
-      border-color: var(--sky);
-      color: #FFF;
-      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.3);
+    .tab-btn:hover { color: #FFF; }
+    .tab-btn[aria-selected="true"] { color: var(--sky); }
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0.5rem 0;
+      border-block-end: 3px solid var(--sky);
     }
-    .filter-tab.ae.active {
-      background: #7C3AED;
-      border-color: var(--purple);
-      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.3);
+    .group-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--sky);
+      border-radius: 0.9rem;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.92rem;
+      color: #CBD5E1;
     }
-    .mode-meta-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .group-banner strong { color: #FFFFFF; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1rem; }
     .card {
       background: var(--card);
       border: 1.5px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
+      border-radius: 1.1rem;
+      padding: 1.25rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      gap: 1rem;
     }
-    .card:hover { transform: translateY(-3px); border-color: var(--sky); }
-    .card.is-hidden-page { display: none; }
+    .card.is-hidden { display: none; }
     .w-badge {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--sky);
-      background: rgba(56, 189, 248, 0.12);
-      padding: 4px 10px;
-      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.4rem;
       display: inline-block;
-      margin-bottom: 8px;
+      margin-bottom: 0.6rem;
     }
-    .w-badge.ae { color: var(--purple); background: rgba(167, 139, 250, 0.12); }
-    .card h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 6px; line-height: 1.35; }
-    .card p { font-size: 13.5px; color: var(--muted); }
-    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-
-    /* Bottom Pagination Bar */
-    .pager-bar {
-      margin-top: 22px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .pager-info {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--sky);
-    }
-    .pager-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .pager-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .pager-btn:hover:not(:disabled) { background: #0284C7; border-color: var(--sky); color: #FFF; }
-    .pager-btn.active { background: #0284C7; border-color: var(--sky); color: #FFF; }
-    .pager-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-
-    @media (max-width: 900px) {
-      .nav {
-        position: static;
-        padding: 12px 14px;
-      }
-      .nav-title { font-size: 13.5px; }
-      .container { padding: 16px 14px; }
-      .hero { padding: 18px 16px; border-radius: 18px; }
-      .grid { grid-template-columns: 1fr; }
-      .pager-bar { justify-content: center; text-align: center; }
-    }
+    .w-badge.exam { color: #FECACA; background: rgba(220, 38, 38, 0.28); }
+    .w-badge.archive { color: #FDE68A; background: rgba(217, 119, 6, 0.22); }
+    .w-badge.s3 { color: #C4B5FD; background: rgba(124, 58, 237, 0.22); }
+    .card h3 { margin: 0 0 0.45rem; font-size: 1.02rem; font-weight: 800; line-height: 1.35; color: #FFFFFF; }
+    .card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+    .card-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
-  <script defer src="/assets/kuis-materi.js?v=20261207d"></script>
 </head>
 <body>
   <header class="nav">
     <div class="nav-title">
-      <span class="pill">PORTAL SISWA SMK</span>
-      <span>Katalog Slide Presentasi &amp; Modul Praktikum (12 Pertemuan)</span>
+      <span class="pill">EDITING AUDIO &amp; VIDEO</span>
+      <span>Portal Materi Siswa • dkv.smkbinabangsa.biz.id</span>
     </div>
-    <div class="nav-links">
-      <a href="/" class="btn">🏠 Beranda Interaktif</a>
-      <a href="/kumpul-tugas" class="btn primary">🚀 Kumpulkan Tugas</a>
-      <a href="/karhutla" class="btn">📺 Studio Berita Karhutla</a>
-    </div>
+    <nav class="nav-links" aria-label="Navigasi Portal">
+      <a href="/" class="btn">🏠 Beranda</a>
+      <a href="/panduan-shooting-pro.html" class="btn primary">🎬 Panduan Shooting Pro</a>
+      <a href="/kumpul-tugas" class="btn">📥 Kumpul Tugas</a>
+      <a href="https://quiz.smkbinabangsa.biz.id" target="_blank" rel="noopener noreferrer" class="btn quiz-btn">🏆 RuangKuis STS/SAS</a>
+    </nav>
   </header>
 
   <main class="container">
     <section class="hero">
-      <h1>Kurikulum Praktikum Berurutan: Premiere Pro &amp; After Effects</h1>
+      <h1>Katalog Materi 2 Semester: Editing Audio &amp; Video (Premiere Pro)</h1>
       <p>
-        Pilih kategori mata pelajaran atau telusuri halaman demi halaman untuk membuka <strong>Slide Presentasi (16:9)</strong>, unduh modul PDF resmi, kerjakan <strong>Kuis Singkat</strong> lengkap dengan jawaban benarnya, dan akses form tugas mingguan.
+        Materi <strong>Semester 1 (4 Pertemuan Arsip)</strong> dipisahkan secara jelas dari <strong>Semester 2 (Pra-STS Shooting Pro &amp; ILM Proper • Pra-SAS Short Movie 3 Menit)</strong> dan <strong>Semester 3 (TVC Komersial &amp; Mini Dokumenter + Showreel)</strong>.
       </p>
+      <div class="hero-bar">
+        <a href="/panduan-shooting-pro.html" class="btn primary">🎬 Buka Field Guide Shooting Profesional (Mitsubishi, Fore, Scarlett, Tango, Susu Kido)</a>
+        <a href="https://quiz.smkbinabangsa.biz.id" target="_blank" rel="noopener noreferrer" class="btn quiz-btn">🏆 Masuk RuangKuis Pra-STS &amp; Pra-SAS</a>
+        <a href="/panduan-guru" class="btn">🔐 Panduan Guru</a>
+      </div>
     </section>
 
-    <div class="catalog-toolbar">
-      <div class="filter-tabs" role="tablist" aria-label="Filter Mata Pelajaran">
-        <button type="button" class="filter-tab active" id="tab-all" onclick="setTrack('all')">Semua (12)</button>
-        <button type="button" class="filter-tab" id="tab-pav" onclick="setTrack('pav')">🎬 PAV Premiere Pro (01–06)</button>
-        <button type="button" class="filter-tab ae" id="tab-ae" onclick="setTrack('ae')">✨ After Effects (01–06)</button>
-      </div>
-      <div class="mode-meta-right">
-        <button type="button" class="filter-tab" id="btnToggleAllView" onclick="toggleShowAll()">📜 Tampilkan Semua</button>
-      </div>
+    <div class="tabs-bar" role="tablist" aria-label="Filter Semester Materi Siswa">
+      <button type="button" role="tab" class="tab-btn" data-group="sem2-sts" aria-selected="true">Sem 2 • Pra-STS: Shooting &amp; ILM (5)</button>
+      <button type="button" role="tab" class="tab-btn" data-group="sem2-sas" aria-selected="false">Sem 2 • Pra-SAS: Short Movie 3m (6)</button>
+      <button type="button" role="tab" class="tab-btn" data-group="sem1" aria-selected="false">Semester 1 • Arsip (4)</button>
+      <button type="button" role="tab" class="tab-btn" data-group="sem3" aria-selected="false">Semester 3 • TVC &amp; Dokumenter (11)</button>
     </div>
+
+    <div class="group-banner" id="groupBanner" aria-live="polite"></div>
 
     <div class="grid" id="catalogGrid">
-      <!-- PAV 01-06 -->
-      <div class="card" data-track="pav">
+      
+      <article class="card" data-group="sem2-sts">
         <div>
-          <span class="w-badge">PAV • PERTEMUAN 01</span>
-          <h3>Pra-Produksi &amp; Storyboard 6 Frame (TVC)</h3>
-          <p>Fondasi pra-produksi (70% penentu kesuksesan: Ide, Tema, Konsep TVC Monolog 16:9), Storyline, Naskah Monolog, 5 ukuran shot (WS, MS, MCU, CU, ECU), contoh TVC &amp; Storyboard 6 Frame.</p>
+          <span class="w-badge">SEM 2 • M01 • TEORI &amp; SHOOTING LAPANGAN 1</span>
+          <h3>Shooting Profesional di Area Sekolah (Standar Set Iklan Komersial)</h3>
+          <p>Penerapan Disiplin Set Iklan Mitsubishi, Fore, Scarlett, Tango &amp; Susu Kido Langsung di Lokasi Sekolah</p>
         </div>
         <div class="card-actions">
-          <a href="/pav-pertemuan-1.html" class="btn primary">🖥️ Pratinjau Slide M01 (13 Hal)</a>
-          <a href="/downloads/Pertemuan%201%20(PAV).pdf?v=20261207d" target="_blank" rel="noopener noreferrer" class="btn">📄 PDF</a>
-          <button type="button" class="btn quiz-btn" data-quiz-trigger="pr-01" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('pr-01', 'dark')">Kuis Singkat (5 Soal)</button>
+          <a href="/s2-pertemuan-1.html" class="btn primary">🖥️ Buka Slide M01</a>
+          <a href="/panduan-shooting-pro.html" class="btn">🎬 Field Guide Pro</a>
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s2-01', 'dark')">Kuis (5 Soal)</button>
+          
+          <a href="/kumpul-tugas?id=s2-01" class="btn">📥 Kumpul Tugas</a>
+        </div>
+      </article>
+      <article class="card" data-group="sem2-sts">
+        <div>
+          <span class="w-badge">SEM 2 • M02 • REVIEW DAILIES &amp; SHOOTING LAPANGAN 2</span>
+          <h3>Lanjutan Shooting: B-Roll Bukti Isu, Continuity &amp; Rekam VO / Room Tone</h3>
+          <p>Audit Dailies Minggu 1, Syuting 6–8 Klip B-Roll ECU/CU &amp; Perekaman Suara Narasi Bersih</p>
+        </div>
+        <div class="card-actions">
+          <a href="/s2-pertemuan-2.html" class="btn primary">🖥️ Buka Slide M02</a>
+          <a href="/panduan-shooting-pro.html" class="btn">🎬 Field Guide Pro</a>
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s2-02', 'dark')">Kuis (5 Soal)</button>
+          
+          <a href="/kumpul-tugas?id=s2-02" class="btn">📥 Kumpul Tugas</a>
+        </div>
+      </article>
+      <article class="card" data-group="sem2-sts">
+        <div>
+          <span class="w-badge">SEM 2 • M03 • TUTORIAL &amp; LAB EDITING 1</span>
+          <h3>Lab Editing 1: 5 Folder Ingest, Rough Cut ILM, B-Roll &amp; Green Screen (Ultra Key)</h3>
+          <p>Merakit Footage Syuting Sekolah di Premiere Pro, Layering B-Roll V2–V3 &amp; Teknik Ultra Key</p>
+        </div>
+        <div class="card-actions">
+          <a href="/s2-pertemuan-3.html" class="btn primary">🖥️ Buka Slide M03</a>
+          
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s2-03', 'dark')">Kuis (5 Soal)</button>
+          
+          <a href="/kumpul-tugas?id=s2-03" class="btn">📥 Kumpul Tugas</a>
+        </div>
+      </article>
+      <article class="card" data-group="sem2-sts">
+        <div>
+          <span class="w-badge">SEM 2 • M04 • TUTORIAL &amp; LAB EDITING 2</span>
+          <h3>Lab Editing 2: Audio Finishing ILM, SFX Ambience &amp; Tipografi CTA (Safe Margins)</h3>
+          <p>Penerapan Penuh 3 Jalur Audio, DeNoise, Ducking -24 dB &amp; Grafis Fakta/Slogan ILM</p>
+        </div>
+        <div class="card-actions">
+          <a href="/s2-pertemuan-4.html" class="btn primary">🖥️ Buka Slide M04</a>
+          
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s2-04', 'dark')">Kuis (5 Soal)</button>
+          
+          <a href="/kumpul-tugas?id=s2-04" class="btn">📥 Kumpul Tugas</a>
+        </div>
+      </article>
+      <article class="card" data-group="sem2-sts">
+        <div>
+          <span class="w-badge exam">SEM 2 • M05 • LAB EDITING 3 + PENILAIAN STS &amp; KUIS</span>
+          <h3>PROYEK STS: Color Grading Mood (Lumetri), QC 5 Titik &amp; Master Export ILM Proper</h3>
+          <p>Koreksi Warna, Adjustment Layer Masalah vs Solusi, Audit QC 5 Titik &amp; Export H.264 1080p</p>
+        </div>
+        <div class="card-actions">
+          <a href="/s2-pertemuan-5.html" class="btn primary">🖥️ Buka Slide M05</a>
+          
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s2-05', 'dark')">Kuis (5 Soal)</button>
+          <a href="https://quiz.smkbinabangsa.biz.id" target="_blank" rel="noopener noreferrer" class="btn quiz-btn">🏆 RuangKuis STS/SAS</a>
+          <a href="/kumpul-tugas?id=s2-05" class="btn">📥 Kumpul Tugas</a>
+        </div>
+      </article>
+      <article class="card" data-group="sem2-sas">
+        <div>
+          <span class="w-badge">SEM 2 • M06 • TEORI &amp; WORKSHOP PRA-PRODUKSI FILM</span>
+          <h3>Pra-Produksi Short Movie 3 Menit: Struktur 3 Babak, Floor Plan &amp; 180-Degree Rule</h3>
+          <p>Merancang Naskah Film Pendek 3 Menit, Camera Blocking, Coverage &amp; Rehearsal Aktor</p>
+        </div>
+        <div class="card-actions">
+          <a href="/s2-pertemuan-6.html" class="btn primary">🖥️ Buka Slide M06</a>
+          <a href="/panduan-shooting-pro.html" class="btn">🎬 Field Guide Pro</a>
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s2-06', 'dark')">Kuis (5 Soal)</button>
+          
+          <a href="/kumpul-tugas?id=s2-06" class="btn">📥 Kumpul Tugas</a>
+        </div>
+      </article>
+      <article class="card" data-group="sem2-sas">
+        <div>
+          <span class="w-badge">SEM 2 • M07 • SHOOTING AREA SEKOLAH HARI 1</span>
+          <h3>Shooting Short Movie Hari 1: Master Shot, Dialog OTS &amp; 180-Degree Rule</h3>
+          <p>Produksi Adegan 1 &amp; 2 di Area Sekolah Dengan Disiplin Coverage, Eyeline &amp; Slate Clap</p>
+        </div>
+        <div class="card-actions">
+          <a href="/s2-pertemuan-7.html" class="btn primary">🖥️ Buka Slide M07</a>
+          <a href="/panduan-shooting-pro.html" class="btn">🎬 Field Guide Pro</a>
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s2-07', 'dark')">Kuis (5 Soal)</button>
+          
+          <a href="/kumpul-tugas?id=s2-07" class="btn">📥 Kumpul Tugas</a>
+        </div>
+      </article>
+      <article class="card" data-group="sem2-sas">
+        <div>
+          <span class="w-badge">SEM 2 • M08 • REVIEW DAILIES &amp; SHOOTING LAPANGAN HARI 2</span>
+          <h3>Shooting Short Movie Hari 2: Klimaks, Close-Up Emosi, Insert Shot &amp; Wild Foley</h3>
+          <p>Menuntaskan Adegan Klimaks–Resolusi, Shot Penyelamat Editor &amp; Rekaman Foley/Room Tone</p>
+        </div>
+        <div class="card-actions">
+          <a href="/s2-pertemuan-8.html" class="btn primary">🖥️ Buka Slide M08</a>
+          
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s2-08', 'dark')">Kuis (5 Soal)</button>
+          
+          <a href="/kumpul-tugas?id=s2-08" class="btn">📥 Kumpul Tugas</a>
+        </div>
+      </article>
+      <article class="card" data-group="sem2-sas">
+        <div>
+          <span class="w-badge">SEM 2 • M09 • TUTORIAL &amp; LAB EDITING FILM 1</span>
+          <h3>Lab Film 1: Sync Audio Clap, Assembly Cut 3 Menit &amp; Teknik J-Cut / L-Cut</h3>
+          <p>Menyinkronkan Audio Eksternal, Merakit Struktur 3 Menit &amp; Membuat Dialog Mengalir Alami</p>
+        </div>
+        <div class="card-actions">
+          <a href="/s2-pertemuan-9.html" class="btn primary">🖥️ Buka Slide M09</a>
+          
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s2-09', 'dark')">Kuis (5 Soal)</button>
+          
+          <a href="/kumpul-tugas?id=s2-09" class="btn">📥 Kumpul Tugas</a>
+        </div>
+      </article>
+      <article class="card" data-group="sem2-sas">
+        <div>
+          <span class="w-badge">SEM 2 • M10 • TUTORIAL &amp; LAB EDITING FILM 2</span>
+          <h3>Lab Film 2: Sound Design Film Pendek (Dialog, Foley, Ambience &amp; Emotional Scoring)</h3>
+          <p>Membangun 5 Lapisan Tata Suara Bioskop &amp; Dinamika Musik Emosi Tanpa Menenggelamkan Dialog</p>
+        </div>
+        <div class="card-actions">
+          <a href="/s2-pertemuan-10.html" class="btn primary">🖥️ Buka Slide M10</a>
+          
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s2-10', 'dark')">Kuis (5 Soal)</button>
+          
+          <a href="/kumpul-tugas?id=s2-10" class="btn">📥 Kumpul Tugas</a>
+        </div>
+      </article>
+      <article class="card" data-group="sem2-sas">
+        <div>
+          <span class="w-badge exam">SEM 2 • M11 • LAB FILM 3 + SCREENING SAS &amp; KUIS</span>
+          <h3>PROYEK SAS: Cinematic Color Grading (Lumetri Scopes), Credits &amp; Master Short Movie 3 Menit</h3>
+          <p>Shot Matching Memakai Waveform/Vectorscope, Film Look, Opening/Rolling Credits &amp; Screening SAS</p>
+        </div>
+        <div class="card-actions">
+          <a href="/s2-pertemuan-11.html" class="btn primary">🖥️ Buka Slide M11</a>
+          
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s2-11', 'dark')">Kuis (5 Soal)</button>
+          <a href="https://quiz.smkbinabangsa.biz.id" target="_blank" rel="noopener noreferrer" class="btn quiz-btn">🏆 RuangKuis STS/SAS</a>
+          <a href="/kumpul-tugas?id=s2-11" class="btn">📥 Kumpul Tugas</a>
+        </div>
+      </article>
+      <article class="card" data-group="sem1">
+        <div>
+          <span class="w-badge archive">ARSIP SEM 1 • PERTEMUAN 01</span>
+          <h3>Pra-Produksi &amp; Storyboard 6 Frame (TVC)</h3>
+          <p>Fondasi pra-produksi (Ide, Tema, Konsep TVC Monolog 16:9), Storyline, Naskah Monolog, 5 ukuran shot (WS–ECU) &amp; Storyboard 6 Frame.</p>
+        </div>
+        <div class="card-actions">
+          <a href="/pav-pertemuan-1.html" class="btn primary">🖥️ Slide M01 (13 Hal)</a>
+          <a href="/downloads/Pertemuan%201%20(PAV).pdf?v=20261213a" target="_blank" rel="noopener noreferrer" class="btn">📄 PDF</a>
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('pr-01', 'dark')">Kuis (5 Soal)</button>
           <a href="/kumpul-tugas?id=pr-01" class="btn">📥 Kumpul Tugas</a>
         </div>
-      </div>
-
-      <div class="card" data-track="pav">
+      </article>
+      <article class="card" data-group="sem1">
         <div>
-          <span class="w-badge">PAV • PERTEMUAN 02</span>
+          <span class="w-badge archive">ARSIP SEM 1 • PERTEMUAN 02</span>
           <h3>Rough Cut &amp; Foldering (Anti Media Offline)</h3>
-          <p>Anti Media Offline dengan 5 subfolder di Drive D: (01. Footage s.d. 05. Export / Render), 4 panel Workspace Premiere Pro, Mark In/Out (I &amp; O), Playhead, Q, W, C, V &amp; Shift + Delete.</p>
+          <p>Disiplin 5 subfolder Drive D:, 4 panel Workspace Premiere Pro, Mark In/Out (I &amp; O), Playhead, Ripple Trim Q &amp; W, C, V &amp; Shift+Delete.</p>
         </div>
         <div class="card-actions">
-          <a href="/pav-pertemuan-2.html" class="btn primary">🖥️ Pratinjau Slide M02 (8 Hal)</a>
-          <a href="/downloads/Pertemuan%202%20(PAV).pdf?v=20261207d" target="_blank" rel="noopener noreferrer" class="btn">📄 PDF</a>
-          <button type="button" class="btn quiz-btn" data-quiz-trigger="pr-02" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('pr-02', 'dark')">Kuis Singkat (5 Soal)</button>
+          <a href="/pav-pertemuan-2.html" class="btn primary">🖥️ Slide M02 (8 Hal)</a>
+          <a href="/downloads/Pertemuan%202%20(PAV).pdf?v=20261213a" target="_blank" rel="noopener noreferrer" class="btn">📄 PDF</a>
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('pr-02', 'dark')">Kuis (5 Soal)</button>
           <a href="/kumpul-tugas?id=pr-02" class="btn">📥 Kumpul Tugas</a>
         </div>
-      </div>
-
-      <div class="card" data-track="pav">
+      </article>
+      <article class="card" data-group="sem1">
         <div>
-          <span class="w-badge">PAV • PERTEMUAN 03</span>
+          <span class="w-badge archive">ARSIP SEM 1 • PERTEMUAN 03</span>
           <h3>Tata Suara: Audio Denoise &amp; Ducking</h3>
-          <p>Pemisahan 3 jalur audio (A1 Vokal -6 s.d. -3 dB dengan tombol G, A2 Efek Suara, A3 Musik Latar), DeNoise 20%–35%, dan kurva trapesium Ducking 4 titik memakai Pen Tool (P).</p>
+          <p>Pemisahan 3 jalur audio (A1 Vokal -6 dB tombol G, A2 SFX, A3 Musik), DeNoise 20%–35%, dan kurva trapesium Ducking 4 titik Pen Tool (P).</p>
         </div>
         <div class="card-actions">
-          <a href="/pav-pertemuan-3.html" class="btn primary">🖥️ Pratinjau Slide M03 (11 Hal)</a>
-          <a href="/downloads/Pertemuan%203%20(PAV).pdf?v=20261207d" target="_blank" rel="noopener noreferrer" class="btn">📄 PDF</a>
-          <button type="button" class="btn quiz-btn" data-quiz-trigger="pr-03" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('pr-03', 'dark')">Kuis Singkat (5 Soal)</button>
+          <a href="/pav-pertemuan-3.html" class="btn primary">🖥️ Slide M03 (11 Hal)</a>
+          <a href="/downloads/Pertemuan%203%20(PAV).pdf?v=20261213a" target="_blank" rel="noopener noreferrer" class="btn">📄 PDF</a>
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('pr-03', 'dark')">Kuis (5 Soal)</button>
           <a href="/kumpul-tugas?id=pr-03" class="btn">📥 Kumpul Tugas</a>
         </div>
-      </div>
-
-      <div class="card" data-track="pav">
+      </article>
+      <article class="card" data-group="sem1">
         <div>
-          <span class="w-badge">PAV • PERTEMUAN 04</span>
+          <span class="w-badge archive">ARSIP SEM 1 • PERTEMUAN 04</span>
           <h3>Grafis Siaran: Lower Third &amp; Running Text</h3>
-          <p>3 elemen grafis berita (Teks Fakta Isu, Lower Third 4–7 detik di Track V4, Running Text), Do's &amp; Don'ts tipografi siaran, Essential Graphics (T), dan 2 cara memunculkan Safe Margins (80%/90%).</p>
+          <p>3 elemen grafis berita (Teks Fakta Isu, Lower Third 4–7 detik Track V4, Running Text), tipografi siaran, Essential Graphics &amp; Safe Margins.</p>
         </div>
         <div class="card-actions">
-          <a href="/pav-pertemuan-4.html" class="btn primary">🖥️ Pratinjau Slide M04 (10 Hal)</a>
-          <a href="/downloads/Pertemuan%204%20(PAV).pdf?v=20261207d" target="_blank" rel="noopener noreferrer" class="btn">📄 PDF</a>
-          <button type="button" class="btn quiz-btn" data-quiz-trigger="pr-04" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('pr-04', 'dark')">Kuis Singkat (5 Soal)</button>
+          <a href="/pav-pertemuan-4.html" class="btn primary">🖥️ Slide M04 (10 Hal)</a>
+          <a href="/downloads/Pertemuan%204%20(PAV).pdf?v=20261213a" target="_blank" rel="noopener noreferrer" class="btn">📄 PDF</a>
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('pr-04', 'dark')">Kuis (5 Soal)</button>
           <a href="/kumpul-tugas?id=pr-04" class="btn">📥 Kumpul Tugas</a>
         </div>
-      </div>
-
-      <div class="card" data-track="pav">
+      </article>
+      <article class="card" data-group="sem3">
         <div>
-          <span class="w-badge">PAV • PERTEMUAN 05</span>
-          <h3>Studio Green Screen (Ultra Key) &amp; B-Roll Berita</h3>
-          <p>Menyusun V1 Studio Virtual (+Gaussian Blur), V2 Presenter Green Screen dengan efek Ultra Key, Matte Cleanup, dan sisipan V3 B-Roll liputan.</p>
+          <span class="w-badge s3">SEM 3 • M01 • BEDAH TVC &amp; SHOOTING HERO PRODUCT</span>
+          <h3>Bedah TVC Komersial (Mitsubishi–Susu Kido) &amp; Shooting Hero Product Tabletop/Outdoor</h3>
+          <p>Membedah Formula Iklan Brand Nasional &amp; Praktik Langsung Macro/ECU Hero Product Shot</p>
         </div>
         <div class="card-actions">
-          <a href="/pav-pertemuan-5.html" class="btn primary">🖥️ Buka Slide M05</a>
-          <button type="button" class="btn quiz-btn" data-quiz-trigger="pr-05" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('pr-05', 'dark')">Kuis Singkat (5 Soal)</button>
-          <a href="/kumpul-tugas?id=pr-05" class="btn">📥 Kumpul Tugas</a>
+          <a href="/s3-pertemuan-1.html" class="btn primary">🖥️ Buka Slide M01</a>
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s3-01', 'dark')">Kuis (5 Soal)</button>
+          
+          <a href="/kumpul-tugas?id=s3-01" class="btn">📥 Kumpul Tugas</a>
         </div>
-      </div>
-
-      <div class="card" data-track="pav">
+      </article>
+      <article class="card" data-group="sem3">
         <div>
-          <span class="w-badge">PAV • PERTEMUAN 06 (PUNCAK)</span>
-          <h3>Color Grading &amp; Master Export H.264 (Ctrl + M)</h3>
-          <p>Koreksi warna &amp; mood emosi (Lumetri Color &amp; Adjustment Layer), Quality Control 5 titik, dan ekspor Master Full HD H.264 (.mp4).</p>
+          <span class="w-badge s3">SEM 3 • M02 • SHOOTING TALENT LIFESTYLE &amp; PACKSHOT</span>
+          <h3>Shooting TVC Hari 2: Lifestyle Talent (60fps), Match-Action &amp; Packshot Penutup</h3>
+          <p>Mengambil Interaksi Talent Natural, Transisi Gerak Terencana &amp; Frame Packshot Siap Grafis</p>
         </div>
         <div class="card-actions">
-          <a href="/pav-pertemuan-6.html" class="btn primary">🖥️ Buka Slide M06</a>
-          <button type="button" class="btn quiz-btn" data-quiz-trigger="pr-06" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('pr-06', 'dark')">Kuis Singkat (5 Soal)</button>
-          <a href="/kumpul-tugas?id=pr-06" class="btn">📥 Kumpul Tugas</a>
+          <a href="/s3-pertemuan-2.html" class="btn primary">🖥️ Buka Slide M02</a>
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s3-02', 'dark')">Kuis (5 Soal)</button>
+          
+          <a href="/kumpul-tugas?id=s3-02" class="btn">📥 Kumpul Tugas</a>
         </div>
-      </div>
-
-      <!-- AE 01-06 -->
-      <div class="card" data-track="ae">
+      </article>
+      <article class="card" data-group="sem3">
         <div>
-          <span class="w-badge ae">AE • PERTEMUAN 01</span>
-          <h3>Fondasi Kanvas Studio &amp; 5 Shortcut (P, S, R, T, A)</h3>
-          <p>Membuat Composition 1080p 7 detik, mengunci titik poros Anchor Point di tengah (Ctrl+Alt+Home), dan membuat animasi dasar P, S, R, T.</p>
+          <span class="w-badge s3">SEM 3 • M03 • LAB EDITING TVC 1</span>
+          <h3>Lab TVC 1: Commercial Pacing, Speed Ramping (Time Remapping) &amp; Beat-Sync</h3>
+          <p>Mengolah Klip 60fps, Kurva Speed Ramp Halus &amp; Potongan Presisi Hentakan Beat</p>
         </div>
         <div class="card-actions">
-          <a href="/ae-pertemuan-1.html" class="btn primary" style="background:#7C3AED;border-color:#A78BFA;">🖥️ Buka Slide AE 01</a>
-          <a href="/downloads/Modul_Pertemuan_01_After_Effects_PL.pdf" class="btn">📄 PDF Modul</a>
-          <button type="button" class="btn quiz-btn" data-quiz-trigger="ae-01" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('ae-01', 'dark')">Kuis Singkat (5 Soal)</button>
-          <a href="/kumpul-tugas?id=ae-01" class="btn">📥 Kumpul Tugas</a>
+          <a href="/s3-pertemuan-3.html" class="btn primary">🖥️ Buka Slide M03</a>
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s3-03', 'dark')">Kuis (5 Soal)</button>
+          
+          <a href="/kumpul-tugas?id=s3-03" class="btn">📥 Kumpul Tugas</a>
         </div>
-      </div>
-
-      <div class="card" data-track="ae">
+      </article>
+      <article class="card" data-group="sem3">
         <div>
-          <span class="w-badge ae">AE • PERTEMUAN 02</span>
-          <h3>Kelembutan Gerak Organik: Easy Ease (F9) &amp; Speed Graph</h3>
-          <p>Mengubah keyframe kaku menjadi halus dengan tombol F9, menarik kurva gunung Speed Graph Editor, dan menyalakan Motion Blur.</p>
+          <span class="w-badge s3">SEM 3 • M04 • LAB EDITING TVC 2</span>
+          <h3>Lab TVC 2: Commercial Sound Design (Sensory Foley, Whoosh) &amp; Motion Packshot</h3>
+          <p>Lapisan SFX Sensori Penggugah Indra + Desain Grafis Keunggulan &amp; Packshot Bersih</p>
         </div>
         <div class="card-actions">
-          <a href="/ae-pertemuan-2.html" class="btn primary" style="background:#7C3AED;border-color:#A78BFA;">🖥️ Buka Slide AE 02</a>
-          <button type="button" class="btn quiz-btn" data-quiz-trigger="ae-02" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('ae-02', 'dark')">Kuis Singkat (5 Soal)</button>
-          <a href="/kumpul-tugas?id=ae-02" class="btn">📥 Kumpul Tugas</a>
+          <a href="/s3-pertemuan-4.html" class="btn primary">🖥️ Buka Slide M04</a>
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s3-04', 'dark')">Kuis (5 Soal)</button>
+          
+          <a href="/kumpul-tugas?id=s3-04" class="btn">📥 Kumpul Tugas</a>
         </div>
-      </div>
-
-      <div class="card" data-track="ae">
+      </article>
+      <article class="card" data-group="sem3">
         <div>
-          <span class="w-badge ae">AE • PERTEMUAN 03</span>
-          <h3>Anatomi 3 Layer Logo, Parenting &amp; Garis Trim Paths</h3>
-          <p>Memecah struktur logo studio menjadi 3 bagian, mengikat hierarki Parenting (Pick Whip), dan membuat garis menggambar sendiri (Trim Paths).</p>
+          <span class="w-badge exam">SEM 3 • M05 • LAB TVC 3 + PENILAIAN STS &amp; KUIS</span>
+          <h3>PROYEK STS SEM 3: Commercial Color Pop (HSL Secondary) &amp; Multi-Aspect Delivery (16:9 + 9:16)</h3>
+          <p>Menajamkan Warna Produk, Auto Reframe Sequence untuk Reels/TikTok &amp; Master Export Klien</p>
         </div>
         <div class="card-actions">
-          <a href="/ae-pertemuan-3.html" class="btn primary" style="background:#7C3AED;border-color:#A78BFA;">🖥️ Buka Slide AE 03</a>
-          <button type="button" class="btn quiz-btn" data-quiz-trigger="ae-03" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('ae-03', 'dark')">Kuis Singkat (5 Soal)</button>
-          <a href="/kumpul-tugas?id=ae-03" class="btn">📥 Kumpul Tugas</a>
+          <a href="/s3-pertemuan-5.html" class="btn primary">🖥️ Buka Slide M05</a>
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s3-05', 'dark')">Kuis (5 Soal)</button>
+          <a href="https://quiz.smkbinabangsa.biz.id" target="_blank" rel="noopener noreferrer" class="btn quiz-btn">🏆 RuangKuis</a>
+          <a href="/kumpul-tugas?id=s3-05" class="btn">📥 Kumpul Tugas</a>
         </div>
-      </div>
-
-      <div class="card" data-track="ae">
+      </article>
+      <article class="card" data-group="sem3">
         <div>
-          <span class="w-badge ae">AE • PERTEMUAN 04</span>
-          <h3>Animasi Teks Sinematik &amp; Alpha Track Matte (F4)</h3>
-          <p>Memunculkan teks nama Production House dari balik garis tak terlihat dengan Alpha Track Matte serta animasi renggang huruf (Tracking).</p>
+          <span class="w-badge s3">SEM 3 • M06 • TEORI &amp; RISET DOKUMENTER</span>
+          <h3>Konsep Mini Dokumenter, Teknik Wawancara 2 Kamera &amp; Riset Narasumber</h3>
+          <p>Memilih Figur UMKM/Komunitas Inspiratif, Pertanyaan Terbuka &amp; Setup Interview Lighting 45°</p>
         </div>
         <div class="card-actions">
-          <a href="/ae-pertemuan-4.html" class="btn primary" style="background:#7C3AED;border-color:#A78BFA;">🖥️ Buka Slide AE 04</a>
-          <button type="button" class="btn quiz-btn" data-quiz-trigger="ae-04" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('ae-04', 'dark')">Kuis Singkat (5 Soal)</button>
-          <a href="/kumpul-tugas?id=ae-04" class="btn">📥 Kumpul Tugas</a>
+          <a href="/s3-pertemuan-6.html" class="btn primary">🖥️ Buka Slide M06</a>
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s3-06', 'dark')">Kuis (5 Soal)</button>
+          
+          <a href="/kumpul-tugas?id=s3-06" class="btn">📥 Kumpul Tugas</a>
         </div>
-      </div>
-
-      <div class="card" data-track="ae">
+      </article>
+      <article class="card" data-group="sem3">
         <div>
-          <span class="w-badge ae">AE • PERTEMUAN 05</span>
-          <h3>Kemilau Cahaya Studio: Radial Ramp, Light Sweep &amp; Glow</h3>
-          <p>Membangun latar belakang kedalaman Radial Gradient Ramp, kilatan cahaya menyapu logo (CC Light Sweep), dan pendaran Double Glow.</p>
+          <span class="w-badge s3">SEM 3 • M07 • SHOOTING WAWANCARA 2 KAMERA (HARI 1)</span>
+          <h3>Shooting Dokumenter Hari 1: Wawancara 2 Kamera (A-Roll) &amp; Audio Lav/Mic Bersih</h3>
+          <p>Eksekusi Wawancara Narasumber Dengan Cam A + Cam B, Slate Sync &amp; Room Tone</p>
         </div>
         <div class="card-actions">
-          <a href="/ae-pertemuan-5.html" class="btn primary" style="background:#7C3AED;border-color:#A78BFA;">🖥️ Buka Slide AE 05</a>
-          <button type="button" class="btn quiz-btn" data-quiz-trigger="ae-05" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('ae-05', 'dark')">Kuis Singkat (5 Soal)</button>
-          <a href="/kumpul-tugas?id=ae-05" class="btn">📥 Kumpul Tugas</a>
+          <a href="/s3-pertemuan-7.html" class="btn primary">🖥️ Buka Slide M07</a>
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s3-07', 'dark')">Kuis (5 Soal)</button>
+          
+          <a href="/kumpul-tugas?id=s3-07" class="btn">📥 Kumpul Tugas</a>
         </div>
-      </div>
-
-      <div class="card" data-track="ae">
+      </article>
+      <article class="card" data-group="sem3">
         <div>
-          <span class="w-badge ae">AE • PERTEMUAN 06 (PUNCAK)</span>
-          <h3>Sound Design (LL), Work Area (B–N) &amp; Render Final Bumper</h3>
-          <p>Sinkronisasi SFX Whoosh &amp; Impact dengan gelombang suara (LL), Fade-Out, kunci durasi 5–7 detik (B &amp; N), dan render Master Bumper .MP4 Full HD.</p>
+          <span class="w-badge s3">SEM 3 • M08 • SHOOTING B-ROLL OBSERVASIONAL (HARI 2)</span>
+          <h3>Shooting Dokumenter Hari 2: B-Roll Observasional, Detail Kerja &amp; Establishing Shot</h3>
+          <p>Menangkap Aktivitas Autentik Tanpa Diatur Kaku Sebagai Visual Penutup Wawancara</p>
         </div>
         <div class="card-actions">
-          <a href="/ae-pertemuan-6.html" class="btn primary" style="background:#7C3AED;border-color:#A78BFA;">🖥️ Buka Slide AE 06</a>
-          <button type="button" class="btn quiz-btn" data-quiz-trigger="ae-06" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('ae-06', 'dark')">Kuis Singkat (5 Soal)</button>
-          <a href="/kumpul-tugas?id=ae-06" class="btn">📥 Kumpul Tugas</a>
+          <a href="/s3-pertemuan-8.html" class="btn primary">🖥️ Buka Slide M08</a>
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s3-08', 'dark')">Kuis (5 Soal)</button>
+          
+          <a href="/kumpul-tugas?id=s3-08" class="btn">📥 Kumpul Tugas</a>
         </div>
-      </div>
-    </div>
-
-    <div class="pager-bar" id="pagerBar">
-      <div class="pager-info" id="pagerInfo">Halaman 1 / 3 • Menampilkan 6 dari 12 modul</div>
-      <div class="pager-controls" id="pagerControls"></div>
+      </article>
+      <article class="card" data-group="sem3">
+        <div>
+          <span class="w-badge s3">SEM 3 • M09 • LAB EDITING DOKUMENTER 1</span>
+          <h3>Lab Dokumenter 1: Paper Edit, Radio Cut Wawancara &amp; Struktur Narasi 3–4 Menit</h3>
+          <p>Menyusun Tulang Punggung Cerita Lewat Audio Dulu (Radio Cut) Sebelum Menutup Gambar B-Roll</p>
+        </div>
+        <div class="card-actions">
+          <a href="/s3-pertemuan-9.html" class="btn primary">🖥️ Buka Slide M09</a>
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s3-09', 'dark')">Kuis (5 Soal)</button>
+          
+          <a href="/kumpul-tugas?id=s3-09" class="btn">📥 Kumpul Tugas</a>
+        </div>
+      </article>
+      <article class="card" data-group="sem3">
+        <div>
+          <span class="w-badge s3">SEM 3 • M10 • LAB EDITING DOKUMENTER 2</span>
+          <h3>Lab Dokumenter 2: Multicam Angle Switch, Captions/Subtitle &amp; Loudness -14 LUFS</h3>
+          <p>Memadukan Cam A &amp; Cam B, Memasang Subtitle Rapi (Text Panel) &amp; Standar Audio YouTube/Broadcast</p>
+        </div>
+        <div class="card-actions">
+          <a href="/s3-pertemuan-10.html" class="btn primary">🖥️ Buka Slide M10</a>
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s3-10', 'dark')">Kuis (5 Soal)</button>
+          
+          <a href="/kumpul-tugas?id=s3-10" class="btn">📥 Kumpul Tugas</a>
+        </div>
+      </article>
+      <article class="card" data-group="sem3">
+        <div>
+          <span class="w-badge exam">SEM 3 • M11 • LAB FINAL + SCREENING SAS &amp; PORTOFOLIO</span>
+          <h3>PROYEK SAS SEM 3: Finishing Mini Dokumenter &amp; Personal Editor Showreel (Portofolio UKK)</h3>
+          <p>Documentary Color Finish, Perakitan Showreel 30–45 Detik Dari Karya Sem 1–3 &amp; Screening Akhir</p>
+        </div>
+        <div class="card-actions">
+          <a href="/s3-pertemuan-11.html" class="btn primary">🖥️ Buka Slide M11</a>
+          <button type="button" class="btn quiz-btn" onclick="window.BinaBangsaQuiz && window.BinaBangsaQuiz.openModal('s3-11', 'dark')">Kuis (5 Soal)</button>
+          <a href="https://quiz.smkbinabangsa.biz.id" target="_blank" rel="noopener noreferrer" class="btn quiz-btn">🏆 RuangKuis</a>
+          <a href="/kumpul-tugas?id=s3-11" class="btn">📥 Kumpul Tugas</a>
+        </div>
+      </article>
     </div>
   </main>
 
   <script>
     (function () {
-      const PAGE_SIZE = 6;
-      let activeTrack = 'all';
-      let currentPage = 1;
-      let showAll = false;
-      const cards = Array.from(document.querySelectorAll('#catalogGrid .card'));
+      var BANNERS = {
+        'sem2-sts': '<strong>Semester 2 — Blok Pra-STS (5 Minggu):</strong> Minggu 1–2 langsung praktik shooting profesional di area sekolah, lanjut Minggu 3–5 Lab Editing Premiere Pro hingga ekspor <strong>Proyek STS Iklan Layanan Masyarakat (ILM) Proper</strong>.',
+        'sem2-sas': '<strong>Semester 2 — Blok Pra-SAS (6 Minggu):</strong> Minggu 6 Pra-Produksi &amp; 180-Degree Rule, Minggu 7–8 Shooting 2 Hari di area sekolah, lanjut Minggu 9–11 Lab Editing Film hingga Screening <strong>Proyek SAS Short Movie 3 Menit</strong>.',
+        'sem1': '<strong>Arsip Semester 1 (Tepat 4 Pertemuan):</strong> Pra-Produksi Storyboard, Foldering &amp; Rough Cut (Q/W), Tata Suara DeNoise &amp; Ducking, serta Grafis Siaran Lower Third &amp; Running Text.',
+        'sem3': '<strong>Semester 3 (Lanjutan XII — 11 Pertemuan):</strong> Blok Pra-STS menghasilkan <strong>Iklan Komersial TVC (16:9 + 9:16)</strong> dan Blok Pra-SAS menghasilkan <strong>Mini Dokumenter (3–4 Menit) + Personal Showreel Portofolio</strong>.'
+      };
+      var tabs = Array.from(document.querySelectorAll('.tab-btn[role="tab"]'));
+      var cards = Array.from(document.querySelectorAll('#catalogGrid .card'));
+      var banner = document.getElementById('groupBanner');
 
-      function renderCatalog() {
-        const filtered = cards.filter(c => activeTrack === 'all' || c.dataset.track === activeTrack);
-        const total = filtered.length;
-        const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-        if (currentPage > totalPages) currentPage = totalPages;
-
-        const startIdx = showAll ? 0 : (currentPage - 1) * PAGE_SIZE;
-        const endIdx = showAll ? total : Math.min(total, startIdx + PAGE_SIZE);
-
-        cards.forEach(c => c.classList.add('is-hidden-page'));
-        filtered.forEach((c, idx) => {
-          if (idx >= startIdx && idx < endIdx) {
-            c.classList.remove('is-hidden-page');
-          }
+      function selectGroup(targetTab, focusIt) {
+        var grp = targetTab.getAttribute('data-group');
+        tabs.forEach(function (t) {
+          var on = t === targetTab;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.setAttribute('tabindex', on ? '0' : '-1');
         });
-
-        document.getElementById('tab-all').classList.toggle('active', activeTrack === 'all');
-        document.getElementById('tab-pav').classList.toggle('active', activeTrack === 'pav');
-        document.getElementById('tab-ae').classList.toggle('active', activeTrack === 'ae');
-        document.getElementById('btnToggleAllView').classList.toggle('active', showAll);
-        document.getElementById('btnToggleAllView').textContent = showAll ? '📑 Mode Berhalaman' : '📜 Tampilkan Semua';
-
-        const pagerBar = document.getElementById('pagerBar');
-        const infoEl = document.getElementById('pagerInfo');
-        const ctrlEl = document.getElementById('pagerControls');
-
-        if (showAll || totalPages <= 1) {
-          infoEl.textContent = 'Menampilkan ' + total + ' modul praktikum';
-          ctrlEl.innerHTML = '';
-        } else {
-          infoEl.textContent = 'Halaman ' + currentPage + ' / ' + totalPages + ' • Menampilkan ' + (startIdx + 1) + '–' + endIdx + ' dari ' + total + ' modul';
-          let html = '<button type="button" class="pager-btn" ' + (currentPage <= 1 ? 'disabled' : '') + ' onclick="goCatalogPage(' + (currentPage - 1) + ')">← Sebelumnya</button>';
-          for (let p = 1; p <= totalPages; p++) {
-            html += '<button type="button" class="pager-btn ' + (p === currentPage ? 'active' : '') + '" onclick="goCatalogPage(' + p + ')">' + p + '</button>';
-          }
-          html += '<button type="button" class="pager-btn" ' + (currentPage >= totalPages ? 'disabled' : '') + ' onclick="goCatalogPage(' + (currentPage + 1) + ')">Berikutnya →</button>';
-          ctrlEl.innerHTML = html;
-        }
-        pagerBar.style.display = total > 0 ? 'flex' : 'none';
+        cards.forEach(function (c) {
+          c.classList.toggle('is-hidden', c.getAttribute('data-group') !== grp);
+        });
+        if (banner) banner.innerHTML = BANNERS[grp] || '';
+        if (focusIt) targetTab.focus();
+        try { targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' }); } catch (e) {}
       }
 
-      window.setTrack = function (track) {
-        activeTrack = track;
-        currentPage = 1;
-        renderCatalog();
-      };
-
-      window.goCatalogPage = function (p) {
-        currentPage = p;
-        renderCatalog();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      };
-
-      window.toggleShowAll = function () {
-        showAll = !showAll;
-        renderCatalog();
-      };
-
-      renderCatalog();
-    })();
-  </script>
-  <script>
-    (function () {
-      function probePdf(card, pdfUrl) {
-        var encoded = encodeURI(pdfUrl);
-        fetch(encoded, { method: 'HEAD', cache: 'no-cache' })
-          .then(function (res) {
-            var ct = (res.headers.get('content-type') || '').toLowerCase();
-            if (!res.ok || ct.indexOf('pdf') === -1) return;
-            var actions = card.querySelector('.card-actions');
-            if (!actions) return;
-            var primary = actions.querySelector('a.btn.primary');
-            if (primary) {
-              primary.setAttribute('href', encoded);
-              primary.setAttribute('target', '_blank');
-              primary.setAttribute('rel', 'noopener noreferrer');
-              primary.textContent = primary.textContent.replace(/Buka (Slide|Materi)/i, 'Buka Slide') + (primary.textContent.indexOf('PDF') === -1 ? ' (PDF)' : '');
-            }
-            var existingPdf = actions.querySelector('a[href$=".pdf"]:not(.primary)');
-            if (existingPdf) existingPdf.style.display = 'none';
-          })
-          .catch(function () {});
-      }
-
-      document.querySelectorAll('#catalogGrid .card').forEach(function (card) {
-        var primary = card.querySelector('a[href^="/pav-pertemuan-"], a[href^="/ae-pertemuan-"]');
-        if (!primary) return;
-        var href = primary.getAttribute('href') || '';
-        var mPav = href.match(/pav-pertemuan-(\d+)\.html/);
-        if (mPav && Number(mPav[1]) >= 5) {
-          probePdf(card, '/downloads/Pertemuan ' + mPav[1] + ' (PAV).pdf');
-        }
-        var mAe = href.match(/ae-pertemuan-(\d+)\.html/);
-        if (mAe) {
-          probePdf(card, '/downloads/Pertemuan ' + mAe[1] + ' (PL).pdf');
-        }
+      tabs.forEach(function (t, i) {
+        t.setAttribute('tabindex', i === 0 ? '0' : '-1');
+        t.addEventListener('click', function () { selectGroup(t, false); });
+        t.addEventListener('keydown', function (e) {
+          var ni = i;
+          if (e.key === 'ArrowRight') ni = (i + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') ni = (i - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') ni = 0;
+          else if (e.key === 'End') ni = tabs.length - 1;
+          else return;
+          e.preventDefault();
+          selectGroup(tabs[ni], true);
+        });
       });
+      selectGroup(tabs[0], false);
     })();
   </script>
 </body>

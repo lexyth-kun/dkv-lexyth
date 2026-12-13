@@ -1155,3 +1155,20 @@
   }
 }
 
+
+
+/* === SEMESTER-TABS-V2 === */
+.quick-studio-strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.quick-studio-btn{display:inline-flex;align-items:center;gap:6px;min-block-size:2.65rem;padding:0.55rem 1rem;border-radius:999px;font-family:var(--font-body,'Inter',sans-serif);font-size:0.84rem;font-weight:700;text-decoration:none;color:#0f172a;background:#fff;border:1.5px solid rgba(37,99,235,.28);box-shadow:0 4px 14px rgba(37,99,235,.08);transition:border-color .2s ease,background-color .2s ease,color .2s ease}
+.quick-studio-btn:hover{border-color:#1d4ed8;color:#1d4ed8;background:#eff6ff}
+.quick-studio-btn.is-primary{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.quick-studio-btn.is-primary:hover{background:#1e40af;color:#fff}
+.semester-tabs-bar{display:flex;overflow-x:auto;scroll-snap-type:inline proximity;gap:6px;margin-top:18px;border-bottom:1.5px solid rgba(15,23,42,.12);padding-bottom:2px;scrollbar-width:none}
+.semester-tabs-bar::-webkit-scrollbar{display:none}
+.sem-tab-btn{position:relative;flex:none;scroll-snap-align:start;border:none;background:transparent;color:#475569;font-family:var(--font-body,'Inter',sans-serif);font-size:0.9rem;font-weight:700;padding:0.75rem 1.1rem;min-block-size:2.85rem;cursor:pointer;white-space:nowrap;transition:color .18s ease}
+.sem-tab-btn:hover{color:#0f172a}
+.sem-tab-btn[aria-selected="true"]{color:#1d4ed8}
+.sem-tab-btn[aria-selected="true"]::after{content:"";position:absolute;inset:auto 0.5rem 0;border-block-end:3px solid #1d4ed8}
+.showcase-video-wrapper img[src$=".svg"]{object-fit:contain!important;background:#0b1220}
+:where(.sem-tab-btn,.quick-studio-btn,.h-filter-pill,.filter-pill):focus-visible{outline:3px solid #0284c7;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.tilt-card-3d,.meeting-card-glass,.sem-tab-btn,.quick-studio-btn{transition:none!important}}
