@@ -2,7 +2,7 @@
  * BINA BANGSA NEXUS — SERVICE WORKER (PWA OFFLINE SHELL & SMART CACHE)
  * ============================================================================ */
 importScripts('/assets/app/shell.js')
-const SW_VERSION = 'bb-nexus-pwa-v46'
+const SW_VERSION = 'bb-nexus-pwa-v47'
 const STATIC_CACHE = `bb-static-${SW_VERSION}`
 const RUNTIME_CACHE = `bb-runtime-${SW_VERSION}`
 

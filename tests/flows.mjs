@@ -91,6 +91,29 @@ export async function flows(browser, selected) {
     )
   }
   const focused = () => page.evaluate(() => document.activeElement.id)
+  const wheelHandled = () =>
+    page.evaluate(
+      () =>
+        !document.body.dispatchEvent(
+          new WheelEvent('wheel', { deltaY: 360, cancelable: true, bubbles: true }),
+        ),
+    )
+  const settled = () =>
+    page.evaluate(() =>
+      [
+        ...document.querySelectorAll(
+          '.mask > span,.intro p,.intro .button,.cue,.lesson,.cover,.cover img,.caption > *,.manifest-line span',
+        ),
+      ].every((el) => {
+        const style = getComputedStyle(el)
+        return (
+          style.opacity === '1' &&
+          style.transform === 'none' &&
+          style.clipPath === 'none' &&
+          style.scale === 'none'
+        )
+      }),
+    )
   const noOverflow = async () =>
     assert.equal(
       await page.evaluate(
@@ -111,6 +134,8 @@ export async function flows(browser, selected) {
       await click('#motion')
       assert.equal(await $('#motion').getAttribute('aria-label'), 'Putar gerakan')
       assert.equal(await $('#motion').getAttribute('aria-pressed'), null)
+      assert.equal(await wheelHandled(), false)
+      assert.ok(await settled())
       await click('#sound')
       assert.equal(await $('#sound').getAttribute('aria-pressed'), 'true')
       await click('#sound')
@@ -118,24 +143,34 @@ export async function flows(browser, selected) {
       await page.mouse.move(650, 400)
       await page.mouse.move(920, 520)
       await page.waitForFunction(() => document.querySelector('.loader') === null)
+      await audit('Beranda dengan gerakan')
       ok('WebGL tunggal, jeda dan lanjut, musik, pemuatan video dan kuis ditunda')
       await $('#menuBtn').focus()
       await press('Enter')
-      assert.deepEqual(
-        await $('#menu nav a').evaluateAll((els) => els.map((el) => el.getAttribute('href'))),
-        navigation.map((x) => x[1]),
-      )
+      assert.equal(await wheelHandled(), false)
+      for (const selector of ['#menu nav a', 'footer nav[aria-label="Portal DKV"] a']) {
+        assert.equal(await $(selector).count(), 5)
+        assert.deepEqual(
+          await $(selector).evaluateAll((els) => els.map((el) => [el.textContent, el.getAttribute('href')])),
+          navigation,
+        )
+      }
       await press('Shift+Tab')
       await press('Shift+Tab')
-      assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '/dashboard-guru')
+      assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '/quiz')
       await press('Tab')
       await press('Escape')
       await page.waitForTimeout(60)
       assert.equal(await focused(), 'menuBtn')
+      assert.equal(await wheelHandled(), true)
+      await page.waitForFunction(() => scrollY > 0 && scrollY < 360)
       await click('#menuBtn')
+      const locked = await page.evaluate(() => scrollY)
+      await page.waitForTimeout(180)
+      assert.equal(await page.evaluate(() => scrollY), locked)
       await page.mouse.click(50, 380)
       assert.equal(await $('#menu[open]').count(), 0)
-      ok('Tujuh tujuan menu, Enter, Tab, Shift+Tab, Escape, pengembalian fokus, klik luar')
+      ok('Lima tautan siswa di menu dan footer, Enter, Tab, Shift+Tab, Escape, pengembalian fokus, klik luar')
       await click('#menuBtn')
       await click('#menu [data-close]')
       await click('.cue a')
@@ -156,7 +191,40 @@ export async function flows(browser, selected) {
       await click('.intro a')
       await page.waitForTimeout(850)
       assert.equal(new URL(page.url()).hash, '#silabus')
+      await $('.lesson:visible').first().locator('button').hover()
+      await $('.cursor-badge.shown').waitFor()
+      assert.equal(await $('.cursor-badge').textContent(), 'LIHAT')
+      await click('[data-sem="1"]')
+      await page.waitForFunction(() =>
+        document
+          .querySelector('.lesson:not([hidden]) .cover')
+          .getAnimations()
+          .some((a) => a.effect.getTiming().duration === 420),
+      )
+      await $('#motion').evaluate((el) => el.click())
+      assert.ok(await settled())
+      assert.equal(await $('.cursor-badge').isVisible(), false)
+      await $('#motion').evaluate((el) => el.click())
+      await click('[data-meeting="pr-01"]')
+      await $('.lesson-detail[open] .deck img').waitFor()
+      await $('.lesson-detail').evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)))
+      await click('.deck [data-zoom]')
+      assert.equal(await wheelHandled(), false)
+      await press('Escape')
+      assert.equal(await wheelHandled(), false)
+      await press('Escape')
+      await page.waitForFunction(() =>
+        document
+          .querySelector('.lesson-detail')
+          ?.getAnimations()
+          .some((a) => a.transitionProperty === 'opacity'),
+      )
+      await page.waitForFunction(() => !document.querySelector('.lesson-detail article'))
+      ok('Inersia roda, kunci dialog bertingkat, kursor kartu, animasi filter, jeda dan transisi keluar')
       await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.waitForFunction(() => document.documentElement.classList.contains('paused'))
+      assert.equal(await wheelHandled(), false)
+      assert.ok(await settled())
       await go('/#silabus')
       assert.equal(await $('canvas,.loader:visible').count(), 0)
       await audit('Beranda')
@@ -260,15 +328,18 @@ export async function flows(browser, selected) {
       await page.waitForURL('**/kumpul-tugas')
       await click('.brand')
       await page.waitForURL(base + '/')
-      await click('#menuBtn')
-      await click('#menu a[href="/database-tugas"]')
-      await page.waitForURL('**/database-tugas')
+      await go('/dashboard-guru')
+      await $('#loginTeacherPass').waitFor({ state: 'attached' })
+      await go('/database-tugas')
+      await $('#pagePinField').waitFor()
       await click('.brand')
       await page.waitForURL(base + '/')
-      ok('Dua tombol ajakan kelas, tautan header, logo dan akses galeri dari menu')
+      ok('Tombol ajakan kelas, tautan header, logo dan akses langsung ke dasbor guru serta galeri')
       await page.emulateMedia({ reducedMotion: 'no-preference' })
+      await page.waitForFunction(() => !document.documentElement.classList.contains('paused'))
       await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
-      for (let i = 0; i < 8; i++) await page.mouse.wheel(0, 100)
+      // Arm once, then charge 6 × 80px. Do not send another wheel to the navigating page.
+      for (let i = 0; i < 7; i++) await page.mouse.wheel(0, 100)
       await page.waitForURL('**/about/')
       ok('Kembali ke atas dan perpindahan ke /about/ lewat Enter serta gulir lanjut')
     }

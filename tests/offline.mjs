@@ -19,7 +19,7 @@ export async function offline(browser) {
     await page.evaluate(async () => {
       await navigator.serviceWorker.ready
       await caches.open('other-application')
-      await caches.open('bb-static-bb-nexus-pwa-v45')
+      await caches.open('bb-static-bb-nexus-pwa-v46')
       await Promise.all((await navigator.serviceWorker.getRegistrations()).map((r) => r.unregister()))
     })
     await page.reload()
@@ -30,8 +30,8 @@ export async function offline(browser) {
     const keys = await page.evaluate(() => caches.keys())
     console.log('Cache', keys)
     assert.ok(keys.includes('other-application'))
-    assert.ok(!keys.includes('bb-static-bb-nexus-pwa-v45'))
-    assert.ok(keys.includes('bb-static-bb-nexus-pwa-v46'))
+    assert.ok(!keys.includes('bb-static-bb-nexus-pwa-v46'))
+    assert.ok(keys.includes('bb-static-bb-nexus-pwa-v47'))
     assert.ok((await ctx.cookies()).some((c) => c.name === 'session-check' && c.value === 'retained'))
     assert.ok(!requests.some((url) => url.endsWith('showreel.mp4')))
     const cacheTest = await page.evaluate(async () => {

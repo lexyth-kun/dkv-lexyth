@@ -1,8 +1,8 @@
+import { interactions } from './interactions.js'
 export const $ = (selector, parent = document) => parent.querySelector(selector)
 export const $$ = (selector, parent = document) => Array.from(parent.querySelectorAll(selector))
 export const yieldTask = () =>
   globalThis.scheduler?.yield?.() ?? new Promise((resolve) => setTimeout(resolve, 0))
-export const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 let timer
 export function notify(message) {
   const box = $('#notice')
@@ -33,6 +33,13 @@ export function dialogSetup(dialog) {
     }
   })
   return dialog
+}
+// Keep dialog contents in the top layer until the native close transition ends.
+export function afterClose(dialog, cleanup) {
+  dialog.addEventListener('close', async () => {
+    await Promise.allSettled(dialog.getAnimations().map((animation) => animation.finished))
+    if (!dialog.open) cleanup()
+  })
 }
 export async function copyText(value, host = document.body) {
   try {
@@ -68,31 +75,26 @@ function menuSetup() {
     if (e.target.closest('a')) menu.close()
   })
 }
-function inversion() {
+function inversion(schedule) {
   const bar = $('#topbar')
+  const wordmark = $('.brand', bar)
+  wordmark.dataset.wordmark = wordmark.textContent
   const surfaces = $$('[data-tone]:not(header)').reverse()
-  function update() {
+  const io = new IntersectionObserver(schedule)
+  surfaces.forEach((el) => io.observe(el))
+  return () => {
     const y = bar.getBoundingClientRect().bottom - 20
     const surface = surfaces.find((el) => {
       const r = el.getBoundingClientRect()
       return r.top <= y && r.bottom > y
     })
-    bar.dataset.tone = surface?.dataset.tone || 'light'
-    bar.classList.toggle('over-content', scrollY > 80)
+    const tone = surface?.dataset.tone || 'light'
+    const over = scrollY > 80
+    return () => {
+      if (bar.dataset.tone !== tone) bar.dataset.tone = tone
+      bar.classList.toggle('over-content', over)
+    }
   }
-  let queued = false
-  function schedule() {
-    if (queued) return
-    queued = true
-    requestAnimationFrame(() => {
-      queued = false
-      update()
-    })
-  }
-  const io = new IntersectionObserver(schedule)
-  surfaces.forEach((el) => io.observe(el))
-  addEventListener('scroll', schedule, { passive: true })
-  addEventListener('resize', schedule)
 }
 function chargeNext() {
   const next = $('.next')
@@ -107,7 +109,7 @@ function chargeNext() {
     next.style.setProperty('--charge', 0)
   }
   function charge(delta) {
-    if (!end() || delta <= 0 || $('dialog[open]') || reduced.matches) {
+    if (!end() || delta <= 0 || $('dialog[open]') || document.documentElement.classList.contains('paused')) {
       reset()
       return
     }
@@ -149,9 +151,9 @@ function chargeNext() {
     { passive: true },
   )
 }
-export function shell() {
+export function shell(home) {
   menuSetup()
-  inversion()
+  interactions(home, inversion)
   chargeNext()
   if ('serviceWorker' in navigator)
     navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => {})

@@ -222,8 +222,8 @@ progress {
     padding-inline: 8px;
   }
   .form-paper .segments {
-    padding: 4px;
-    gap: 2px;
+    --pad: 4px;
+    --gap: 2px;
   }
   .form-paper .segments small {
     font-size: 0.7rem;
