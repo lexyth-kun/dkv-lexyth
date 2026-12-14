@@ -24,7 +24,9 @@ export function rich(s) {
 }
 // Display titles: ^X turns X into an ornate Pinyon Script capital.
 export function title(s) {
-  return esc(s).replace(/\^([A-Za-z])/g, (_, c) => `<span class="sc">${c}</span>`)
+  return esc(s)
+    .replace(/\^([A-Za-z])/g, (_, c) => `<span class="sc">${c}</span>`)
+    .replace(/–/g, '<span class="nd">–</span>')
 }
 const plain = (s) => String(s).replace(/\^/g, '').replace(/\*\*|!!|__|`/g, '')
 export const plainText = plain
@@ -105,6 +107,7 @@ b{font-weight:700}
 .concept .bul{font-size:40px;line-height:1.42;text-align:justify;text-align-last:left}
 .concept .bul li{padding-left:35px}
 .concept .bul li::before{left:2px;top:.56em;width:11px;height:11px}
+.nd{font-family:'Playfair Display',serif;font-weight:500}
 .concept .aside{position:absolute;left:1400px;top:410px;width:400px}
 
 /* cards (Frame A) */
@@ -127,7 +130,12 @@ b{font-weight:700}
 .cards.c5 .card h4{font-size:33px;margin-bottom:8px}
 .cards.c5 .card p{font-size:27px;line-height:1.36}
 .cards.c5 .card .ico{width:58px;height:58px;margin-bottom:8px}
-.cards.c4{grid-template-columns:repeat(4,1fr);left:99px;width:1600px;top:520px;height:400px}
+.cards.c4{grid-template-columns:repeat(4,1fr);left:99px;width:1600px;top:520px;height:380px}
+.cards.c4 .card h4{font-size:34px}
+.cards.c4 .card p{font-size:28px;line-height:1.38}
+.cards.c3 .card h4{font-size:38px}
+.cards.c3 .card p{font-size:29px;line-height:1.38}
+.cards.c3{height:350px}
 
 /* versus (Frame A) */
 .versus{position:absolute;left:151px;top:470px;width:1457px;height:500px;display:grid;grid-template-columns:1fr 1fr;gap:39px}
@@ -141,9 +149,12 @@ b{font-weight:700}
 
 /* brief (Frame A) */
 .brief .ttl{top:195px}
+.brief.compact .ttl2{top:322px;font-size:76px}
+.brief.compact .tbl{top:418px;height:630px}
+.brief.compact .tbl .th{height:74px}
 .tbl{position:absolute;left:104px;top:458px;width:1660px;height:586px;background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .tbl .th{background:${BLUE};color:#fff;display:grid;grid-template-columns:372px 1fr;padding:0 42px;height:92px;align-items:center;font-size:29px;font-weight:700;flex:none}
-.tbl .rows{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:10px 42px 14px}
+.tbl .rows{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-evenly;padding:10px 42px 14px}
 .tbl .tr{display:grid;grid-template-columns:372px 1fr;align-items:baseline;gap:0}
 .tbl .td1{font-size:28px;font-weight:700;color:#0B1020;letter-spacing:-.01em}
 .tbl .td2{font-size:25px;line-height:1.38;color:#111827}
@@ -168,15 +179,18 @@ b{font-weight:700}
 .grid4 .card{padding:30px 36px}
 .grid4 .card .ico{position:absolute;right:34px;top:30px;width:84px;height:62px;margin:0}
 .grid4 .card h4{font-size:33px;padding-right:100px}
+.colwrap{display:flex;flex-direction:column;gap:22px;height:100%}
+.colwrap .cols{flex:1;min-height:0;height:auto}
+.cfoot{flex:none;background:#fff;color:${BLUE};border-radius:18px;padding:22px 34px 22px 30px;font-size:28px;line-height:1.35;border-left:10px solid ${RED}}
 .cols{display:grid;gap:20px;height:100%}
 .cols .card{padding:22px 24px;display:flex;flex-direction:column}
 .cols .card .mini{height:170px;border:3px solid currentColor;border-radius:4px;margin-bottom:22px;background:#EEF1FE;flex:none}
 .cols .card.blue .mini{background:${BLUE}}
-.cols .card h4{font-size:29px;margin-bottom:2px}
-.cols .card .code{font-size:24px;font-weight:700;color:${RED};margin-bottom:12px}
+.cols .card h4{font-size:33px;margin-bottom:2px}
+.cols .card .code{font-size:25px;font-weight:700;color:${RED};margin-bottom:12px}
 .cols .card.blue .code{color:#fff;opacity:.85}
 .cols .card hr{border:0;border-top:2px solid currentColor;opacity:.2;margin:0 0 14px}
-.cols .card p{font-size:24px;line-height:1.38}
+.cols .card p{font-size:27px;line-height:1.38}
 .twin{display:grid;grid-template-columns:1fr 1fr;gap:26px;height:100%}
 .twin .card{display:flex;flex-direction:column}
 .twin .card .vis{flex:1;min-height:0;margin-top:18px;border-top:2px solid currentColor;padding-top:18px}
@@ -236,12 +250,12 @@ ${words}
     return `<section class="slide A concept ${s.lead ? 'lead' : ''}">${frame(assets, 'a')}
 <div class="ttl" data-fitw="1560">${title(s.title)}</div>
 ${s.lead ? `<div class="lead" data-fitw="1600">${rich(s.lead)}</div>` : ''}
-<div class="abs" style="left:88px;top:${s.lead ? 462 : 385}px;width:${s.aside ? 1250 : 1272}px;height:${s.lead ? 580 : 650}px" data-fit>${list(s.bullets)}</div>
+<div class="abs" style="left:88px;top:${s.lead ? 462 : 385}px;width:${s.aside ? 1250 : 1272}px;height:${s.lead ? 340 : 418}px" data-fit>${list(s.bullets)}</div>
 ${s.aside ? `<div class="aside">${s.aside}</div>` : ''}</section>`
   },
   cards(deck, s, assets) {
     const n = s.cards.length
-    const cls = n === 5 ? 'c5' : n === 4 ? 'c4' : ''
+    const cls = n === 5 ? 'c5' : n === 4 ? 'c4' : n === 3 ? 'c3' : ''
     const cols = n === 5 ? '' : `grid-template-columns:repeat(${n},1fr)`
     const alt = s.alt ?? n === 5
     return `<section class="slide A">${frame(assets, 'a')}
@@ -272,11 +286,11 @@ ${cardHtml({ title: s.right.title, bullets: s.right.bullets, tone: 'blue' })}</d
     } else if (s.layout === 'grid4') {
       inner = `<div class="grid4">${s.cards.map((c, i) => cardHtml({ ...c, tone: c.tone || ([1, 2].includes(i) ? 'blue' : 'white') })).join('')}</div>`
     } else if (s.layout === 'cols') {
-      inner = `<div class="cols" style="grid-template-columns:repeat(${s.cards.length},1fr)">${s.cards
+      inner = `${s.footer ? '<div class="colwrap">' : ''}<div class="cols" style="grid-template-columns:repeat(${s.cards.length},1fr)">${s.cards
         .map(
           (c, i) => `<div class="card ${c.tone === 'blue' || (!c.tone && i % 2) ? 'blue' : ''}" data-fit>${c.mini ? `<div class="mini">${c.mini}</div>` : ''}<h4>${rich(c.title)}</h4>${c.code ? `<div class="code">${esc(c.code)}</div>` : ''}<hr><p>${rich(c.text)}</p></div>`,
         )
-        .join('')}</div>`
+        .join('')}</div>${s.footer ? `<div class="cfoot" data-fit>${rich(s.footer)}</div></div>` : ''}`
     } else if (s.layout === 'twin') {
       inner = `<div class="twin">${s.cards
         .map(
@@ -289,7 +303,8 @@ ${cardHtml({ title: s.right.title, bullets: s.right.bullets, tone: 'blue' })}</d
     return `<section class="slide B pr">${frame(assets, 'b')}${bChrome(deck, s)}<div class="box">${inner}</div></section>`
   },
   brief(deck, s, assets) {
-    return `<section class="slide A brief">${frame(assets, 'a')}
+    const long = s.rows.reduce((n, [, v]) => n + String(v).length, 0) > 820
+    return `<section class="slide A brief${long ? ' compact' : ''}">${frame(assets, 'a')}
 <div class="ttl" data-fitw="1560">${title(s.title)}</div>
 <div class="ttl2" data-fitw="1600">${title(s.line2)}</div>
 <div class="tbl"><div class="th"><span>Komponen Tugas</span><span>Rincian Pengerjaan</span></div>
@@ -369,6 +384,39 @@ export function fitAndAudit() {
     while (el.getBoundingClientRect().width > max && size > min) {
       size -= 2
       el.style.fontSize = size + 'px'
+    }
+  }
+  // Keep Frame B title descenders (g, j, p, q, y) clear of the subtitle line.
+  for (const sub of document.querySelectorAll('.B .sub')) {
+    const ttl = sub.parentElement.querySelector('.ttl')
+    const probe = document.createElement('span')
+    probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'
+    ttl.appendChild(probe)
+    const base = probe.getBoundingClientRect().bottom
+    probe.remove()
+    const size = parseFloat(getComputedStyle(ttl).fontSize)
+    const ctx = new OffscreenCanvas(8, 8).getContext('2d')
+    ctx.font = `${size}px "Gilda Display"`
+    const sr = sub.getBoundingClientRect()
+    let bottom = 0
+    let x = ttl.getBoundingClientRect().left
+    for (const n of ttl.childNodes) {
+      if (n.nodeType === 1 && n.classList.contains('sc')) {
+        x = n.getBoundingClientRect().right
+        continue
+      }
+      for (const ch of n.textContent) {
+        const m = ctx.measureText(ch)
+        if (x < sr.right && /[gjpqy,]/.test(ch)) bottom = Math.max(bottom, base + m.actualBoundingBoxDescent)
+        x += m.width
+      }
+    }
+    const subTop = sr.top + (sr.height - parseFloat(getComputedStyle(sub).fontSize) * 0.74) / 2
+    const overlap = bottom + 5 - subTop
+    if (bottom && overlap > 0) {
+      const d = Math.min(overlap, 12)
+      sub.style.top = sub.offsetTop + d + 'px'
+      if (overlap > d) ttl.style.top = ttl.offsetTop - (overlap - d) + 'px'
     }
   }
   for (const el of document.querySelectorAll('[data-fit]')) {
