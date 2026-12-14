@@ -1,5 +1,4 @@
-import { $, dialogSetup, afterClose, yieldTask } from './shell.js'
-import { labels } from './interactions.js'
+import { $, dialogSetup, yieldTask } from './shell.js'
 import data from '../data/syllabus.json' with { type: 'json' }
 import library from '../data/library.json' with { type: 'json' }
 import { text as t, semesterOf } from '../data/portal.js'
@@ -8,7 +7,9 @@ const dialog = dialogSetup(document.createElement('dialog'))
 dialog.className = 'lesson-detail'
 dialog.setAttribute('aria-labelledby', 'lesson-title')
 document.body.append(dialog)
-afterClose(dialog, () => dialog.replaceChildren())
+dialog.onclose = () => {
+  dialog.replaceChildren()
+}
 const links = library.filter((x) => x.video || x.example)
 function lessonMarkup(m, next) {
   const a = m.assignment
@@ -66,10 +67,7 @@ export async function openLesson(id) {
   if (!m) return
   dialog.innerHTML = lessonMarkup(m, next)
   if (!dialog.open) dialog.showModal()
-  else {
-    labels(dialog)
-    $('[data-close]', dialog).focus({ preventScroll: true })
-  }
+  else $('[data-close]', dialog).focus({ preventScroll: true })
   dialog.scrollTop = 0
   $('.following', dialog).onclick = () => (next ? openLesson(next.id) : dialog.close())
   const deck = $('.deck', dialog),
@@ -103,7 +101,6 @@ export async function openLesson(id) {
   await yieldTask()
   try {
     await (await import('./slides.js')).mountDeck(deck, m)
-    labels(deck)
   } catch {
     deck.textContent = 'Gunakan tautan slide asli di bawah.'
   }

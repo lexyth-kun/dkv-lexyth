@@ -100,9 +100,6 @@
   line-height: 1.15;
   margin-block: 12px;
 }
-.work > small {
-  display: block;
-}
 .work small {
   color: var(--muted);
 }

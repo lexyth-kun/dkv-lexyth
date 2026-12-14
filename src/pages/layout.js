@@ -13,11 +13,7 @@ export const pages = {
     catalog,
   ],
   'kumpul-tugas': ['Kumpul Tugas', 'Pilih pertemuan dan kirim karya tim XI DKV ke guru.', submission],
-  'database-tugas': [
-    'Galeri Karya',
-    'Lihat dan kelola karya siswa XI DKV sesuai semester dan kelas.',
-    gallery,
-  ],
+  'database-tugas': ['Galeri Karya', 'Lihat dan kelola karya siswa XI DKV sesuai semester dan kelas.', gallery],
 }
 const logo = '<img src="/about/assets/logo.webp" width="48" height="48" alt="" loading="lazy">'
 const brand = '<a class="brand" href="/">DKV LEXYTH</a>'
@@ -40,7 +36,7 @@ function header(name) {
  <dialog id="menu" aria-label="Navigasi utama">
  <div class="menu-wrap">
  <button class="pill menu-btn" data-close>Tutup <span aria-hidden="true">••</span></button>
- <nav>${navigation.map(([label, url], i) => `<a style="--order:${i}" ${path === url ? 'aria-current="page"' : ''} href="${url}">${text(label)}</a>`).join('')}
+ <nav>${navigation.map(([label, url]) => `<a ${path === url ? 'aria-current="page"' : ''} href="${url}">${text(label)}</a>`).join('')}
  <div class="menu-school">${logo} SMK Bina Bangsa • DKV</div></nav>
  </div></dialog>`
 }
@@ -51,7 +47,7 @@ function footer() {
  <p>Pengajar Editing Audio &amp; Video, desain grafis, produksi konten AI, dan desain web.</p>
  <button class="button line" id="install" hidden>Pasang Portal DKV</button></div>
  <nav aria-label="Portal DKV"><h3 class="eyebrow">Portal DKV</h3>
- ${navigation.map(([label, url]) => `<a href="${url}">${text(label)}</a>`).join('')}</nav>
+ ${[navigation[0], navigation[1], navigation[3], navigation[4], ['Presensi Kelas', '/absensi']].map(([label, url]) => `<a href="${url}">${label}</a>`).join('')}</nav>
  <div><h3 class="eyebrow">Kontak &amp; kanal resmi</h3>
  <a class="email" href="mailto:hello@lexyth.my.id">hello@lexyth.my.id</a>
  ${contacts.map(([label, handle, url]) => `<a href="${url}">${label} <small>${handle}</small></a>`).join('')}</div></div>

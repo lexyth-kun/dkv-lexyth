@@ -30,7 +30,6 @@
   --big: clamp(2.4rem, 7vw, 6.2rem);
   --medium: clamp(1.7rem, 3.4vw, 3.3rem);
   --body: clamp(1rem, 1.18vw, 1.125rem);
-  --rise: cubic-bezier(0.16, 1, 0.3, 1);
   --ease: cubic-bezier(0.2, 0.75, 0.22, 1);
   --mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
   --vh: 100vh;

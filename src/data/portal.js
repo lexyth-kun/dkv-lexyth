@@ -3,7 +3,9 @@ export const navigation = [
   ['Katalog Materi', '/materi-siswa'],
   ['Tentang & Mentor', '/about/'],
   ['Kumpul Tugas', '/kumpul-tugas'],
+  ['Galeri Karya', '/database-tugas'],
   ['RuangKuis', '/quiz'],
+  ['Portal Guru', '/dashboard-guru'],
 ]
 export const contacts = [
   ['Instagram', '@lexyth', 'https://instagram.com/lexyth'],

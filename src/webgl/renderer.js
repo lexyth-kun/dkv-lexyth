@@ -15,7 +15,6 @@ let x = 0,
   y = 0,
   tx = 0,
   ty = 0,
-  phase = 0,
   velocity = 0
 function request() {
   if (ready && view && !raf) raf = requestAnimationFrame(draw)
@@ -39,7 +38,7 @@ async function initialize(canvas) {
 function draw(now) {
   raf = 0
   if (!view || !ready) return
-  const { width, height, dpr, mode, pillar } = view
+  const { width, height, dpr, paused, mode, pillar } = view
   if (
     renderer.domElement.width !== Math.floor(width * dpr) ||
     renderer.domElement.height !== Math.floor(height * dpr)
@@ -50,41 +49,37 @@ function draw(now) {
     camera.updateProjectionMatrix()
     camera.position.z = 8.5 / Math.min(1, camera.aspect)
   }
-  const dt = Math.min(0.04, (now - last) * 0.001)
-  elapsed += dt
-  const follow = 1 - Math.exp(-dt * 5)
-  x += (tx - x) * follow
-  y += (ty - y) * follow
-  phase += (pillar - phase) * (1 - Math.exp(-dt * 9))
-  velocity *= Math.exp(-dt * 6)
+  if (!paused) {
+    elapsed += Math.min(0.04, (now - last) * 0.001)
+    x += (tx - x) * 0.06
+    y += (ty - y) * 0.06
+    velocity *= 0.9
+  }
   last = now
   const drift = Math.sin(elapsed * 0.82) * 0.054
   const delta = Math.max(-1, Math.min(1, view.offset))
-  const age = (performance.timeOrigin + now - view.opening) / 950
-  const impulse = mode === 'lens' && age < 1 ? (1 - Math.max(0, age)) ** 3 : 0
-  lens.scale.setScalar(1 - 0.08 * impulse)
   strip.visible = mode !== 'lens'
   lens.visible = mode !== 'film'
   lens.rotation.set(
     0.58 + y * 0.14 + drift + velocity,
     0.58 + x * 0.17 + delta * 0.16,
-    -0.33 + drift * 0.4 - impulse * 0.19,
+    -0.33 + drift * 0.4,
     'ZXY',
   )
   lens.position.y = drift
   lens.userData.pose(0.18 + drift * 1.45 + Math.abs(delta) * 0.3, -elapsed * 0.09 + x * 0.2)
   strip.rotation.set(0.35 + x * 0.2, 0.65 + elapsed * 0.25 + delta, 0.68 + drift)
   if (mode === 'studio') {
-    lens.rotation.set(0.1 + drift, 0.17 + phase * 0.46 + x * 0.1, -0.28 + elapsed * 0.08)
-    strip.rotation.z = 1.05 + drift - phase * 0.12
-    lens.userData.pose(-0.15 + phase * 0.14, elapsed * 0.2)
+    lens.rotation.set(0.1 + drift, 0.17 + pillar * 0.46 + x * 0.1, -0.28 + elapsed * 0.08)
+    strip.rotation.z = 1.05 + drift
+    lens.userData.pose(-0.15 + pillar * 0.14, elapsed * 0.2)
   }
   renderer.render(scene, camera)
   if (showing !== mode) {
     showing = mode
     self.postMessage(mode)
   }
-  request()
+  if (!paused) request()
 }
 self.onmessage = ({ data }) => {
   switch (data.type) {
@@ -96,13 +91,12 @@ self.onmessage = ({ data }) => {
       ty = data.y
       break
     case 'view':
-      if (view && view.mode === data.mode)
+      if (view && !data.paused)
         velocity = Math.min(0.17, Math.max(-0.17, velocity + (data.scroll - view.scroll) * 0.00035))
       view = data
       request()
       break
     case 'sleep':
-      velocity = 0
       view = null
       showing = ''
       cancelAnimationFrame(raf)

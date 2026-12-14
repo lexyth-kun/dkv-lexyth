@@ -33,7 +33,6 @@ export function reel() {
       notify('Video belum bisa diputar. Periksa koneksi lalu coba lagi.')
     }
   }
-  video.onclick = () => play.click()
   mute.onclick = () => {
     video.muted = !video.muted
   }

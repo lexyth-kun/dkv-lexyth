@@ -168,7 +168,7 @@ small {
   min-height: 52px;
   letter-spacing: -0.025em;
 }
-.button > [aria-hidden] {
+.button span {
   font-size: 1.2em;
   line-height: 1;
 }
@@ -228,92 +228,18 @@ dialog {
 dialog::backdrop {
   background: rgba(0, 0, 0, 0.4);
 }
-.roll {
-  overflow: clip;
-  min-width: 0;
-  pointer-events: none;
-  padding-block: 0.06em;
-  margin-block: -0.06em;
-}
-.roll > span {
-  display: block;
-  position: relative;
-}
 @media (prefers-reduced-motion: no-preference) {
   html:not(.paused) {
     scroll-behavior: smooth;
   }
-  html:not(.paused) :is(.button, .pill, .circle) {
-    transition:
-      transform 0.28s var(--ease),
-      translate 0.38s var(--rise);
+  .button,
+  .pill,
+  .circle {
+    transition: transform 0.28s var(--ease);
   }
-  html:not(.paused) :is(button, .button):active {
+  button:active,
+  .button:active {
     transform: scale(0.97);
-  }
-  html.anim-ready:not(.paused) dialog {
-    opacity: 0;
-    transform: translateY(28px) scale(0.985);
-    transition:
-      opacity 0.24s var(--ease),
-      transform 0.28s var(--ease),
-      display 0.28s,
-      overlay 0.28s;
-    transition-behavior: allow-discrete;
-    pointer-events: none;
-  }
-  html.anim-ready:not(.paused) dialog[open] {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-    transition-duration: 0.36s;
-  }
-  html.anim-ready:not(.paused) dialog::backdrop {
-    opacity: 0;
-    transition:
-      opacity 0.28s var(--ease),
-      display 0.28s,
-      overlay 0.28s;
-    transition-behavior: allow-discrete;
-  }
-  html.anim-ready:not(.paused) dialog[open]::backdrop {
-    opacity: 1;
-  }
-  @starting-style {
-    html.anim-ready:not(.paused) dialog[open] {
-      opacity: 0;
-      transform: translateY(28px) scale(0.985);
-    }
-    html.anim-ready:not(.paused) dialog[open]::backdrop {
-      opacity: 0;
-    }
-  }
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html.anim-ready:not(.paused) .roll > span::after {
-    content: attr(data-label) / '';
-    position: absolute;
-    width: 100%;
-    top: 105%;
-    left: 0;
-  }
-  html.anim-ready:not(.paused) :is(.roll > span, .button > [aria-hidden], .pill > [aria-hidden]) {
-    transition: transform 0.36s var(--rise);
-  }
-  html.anim-ready:not(.paused) :is(.button, .pill):hover .roll > span {
-    transform: translateY(-105%);
-  }
-  html.anim-ready:not(.paused) .main-link:hover > [aria-hidden] {
-    transform: scale(1.55);
-  }
-  html.anim-ready:not(.paused) .button:hover > [aria-hidden] {
-    transform: translate(3px, -3px);
-  }
-  html.anim-ready:not(.paused) .intro .button:hover > [aria-hidden] {
-    transform: translateY(3px);
-  }
-  html.anim-ready:not(.paused) .foot-base .pill:hover > [aria-hidden] {
-    transform: translateY(-3px);
   }
 }
 @media (hover: hover) {

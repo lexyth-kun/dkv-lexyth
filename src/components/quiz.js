@@ -1,4 +1,4 @@
-import { $, $$, dialogSetup, afterClose, yieldTask } from './shell.js'
+import { $, $$, dialogSetup, yieldTask } from './shell.js'
 import { clean } from '../data/portal.js'
 export async function mountQuiz(container, id) {
   await yieldTask()
@@ -28,7 +28,7 @@ export async function quickQuiz(id) {
   dialog.innerHTML =
     '<div><button class="pill" data-close>Tutup ×</button><div class="quiz-content"></div></div>'
   document.body.append(dialog)
-  afterClose(dialog, () => dialog.remove())
+  dialog.onclose = () => dialog.remove()
   dialog.showModal()
   try {
     await mountQuiz($('.quiz-content', dialog), id)

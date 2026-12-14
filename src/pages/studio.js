@@ -9,9 +9,6 @@ export function semesterControl(form = false, all = false) {
 function scene(name) {
   return `<div data-scene="${name}" aria-hidden="true"><img src="/thumbnails/studio/${name}.webp" width="1200" height="1200" alt="" ${name === 'lens' ? 'fetchpriority="high"' : 'loading="lazy"'}></div>`
 }
-function masked(...lines) {
-  return lines.map((line) => `<span class="mask"><span>${text(line)}</span></span>`).join(' ')
-}
 function card(m, catalogue) {
   const sem = semesterOf(m.id),
     phase = phaseOf(m.id)
@@ -53,7 +50,7 @@ export function home() {
   return `<section class="hero wrap">
  ${scene('lens')}
  <div class="intro">
- <h1>${masked('Editing Audio', '& Video.', 'Presisi Visual.')}</h1>
+ <h1>Editing Audio<br>&amp; Video.<br>Presisi Visual.</h1>
  <p>Belajar menata gambar dan suara dari balik kamera hingga meja editing di DKV SMK Bina Bangsa.</p>
  <a href="#silabus" class="button cobalt">Jelajahi Silabus <span aria-hidden="true">↓</span></a>
  </div>
@@ -78,7 +75,7 @@ export function home() {
 }
 export function cta() {
   return `<section class="cta wrap" data-tone="blue">
- <h2>${masked('Siap Mulai', 'Praktik di Kelas?')}</h2>
+ <h2>Siap Mulai Praktik di Kelas?</h2>
  <div><a class="button" href="/materi-siswa">Buka Materi <span aria-hidden="true">↗</span></a>
  <a class="button line" href="/kumpul-tugas">Kumpul Tugas <span aria-hidden="true">↗</span></a></div></section>`
 }

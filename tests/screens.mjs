@@ -48,27 +48,9 @@ export async function screenshots(browser) {
               shift,
             )
         await page.waitForTimeout(380)
-        // Capture settled layouts, including late IO reveals and the last staggered item.
-        await page.waitForFunction(() =>
-          document
-            .getAnimations()
-            .every((a) => a.playState !== 'running' || a.effect.getTiming().iterations === Infinity),
-        )
         const result = await page.evaluate(() => {
           const main = document.querySelector('html')
-          const cards = [
-            ...document.querySelectorAll(
-              '.lesson:not([hidden]) .cover, .caption > *, .work .media, .paper, .mask > span, .cta .button',
-            ),
-          ].filter((el) => el.getClientRects().length)
           return {
-            checked: cards.length,
-            unsettled: cards
-              .filter((el) => {
-                const style = getComputedStyle(el)
-                return style.opacity !== '1' || style.clipPath !== 'none'
-              })
-              .map((el) => el.className || el.tagName),
             width: main.clientWidth,
             scroll: main.scrollWidth,
             active: document.querySelector('dialog[open]')?.scrollWidth,
@@ -81,12 +63,7 @@ export async function screenshots(browser) {
           }
         })
         checks.push({ name, ...result })
-        if (
-          result.width < result.scroll ||
-          result.h1 !== 1 ||
-          result.overflow.length ||
-          result.unsettled.length
-        )
+        if (result.width < result.scroll || result.h1 !== 1 || result.overflow.length)
           issues.push([width, name, result])
         if (width !== 768 || ['hero', 'kumpul', 'galeri', 'katalog'].includes(name))
           await page.screenshot({ path: `.qa/${width}-${name}.png` })

@@ -248,47 +248,15 @@ a.resource {
   flex-wrap: wrap;
 }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes lift {
+  .lesson-detail[open],
+  .zoom[open],
+  .quiz-modal[open] {
+    animation: enter 0.32s var(--ease);
+  }
+  @keyframes enter {
     from {
       opacity: 0;
-      transform: translateY(16px);
-    }
-  }
-  html.anim-ready:not(.paused) .lesson-detail[open] .detail-content > :is(.lead, section):not(:focus-within) {
-    animation: lift 0.52s var(--rise) var(--wait, 0.22s) backwards;
-  }
-  .detail-content > .lead {
-    --wait: 0.06s;
-  }
-  .detail-content > section:first-of-type {
-    --wait: 0.14s;
-  }
-  html.anim-ready:not(.paused) details > summary::after {
-    transition: transform 0.3s var(--rise);
-  }
-  html.anim-ready:not(.paused) details[open] > summary::after {
-    transform: rotate(180deg);
-  }
-  @supports selector(details::details-content) {
-    html.anim-ready:not(.paused) details {
-      interpolate-size: allow-keywords;
-    }
-    html.anim-ready:not(.paused) details::details-content {
-      opacity: 0;
-      transform: translateY(-8px);
-      transition:
-        opacity 0.22s var(--ease),
-        transform 0.28s var(--rise),
-        content-visibility 0.28s allow-discrete;
-    }
-    html.anim-ready:not(.paused) details[open]::details-content {
-      opacity: 1;
-      transform: none;
-    }
-  }
-  @supports not selector(details::details-content) {
-    html.anim-ready:not(.paused) details[open] > :not(summary) {
-      animation: lift 0.28s var(--rise);
+      transform: translateY(24px);
     }
   }
 }
