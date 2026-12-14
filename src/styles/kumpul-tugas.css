@@ -1,0 +1,240 @@
+#submission {
+  display: grid;
+  grid-template-columns: minmax(0, 1.63fr) minmax(0, 1fr);
+  gap: clamp(20px, 2vw, 40px);
+  align-items: start;
+  max-width: 1600px;
+}
+.form-paper fieldset + fieldset {
+  margin-top: 26px;
+}
+.form-paper legend {
+  float: left;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0;
+  margin-bottom: 22px;
+  font:
+    600 clamp(1.35rem, 1.85vw, 1.85rem)/1.2 'Inter Variable',
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.form-paper legend + * {
+  clear: both;
+}
+.form-paper legend .index {
+  color: var(--blue);
+}
+.form-paper fieldset + fieldset legend {
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+}
+.form-paper .field {
+  margin-top: 18px;
+}
+.form-paper .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.pair .field {
+  margin: 0;
+}
+.form-paper details {
+  border: none;
+  margin-top: 6px;
+}
+.form-paper summary {
+  font-size: 0.92rem;
+  color: var(--blue);
+}
+#criteria {
+  overflow-wrap: anywhere;
+}
+#criteria p,
+#criteria li,
+#taskGuideBox {
+  font-size: 0.94rem;
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+#criteria :is(a, b, strong) {
+  color: var(--ink);
+}
+#criteria a {
+  text-decoration: underline;
+}
+#criteria ul {
+  padding-inline-start: 22px;
+}
+#fileDropzone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 170px;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px dashed #81889c;
+  position: relative;
+  margin: 20px 0 12px;
+  overflow-wrap: anywhere;
+  padding: 16px;
+  gap: 4px;
+}
+#fileDropzone span {
+  font-size: 1.75rem;
+  color: var(--blue);
+}
+#fileDropzone :is(small, strong) {
+  max-width: 100%;
+}
+#fileDropzone input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+#fileDropzone:focus-within,
+#fileDropzone.dragging {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+#fileDropzone:hover,
+#fileDropzone.dragging {
+  background: var(--frost);
+}
+.hint {
+  font-size: 0.87rem;
+  margin-top: 10px;
+}
+#localMediaPreviewBox > * {
+  margin-top: 18px;
+  object-fit: contain;
+  width: 100%;
+  max-height: 320px;
+  border-radius: 12px;
+}
+.receipt {
+  position: sticky;
+  top: 90px;
+  max-height: calc(var(--vh) - 108px);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+.receipt dl {
+  margin: 22px 0 0;
+}
+.receipt dl > div {
+  display: grid;
+  grid-template-columns: minmax(100px, 34%) 1fr;
+  align-items: baseline;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.receipt dt {
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.receipt dd {
+  font:
+    600 0.94rem/1.42 'Inter Variable',
+    sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.receipt details {
+  margin-bottom: 22px;
+  border: none;
+}
+.receipt summary {
+  font-size: 0.95rem;
+}
+#message,
+#modalTextPreview:not(:empty) {
+  background: var(--frost);
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+.receipt .button {
+  width: 100%;
+  margin-top: 10px;
+}
+#uploadProgressWrap > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+progress {
+  width: 100%;
+  accent-color: var(--blue);
+}
+@media (max-width: 1000px) {
+  #submission {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+  .receipt {
+    padding: 22px;
+  }
+  .receipt dl > div {
+    gap: 10px;
+  }
+  .form-paper .semesters button {
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 768px) {
+  #submission {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .receipt {
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+    padding: 22px 16px;
+  }
+  .receipt dl > div {
+    padding: 10px 0;
+  }
+  .receipt dl {
+    margin-top: 14px;
+  }
+  .receipt details {
+    margin-bottom: 4px;
+  }
+  .form-paper .pair {
+    gap: 10px;
+  }
+  .pair .field {
+    font-size: 0.82rem;
+  }
+  .pair select {
+    padding-inline: 8px;
+  }
+  .form-paper .segments {
+    padding: 4px;
+    gap: 2px;
+  }
+  .form-paper .segments small {
+    font-size: 0.7rem;
+    text-wrap: balance;
+    max-width: 10ch;
+    margin-inline: auto;
+  }
+  .form-paper .semesters button {
+    padding-inline: 2px;
+  }
+  .form-paper legend {
+    margin-bottom: 16px;
+  }
+}

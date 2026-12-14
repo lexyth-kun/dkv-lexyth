@@ -1,0 +1,273 @@
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  overflow-x: clip;
+}
+html {
+  font-optical-sizing: none;
+  scroll-padding-top: 90px;
+  background: var(--frost);
+  color: var(--ink);
+  font:
+    400 100%/1.5 Inter,
+    Arial,
+    sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+dl,
+dd,
+fieldset {
+  margin: 0;
+}
+fieldset {
+  min-width: 0;
+  border: none;
+  padding: 0;
+}
+html:has(dialog[open]) {
+  overflow-y: hidden;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+  min-width: 0;
+}
+a,
+button,
+summary,
+select,
+label:has(input),
+input[type='range'],
+input[type='file'] {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+img,
+video {
+  display: block;
+  max-width: 100%;
+  object-fit: cover;
+}
+iframe {
+  border: 0;
+  width: 100%;
+}
+a,
+button {
+  min-height: 44px;
+}
+#taskGuideBox a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px #fff;
+}
+main:focus {
+  outline: none;
+}
+[hidden] {
+  display: none;
+}
+h1,
+h2,
+h3,
+h4,
+.display,
+.brand,
+.button,
+.pill,
+.eyebrow,
+summary,
+dt {
+  font-family: 'Inter Variable', Inter, sans-serif;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+h1,
+h2,
+.display {
+  text-wrap: balance;
+  font-size: var(--big);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+h3 {
+  font-size: clamp(1.35rem, 2vw, 2rem);
+}
+p {
+  max-width: 68ch;
+  line-height: 1.58;
+  font-size: var(--body);
+}
+small {
+  font-size: 0.81rem;
+}
+.eyebrow,
+.index {
+  display: block;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.index {
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: 0.055em;
+}
+.wrap {
+  padding-inline: var(--gutter);
+}
+.button,
+.circle,
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 99px;
+  line-height: 1.15;
+  background: var(--ink);
+  color: white;
+}
+.button {
+  padding: 15px 23px;
+  font-size: 1rem;
+  min-height: 52px;
+  letter-spacing: -0.025em;
+}
+.button span {
+  font-size: 1.2em;
+  line-height: 1;
+}
+.pill {
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 0 19px;
+  letter-spacing: 0.054em;
+  text-transform: uppercase;
+  gap: 10px;
+}
+.circle {
+  height: 44px;
+  width: 44px;
+  flex: none;
+}
+.line {
+  background: transparent;
+  border: 1px solid #b1b5c4;
+  color: inherit;
+}
+.cobalt {
+  background: var(--blue);
+  color: white;
+}
+.skip {
+  position: fixed;
+  top: -100px;
+  left: 10px;
+  z-index: 1000;
+  background: white;
+  padding: 12px;
+}
+.skip:focus {
+  top: 10px;
+}
+#notice:not(:empty) {
+  position: fixed;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90vw;
+  border-radius: 14px;
+  padding: 15px 20px;
+  z-index: 20;
+  background: var(--ink);
+  color: white;
+}
+dialog {
+  background: white;
+  color: var(--ink);
+  border: 0;
+  padding: 0;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.paused) {
+    scroll-behavior: smooth;
+  }
+  .button,
+  .pill,
+  .circle {
+    transition: transform 0.28s var(--ease);
+  }
+  button:active,
+  .button:active {
+    transform: scale(0.97);
+  }
+}
+@media (hover: hover) {
+  .button:hover,
+  .pill:hover,
+  .circle:hover {
+    background: var(--blue);
+    color: white;
+  }
+  .cobalt:hover {
+    background: var(--ink);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+@media (max-width: 768px) {
+  .button {
+    font-size: 0.94rem;
+    padding: 14px 18px;
+  }
+  .eyebrow,
+  .index {
+    font-size: 0.7rem;
+  }
+}
+body [hidden] {
+  display: none;
+}

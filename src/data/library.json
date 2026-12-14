@@ -1,0 +1,66 @@
+[
+  {
+    "id": "pr-01",
+    "title": "Pra-Produksi Iklan Produk TVC & Storyboard 6 Frame",
+    "url": "/pav-pertemuan-1.html"
+  },
+  {
+    "id": "pr-02",
+    "title": "Manajemen 5 Folder & Rough Cut Cepat (Ripple Trim Q & W)",
+    "url": "/pav-pertemuan-2.html"
+  },
+  {
+    "id": "pr-03",
+    "title": "Tata Suara Bersih (DeNoise) & Audio Ducking Berita/ILM",
+    "url": "/pav-pertemuan-3.html"
+  },
+  {
+    "id": "pr-04",
+    "title": "Elemen Grafis Berita (Lower Third, Running Text & Safe Margins)",
+    "url": "/pav-pertemuan-4.html"
+  },
+  {
+    "id": "pr-05",
+    "title": "Studio Green Screen & B-Roll: Ultra Key Anchor Berita TV",
+    "url": "/pav-pertemuan-5.html"
+  },
+  {
+    "id": "pr-06",
+    "title": "Color Grading (Lumetri Color) & Master Export H.264 (Final)",
+    "url": "/pav-pertemuan-6.html"
+  },
+  {
+    "id": "ae-01",
+    "title": "Fondasi Kanvas Studio & 5 Shortcut Transform (P, S, R, T, A)",
+    "url": "/ae-pertemuan-1.html",
+    "pdf": "/downloads/Modul_Pertemuan_01_After_Effects_PL.pdf"
+  },
+  {
+    "id": "ae-02",
+    "title": "10 Teknik Teks Animasi Tanpa Plugin (Tugas 1 AE)",
+    "url": "/ae-pertemuan-2.html",
+    "video": "https://www.youtube.com/watch?v=lRYGnwitZpY&t=117s"
+  },
+  {
+    "id": "ae-03",
+    "title": "3D Logo Animation Tanpa Plugin dari File .PNG (Tugas 2 AE)",
+    "url": "/ae-pertemuan-3.html",
+    "video": "https://www.youtube.com/watch?v=AncnuhGuzvE"
+  },
+  {
+    "id": "ae-04",
+    "title": "Tipografi Nama Studio: Text Animator Huruf Bergantian",
+    "url": "/ae-pertemuan-4.html"
+  },
+  {
+    "id": "ae-05",
+    "title": "Kemilau Cahaya & Partikel Magis: Stylize Glow & CC Light Sweep",
+    "url": "/ae-pertemuan-5.html"
+  },
+  {
+    "id": "ae-06",
+    "title": "Sound Design & Render Final Master Bumper",
+    "url": "/ae-pertemuan-6.html",
+    "example": "/downloads/Contoh_Render_Bumper_Studio.mp4"
+  }
+]

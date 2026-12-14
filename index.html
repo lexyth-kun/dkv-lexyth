@@ -1,110 +1,201 @@
-<!DOCTYPE html>
-<html lang="id" class="index-mobile-root">
+<!doctype html>
+<html lang="id" id="atas">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <script>
-    (function () {
-      var RELEASE = "20261213c";
-      var LS_KEY = "dkv_index_release_ver";
-      var SS_KEY = "dkv_index_reloaded_ver";
-      var CK_KEY = "dkv_index_ver";
-      var stored = "";
-      try { stored = localStorage.getItem(LS_KEY) || ""; } catch (e) {}
-      var cookieMatch = document.cookie.match(/(?:^|;\s*)dkv_index_ver=([^;]+)/);
-      var cookieVer = cookieMatch ? decodeURIComponent(cookieMatch[1]) : "";
-      if (stored === RELEASE || cookieVer === RELEASE) return;
-
-      // 1. Refresh / bersihkan seluruh cookies browser untuk origin ini (khusus index.html)
-      try {
-        var rawCookies = document.cookie ? document.cookie.split(";") : [];
-        var host = window.location.hostname;
-        var hostParts = host.split(".");
-        var domains = [""];
-        if (host && host !== "localhost" && !/^\d+\.\d+\.\d+\.\d+$/.test(host)) {
-          domains.push(host, "." + host);
-          if (hostParts.length > 2) {
-            var rootDomain = hostParts.slice(-2).join(".");
-            domains.push(rootDomain, "." + rootDomain);
-          }
-        }
-        var paths = ["/", window.location.pathname || "/"];
-        for (var i = 0; i < rawCookies.length; i++) {
-          var eq = rawCookies[i].indexOf("=");
-          var name = (eq > -1 ? rawCookies[i].slice(0, eq) : rawCookies[i]).trim();
-          if (!name) continue;
-          for (var d = 0; d < domains.length; d++) {
-            for (var p = 0; p < paths.length; p++) {
-              var domAttr = domains[d] ? "; domain=" + domains[d] : "";
-              document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; max-age=0; path=" + paths[p] + domAttr + "; SameSite=Lax";
-            }
-          }
-        }
-        document.cookie = CK_KEY + "=" + encodeURIComponent(RELEASE) + "; path=/; max-age=31536000; SameSite=Lax";
-      } catch (e) {}
-      try { localStorage.setItem(LS_KEY, RELEASE); } catch (e) {}
-
-      // 2. Bersihkan Cache Storage & Service Worker lama agar PDF & aset terbaru langsung dimuat
-      var alreadyReloaded = false;
-      try { alreadyReloaded = sessionStorage.getItem(SS_KEY) === RELEASE; } catch (e) {}
-      var tasks = [];
-      var needsReload = false;
-      if ("caches" in window && window.caches && typeof window.caches.keys === "function") {
-        tasks.push(
-          window.caches.keys().then(function (keys) {
-            if (keys && keys.length > 0) needsReload = true;
-            return Promise.all(keys.map(function (k) { return window.caches.delete(k); }));
-          }).catch(function () {})
-        );
-      }
-      if ("serviceWorker" in navigator && navigator.serviceWorker && typeof navigator.serviceWorker.getRegistrations === "function") {
-        tasks.push(
-          navigator.serviceWorker.getRegistrations().then(function (regs) {
-            if (regs && regs.length > 0 && navigator.serviceWorker.controller) needsReload = true;
-            return Promise.all(regs.map(function (r) { return r.unregister(); }));
-          }).catch(function () {})
-        );
-      }
-      if (tasks.length > 0) {
-        Promise.all(tasks).then(function () {
-          if (needsReload && !alreadyReloaded) {
-            try { sessionStorage.setItem(SS_KEY, RELEASE); } catch (e) {}
-            window.location.reload();
-          }
-        });
-      }
-    })();
-  </script>
-  <title>ADRIAN • Editing Audio &amp; Video Portal</title>
-  <meta name="description" content="Portal pembelajaran Editing Audio &amp; Video (Adobe Premiere Pro) untuk siswa XI DKV SMK Bina Bangsa." />
-  <meta name="theme-color" content="#0a0f1d" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Portal DKV" />
-  <link rel="manifest" href="/manifest.webmanifest?v=bb2" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=bb2" />
-  <link rel="icon" href="/favicon.ico?v=bb2" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=bb2" />
-  <script defer src="/assets/kuis-materi.js?v=20261213c"></script>
-  <script type="module" crossorigin src="/assets/index-D0mw0hQR.js?v=20261213c"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DDim2LYX.css?v=20261213c">
-  <link rel="stylesheet" href="/assets/lusion-experience.css?v=20261213c" />
-  <link rel="stylesheet" href="/assets/pwa-mobile.css?v=20261213c" />
-  <script defer src="/assets/pwa-shell.js?v=20261213c"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Editing Audio &amp; Video • DKV LEXYTH</title>
+<meta name="description" content="Materi dan praktik produksi video untuk siswa XI DKV SMK Bina Bangsa.">
+<meta name="theme-color" content="#F0F1FA">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Portal DKV">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2"  href="/assets/fonts/Inter-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2"  href="/assets/fonts/Inter-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/ttf" fetchpriority="low" href="/assets/fonts/Inter-Variable.ttf" crossorigin>
+<link rel="stylesheet" href="/assets/app/main-2DAKXDGC.css">
+<link rel="modulepreload" href="/assets/app/chunk-U24QUAUI.js">
+<link rel="modulepreload" href="/assets/app/chunk-E4W4BJUM.js">
+<link rel="modulepreload" href="/assets/app/chunk-KQD46E3K.js">
+<script type="module" data-renderer="/assets/app/renderer-LFYSADET.js" src="/assets/app/index-OXUOO7IW.js"></script>
 </head>
-<body class="index-mobile-locked">
-  <!-- Watercolor Ink Fluid Trail Canvas (Lusion White Canvas) -->
-  <canvas id="watercolorCanvas"></canvas>
-
-  <!-- Floating Navigation Bar -->
-  <div id="navContainer"></div>
-
-  <!-- Main Dynamic Route Viewport (Home / Silabus / About) -->
-  <main id="mainContent"></main>
-
-  <!-- Horizontal Scroller Detail Modal (Lusion.co /projects/choo_choo_world style) -->
-  <div id="detailModalContainer" data-lenis-prevent data-lenis-prevent-touch data-lenis-prevent-wheel style="display: none;"></div>
-
-</body>
-</html>
+<body class="page-index">
+<div class="loader" hidden aria-hidden="true"><b>DKV LEXYTH</b><span>000</span></div>
+<a href="#utama" class="skip">Lewati navigasi</a>
+ <header id="topbar" data-tone="light">
+ <a class="brand" href="/">DKV LEXYTH</a>
+ <div class="tools">
+ <button class="circle" id="motion" aria-label="Jeda gerakan"><span class="pause-symbol"></span></button>
+ <button class="circle" id="sound" aria-label="Musik latar" aria-pressed="false"><i></i><i></i><i></i></button>
+ <a class="pill main-link" href="/kumpul-tugas">Kumpul Tugas <span aria-hidden="true">•</span></a>
+ <button class="pill menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-haspopup="dialog">Menu <span aria-hidden="true">••</span></button>
+ </div></header>
+ <dialog id="menu" aria-label="Navigasi utama">
+ <div class="menu-wrap">
+ <button class="pill menu-btn" data-close>Tutup <span aria-hidden="true">••</span></button>
+ <nav><a aria-current="page" href="/">Beranda</a><a  href="/materi-siswa">Katalog Materi</a><a  href="/about/">Tentang &amp; Mentor</a><a  href="/kumpul-tugas">Kumpul Tugas</a><a  href="/database-tugas">Galeri Karya</a><a  href="/quiz">RuangKuis</a><a  href="/dashboard-guru">Portal Guru</a>
+ <div class="menu-school"><img src="/about/assets/logo.webp" width="48" height="48" alt="" loading="lazy"> SMK Bina Bangsa • DKV</div></nav>
+ </div></dialog>
+<main id="utama" tabindex="-1"><section class="hero wrap">
+ <div data-scene="lens" aria-hidden="true"><img src="/thumbnails/studio/lens.webp" width="1200" height="1200" alt="" fetchpriority="high"></div>
+ <div class="intro">
+ <h1>Editing Audio<br>&amp; Video.<br>Presisi Visual.</h1>
+ <p>Belajar menata gambar dan suara dari balik kamera hingga meja editing di DKV SMK Bina Bangsa.</p>
+ <a href="#silabus" class="button cobalt">Jelajahi Silabus <span aria-hidden="true">↓</span></a>
+ </div>
+ <div class="cue"><span>+</span><a href="#showreel" class="eyebrow">Gulir untuk menjelajah ↓</a><span>+</span></div>
+ </section>
+ <section id="showreel" aria-label="Showreel Kak Adrian" class="reel" data-tone="dark">
+ <div class="reel-frame">
+ <video width="1280" height="720" playsinline preload="none" poster="/thumbnails/showreel-poster.jpg" id="reelVideo" aria-label="Showreel Kak Adrian"></video>
+ <div class="transport"><button id="playReel">Putar</button><button id="muteReel">Bisukan</button>
+ <input type="range" id="seek" min="0" step="0.1" value="0" aria-label="Posisi video"><output id="time" class="index" aria-live="off">00:00 / 00:00</output></div></div>
+ </section>
+ <section class="manifesto wrap">
+ <h2><span class="manifest-line"><span>Melampaui</span></span> <span class="manifest-line"><span>Teknis.</span></span> <span class="manifest-line"><span>Melatih Rasa</span></span> <span class="manifest-line"><span>Visual.</span></span></h2>
+ <div class="manifest-art"><div data-scene="film" aria-hidden="true"><img src="/thumbnails/studio/film.webp" width="1200" height="1200" alt="" loading="lazy"></div><p>Kapan harus memotong adegan? Kapan suara perlu dibiarkan mengisi ruang? Di kelas, kita mencoba beberapa versi dan melihat bagaimana satu potongan kecil mengubah rasa sebuah cerita.</p></div>
+ </section>
+ <section id="secCurriculum" class="wrap featured">
+ <div class="curriculum-head">
+ <h2 id="silabus">Silabus</h2>
+ <div class="segments semesters" role="group" aria-label="Semester">
+ <button type="button" aria-pressed="true" data-sem="2">Semester 2<small>Aktif</small></button><button type="button" aria-pressed="false" data-sem="1">Semester 1<small>Arsip</small></button></div></div>
+ <div class="browse"><div class="phases" role="group" aria-label="Tahap belajar"></div>
+ <div class="quick"><a href="/panduan-shooting-pro.html">Panduan syuting ↗</a>
+ <a href="/materi-siswa">Katalog materi ↗</a>
+ <a href="/quiz">RuangKuis ↗</a></div></div>
+ <div class="lessons"><article class="lesson" data-phase="0" data-term="1" hidden>
+ <button type="button" data-meeting="pr-01" aria-haspopup="dialog">
+ <span class="cover"><img width="960" height="600" loading="lazy" decoding="async" src="/thumbnails/cover-pr-1.png?v=20261207d" alt=""></span>
+ <span class="caption"><span class="index">S1 • M01 • Arsip</span>
+ <strong>Storyboard enam frame</strong>
+ <span class="summary">Tuangkan ide produk ke enam frame.</span></span>
+ </button></article>
+<article class="lesson" data-phase="0" data-term="1" hidden>
+ <button type="button" data-meeting="pr-02" aria-haspopup="dialog">
+ <span class="cover"><img width="960" height="600" loading="lazy" decoding="async" src="/thumbnails/cover-pr-2.png?v=20261207d" alt=""></span>
+ <span class="caption"><span class="index">S1 • M02 • Arsip</span>
+ <strong>Rough cut &amp; folder proyek</strong>
+ <span class="summary">Susun lima folder dan potong klip.</span></span>
+ </button></article>
+<article class="lesson" data-phase="1" data-term="1" hidden>
+ <button type="button" data-meeting="pr-03" aria-haspopup="dialog">
+ <span class="cover"><img width="960" height="600" loading="lazy" decoding="async" src="/thumbnails/cover-pr-3.png?v=20261207d" alt=""></span>
+ <span class="caption"><span class="index">S1 • M03 • Arsip</span>
+ <strong>DeNoise &amp; ducking</strong>
+ <span class="summary">Bersihkan dialog dan atur musik.</span></span>
+ </button></article>
+<article class="lesson" data-phase="1" data-term="1" hidden>
+ <button type="button" data-meeting="pr-04" aria-haspopup="dialog">
+ <span class="cover"><img width="960" height="600" loading="lazy" decoding="async" src="/thumbnails/cover-pr-4.png?v=20261207d" alt=""></span>
+ <span class="caption"><span class="index">S1 • M04 • Arsip</span>
+ <strong>Grafis siaran berita</strong>
+ <span class="summary">Atur nama narasumber dan teks berjalan.</span></span>
+ </button></article>
+<article class="lesson" data-phase="0" data-term="2" >
+ <button type="button" data-meeting="s2-01" aria-haspopup="dialog">
+ <span class="cover"><img width="960" height="600" loading="lazy" decoding="async" src="/thumbnails/studio/s2-01.webp" alt=""></span>
+ <span class="caption"><span class="index">S2 • M01 • Pra-STS</span>
+ <strong>Syuting di area sekolah</strong>
+ <span class="summary">Rekam tiga klip utama untuk ILM.</span></span>
+ </button></article>
+<article class="lesson" data-phase="0" data-term="2" >
+ <button type="button" data-meeting="s2-02" aria-haspopup="dialog">
+ <span class="cover"><img width="960" height="600" loading="lazy" decoding="async" src="/thumbnails/studio/s2-02.webp" alt=""></span>
+ <span class="caption"><span class="index">S2 • M02 • Pra-STS</span>
+ <strong>B-roll &amp; kontinuitas</strong>
+ <span class="summary">Lengkapi adegan dengan gambar detail.</span></span>
+ </button></article>
+<article class="lesson" data-phase="0" data-term="2" >
+ <button type="button" data-meeting="s2-03" aria-haspopup="dialog">
+ <span class="cover"><img width="960" height="600" loading="lazy" decoding="async" src="/thumbnails/studio/s2-03.webp" alt=""></span>
+ <span class="caption"><span class="index">S2 • M03 • Pra-STS</span>
+ <strong>Rough cut &amp; green screen</strong>
+ <span class="summary">Susun potongan awal iklan layanan.</span></span>
+ </button></article>
+<article class="lesson" data-phase="0" data-term="2" >
+ <button type="button" data-meeting="s2-04" aria-haspopup="dialog">
+ <span class="cover"><img width="960" height="600" loading="lazy" decoding="async" src="/thumbnails/studio/s2-04.webp" alt=""></span>
+ <span class="caption"><span class="index">S2 • M04 • Pra-STS</span>
+ <strong>Tata suara &amp; tipografi</strong>
+ <span class="summary">Seimbangkan dialog, efek, dan musik.</span></span>
+ </button></article>
+<article class="lesson" data-phase="0" data-term="2" >
+ <button type="button" data-meeting="s2-05" aria-haspopup="dialog">
+ <span class="cover"><img width="960" height="600" loading="lazy" decoding="async" src="/thumbnails/studio/s2-05.webp" alt=""></span>
+ <span class="caption"><span class="index">S2 • M05 • Pra-STS</span>
+ <strong>Warna dan master ILM</strong>
+ <span class="summary">Periksa warna dan ekspor iklan.</span></span>
+ </button></article>
+<article class="lesson" data-phase="1" data-term="2" >
+ <button type="button" data-meeting="s2-06" aria-haspopup="dialog">
+ <span class="cover"><img width="960" height="600" loading="lazy" decoding="async" src="/thumbnails/studio/s2-06.webp" alt=""></span>
+ <span class="caption"><span class="index">S2 • M06 • Pra-SAS</span>
+ <strong>Tiga babak film pendek</strong>
+ <span class="summary">Petakan adegan dan posisi kamera.</span></span>
+ </button></article>
+<article class="lesson" data-phase="1" data-term="2" >
+ <button type="button" data-meeting="s2-07" aria-haspopup="dialog">
+ <span class="cover"><img width="960" height="600" loading="lazy" decoding="async" src="/thumbnails/studio/s2-07.webp" alt=""></span>
+ <span class="caption"><span class="index">S2 • M07 • Pra-SAS</span>
+ <strong>Master shot &amp; dialog</strong>
+ <span class="summary">Jaga arah pandang dua pemeran.</span></span>
+ </button></article>
+<article class="lesson" data-phase="1" data-term="2" >
+ <button type="button" data-meeting="s2-08" aria-haspopup="dialog">
+ <span class="cover"><img width="960" height="600" loading="lazy" decoding="async" src="/thumbnails/studio/s2-08.webp" alt=""></span>
+ <span class="caption"><span class="index">S2 • M08 • Pra-SAS</span>
+ <strong>Klimaks dalam close-up</strong>
+ <span class="summary">Tangkap emosi lewat detail wajah.</span></span>
+ </button></article>
+<article class="lesson" data-phase="1" data-term="2" >
+ <button type="button" data-meeting="s2-09" aria-haspopup="dialog">
+ <span class="cover"><img width="960" height="600" loading="lazy" decoding="async" src="/thumbnails/studio/s2-09.webp" alt=""></span>
+ <span class="caption"><span class="index">S2 • M09 • Pra-SAS</span>
+ <strong>Ritme J-cut &amp; L-cut</strong>
+ <span class="summary">Sambung adegan lewat suara.</span></span>
+ </button></article>
+<article class="lesson" data-phase="1" data-term="2" >
+ <button type="button" data-meeting="s2-10" aria-haspopup="dialog">
+ <span class="cover"><img width="960" height="600" loading="lazy" decoding="async" src="/thumbnails/studio/s2-10.webp" alt=""></span>
+ <span class="caption"><span class="index">S2 • M10 • Pra-SAS</span>
+ <strong>Suara dalam film pendek</strong>
+ <span class="summary">Bangun suasana dengan foley.</span></span>
+ </button></article>
+<article class="lesson" data-phase="1" data-term="2" >
+ <button type="button" data-meeting="s2-11" aria-haspopup="dialog">
+ <span class="cover"><img width="960" height="600" loading="lazy" decoding="async" src="/thumbnails/studio/s2-11.webp" alt=""></span>
+ <span class="caption"><span class="index">S2 • M11 • Pra-SAS</span>
+ <strong>Master film tiga menit</strong>
+ <span class="summary">Rapikan kredit dan ekspor film.</span></span>
+ </button></article></div>
+ </section>
+ <section class="studio" data-tone="dark"><div class="wrap">
+ <div data-scene="studio" aria-hidden="true"><img src="/thumbnails/studio/studio.webp" width="1200" height="1200" alt="" loading="lazy"></div><div class="pillars">
+ <h2 class="eyebrow">Empat tahap produksi</h2>
+ <ol><li><span class="index">01</span>Pra-Produksi</li><li><span class="index">02</span>Shooting</li><li><span class="index">03</span>Editing &amp; Audio</li><li><span class="index">04</span>Publikasi &amp; Portofolio</li></ol></div></div></section>
+</main>
+<section class="cta wrap" data-tone="blue">
+ <h2>Siap Mulai Praktik di Kelas?</h2>
+ <div><a class="button" href="/materi-siswa">Buka Materi <span aria-hidden="true">↗</span></a>
+ <a class="button line" href="/kumpul-tugas">Kumpul Tugas <span aria-hidden="true">↗</span></a></div></section>
+<footer class="footer wrap" data-tone="light">
+ <div class="foot-grid">
+ <div><div class="mentor"><img src="/about/assets/logo.webp" width="48" height="48" alt="" loading="lazy"><div><p class="eyebrow">SMK Bina Bangsa • DKV</p><h2>Kak Adrian (Adrian Ali Muthi, S.Ds)</h2></div></div>
+ <p>Pengajar Editing Audio &amp; Video, desain grafis, produksi konten AI, dan desain web.</p>
+ <button class="button line" id="install" hidden>Pasang Portal DKV</button></div>
+ <nav aria-label="Portal DKV"><h3 class="eyebrow">Portal DKV</h3>
+ <a href="/">Beranda</a><a href="/materi-siswa">Katalog Materi</a><a href="/kumpul-tugas">Kumpul Tugas</a><a href="/database-tugas">Galeri Karya</a><a href="/absensi">Presensi Kelas</a></nav>
+ <div><h3 class="eyebrow">Kontak &amp; kanal resmi</h3>
+ <a class="email" href="mailto:hello@lexyth.my.id">hello@lexyth.my.id</a>
+ <a href="https://instagram.com/lexyth">Instagram <small>@lexyth</small></a><a href="https://youtube.com/@lexyth">YouTube <small>@lexyth</small></a><a href="https://github.com/lexyth">GitHub <small>github.com/lexyth</small></a></div></div>
+ <div class="foot-base"><small>© 2026 Portal DKV SMK Bina Bangsa • Kak Adrian</small>
+ <a href="#atas" class="pill line">Kembali ke atas <span aria-hidden="true">↑</span></a></div></footer>
+ <a href="/about/" class="next wrap" data-tone="dark"><div>
+ <span class="eyebrow">Tentang Mentor • Halaman berikutnya</span>
+ <strong>Tentang Mentor</strong>
+ <small>Gulir terus atau klik untuk mengenal Kak Adrian</small></div><span class="circle" aria-hidden="true">→</span></a>
+<div id="notice" role="status"></div>
+</body></html>
