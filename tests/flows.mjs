@@ -295,10 +295,8 @@ export async function flows(browser, selected) {
       await click('[data-quiz="s2-05"]')
       await $('.bb-quiz-score-big').waitFor()
       await press('Escape')
-      await click('[data-quiz="ae-01"]')
-      await $('.bb-quiz-root').waitFor()
-      await press('Escape')
-      ok('Katalog, skor tersimpan dan kuis arsip After Effects')
+      assert.equal(await $('.archive').count(), 0)
+      ok('Katalog, skor tersimpan, tanpa blok arsip After Effects')
       for (const sem of [2, 1]) {
         await click(`[data-sem="${sem}"]`)
         for (const m of lessons.filter((x) => x.semester === 'sem' + sem)) {

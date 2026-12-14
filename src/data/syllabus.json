@@ -696,6 +696,24 @@
     "level": "Menengah • Praktik Lapangan",
     "overview": "Minggu pembuka Semester 2 langsung turun praktik! Siswa dibimbing menerapkan standar kerja set iklan komersial profesional langsung di lokasi sekolah (otomotif/motion, F&B lifestyle, clean beauty lighting, dynamic snack action, dan drama/continuity): pembagian 4-5 peran kru tanpa penonton nganggur, kunci Landscape 16:9 & AE/AF Lock, komposisi 3 lapis, membaca cahaya alami + reflektor karton, stabilitas 3-point contact, hingga protokol aba-aba set untuk langsung merekam A-Roll adegan utama ILM di area sekolah.",
     "videoReelPlaceholder": "/thumbnails/cover-s2-01.svg",
+    "slideDeck": {
+      "count": 10,
+      "basePath": "/assets/slides/s2-01",
+      "version": "20261214s2",
+      "pdfUrl": "/downloads/Pertemuan%201%20-%20S2%20(PAV).pdf?v=20261214s2",
+      "titles": [
+        "Cover: Shooting Profesional di Area Sekolah (Pertemuan 1 • Semester 2)",
+        "Apa itu Set Mindset? (90% Kualitas Video Ditentukan Sebelum REC)",
+        "Pembagian 5 Peran Kru Set Mini (Call Sheet)",
+        "Kebiasaan Amatir vs Standar Set Iklan Profesional",
+        "Peta Set: Cahaya Jendela 45°, Reflektor Karton & Posisi Kru",
+        "Komposisi 3 Lapis (Foreground, Midground, Background) & Rule of Thirds",
+        "6 Cek Wajib Kamera/HP Sebelum Tombol REC",
+        "Protokol Aba-Aba Set: Quiet, Sound, Camera, Slate Clap, Action, Cut",
+        "Brief Tugas S2-01: Shooting Hari 1 (Foto BTS + 3 Klip A-Roll ILM)",
+        "Penutup: Shoot it Like a Pro!"
+      ]
+    },
     "directLinks": [
       {
         "title": "Slide Presentasi S2-01: Shooting Profesional Standar Set Iklan (16:9)",
@@ -882,6 +900,24 @@
     "level": "Menengah • Praktik Lapangan",
     "overview": "Melanjutkan produksi lapangan! Sesi dibuka dengan Dailies Review (mengevaluasi rekaman Minggu 1 layaknya sutradara memeriksa hasil syuting harian). Setelah itu, siswa kembali ke area sekolah untuk menuntaskan 6–8 klip B-Roll bukti isu & aksi solusi (memakai pendekatan detail ECU/CU standar iklan komersial), pengambilan pickup shots perbaikan, serta perekaman Voice Over (VO) dan 30 detik Room Tone bersih agar minggu ke-3 langsung tancap gas di lab Premiere Pro!",
     "videoReelPlaceholder": "/thumbnails/cover-s2-02.svg",
+    "slideDeck": {
+      "count": 10,
+      "basePath": "/assets/slides/s2-02",
+      "version": "20261214s2",
+      "pdfUrl": "/downloads/Pertemuan%202%20-%20S2%20(PAV).pdf?v=20261214s2",
+      "titles": [
+        "Cover: B-Roll Bukti Isu & Suara Bersih (Pertemuan 2 • Semester 2)",
+        "Apa itu B-Roll? (Bukti Visual dari Kalimat Narator)",
+        "Dailies Audit 4 Poin: Fokus, Cahaya, Goyang, Audio",
+        "Kebiasaan Amatir vs Standar Produksi Lapangan",
+        "Rumus 5-Shot B-Roll Sequence: ECU, CU, WS, OTS, Sudut Unik",
+        "Continuity Antar-Take & Daftar Pickup Shot dari Dailies",
+        "Rekam Voice Over Anti-Pop: Jarak 15–20 cm & Sudut 45°",
+        "Room Tone 30 Detik & Paket Audio untuk Lab M03",
+        "Brief Tugas S2-02: Paket B-Roll 6–8 Klip, Pickup Shot & Audio VO/Room Tone",
+        "Penutup: Record it Like a Pro!"
+      ]
+    },
     "directLinks": [
       {
         "title": "Slide Presentasi S2-02: Dailies Review, B-Roll Storytelling & Rekam VO",
@@ -1025,6 +1061,24 @@
     "level": "Menengah • Lab Premiere Pro",
     "overview": "Masuk sesi Lab Editing pertama! Seluruh rekaman syuting area sekolah dari M01–M02 di-ingest rapi ke 5 subfolder Drive D: (review fondasi Sem 1 anti Media Offline), lalu disusun menjadi Rough Cut ILM 45–60 detik memakai I, O, Q, W. Siswa juga mempraktikkan materi baru yang belum sempat di Semester 1: menumpuk B-Roll bukti isu di Track V2–V3 (pergantian visual tiap 3–5 detik) serta menghapus layar hijau (Green Screen) bersih menggunakan efek Ultra Key!",
     "videoReelPlaceholder": "/thumbnails/cover-s2-03.svg",
+    "slideDeck": {
+      "count": 10,
+      "basePath": "/assets/slides/s2-03",
+      "version": "20261214s2",
+      "pdfUrl": "/downloads/Pertemuan%203%20-%20S2%20(PAV).pdf?v=20261214s2",
+      "titles": [
+        "Cover: Rough Cut ILM & Ultra Key (Pertemuan 3 • Semester 2)",
+        "Apa itu Rough Cut? (Tulang Punggung Cerita 45–60 Detik)",
+        "Fondasi 5 Folder Ingest di Drive D:",
+        "Kebiasaan Amatir vs Standar Editor Iklan",
+        "Ingest 5 Folder & Sequence 1920×1080 30 fps",
+        "Rakit Rough Cut dengan Shortcut I, O, Q, W",
+        "Konsep Kue Lapis: A-Roll V1, B-Roll V2–V3, VO A1",
+        "Green Screen Bersih dengan Ultra Key (Aggressive, Pedestal 80–95)",
+        "Brief Tugas S2-03: Screenshot 5 Folder, Rough Cut ILM & Layering B-Roll / Ultra Key",
+        "Penutup: Cut it Like a Pro!"
+      ]
+    },
     "directLinks": [
       {
         "title": "Slide Presentasi S2-03: Rough Cut ILM, Layering B-Roll & Ultra Key",
@@ -1167,6 +1221,24 @@
     "level": "Menengah • Lab Premiere Pro",
     "overview": "Di Lab Editing 2 ini siswa memadukan keterampilan Semester 1 (Audio DeNoise/Ducking & Grafis Siaran) ke level produksi ILM yang proper! Jalur audio dipisah disiplin ke 3 track (A1 VO -6 dB + DeNoise 20–35% + Room Tone penambal jeda, A2 SFX pendukung -14 dB, A3 BGM Audio Ducking kurva 4 titik -24 dB), lalu dilengkapi grafis fakta isu, Lower Third narasumber/lokasi, dan layar Slogan Ajakan (Call to Action) + credit kelompok di Track V4 dengan batas Title Safe 80%.",
     "videoReelPlaceholder": "/thumbnails/cover-s2-04.svg",
+    "slideDeck": {
+      "count": 10,
+      "basePath": "/assets/slides/s2-04",
+      "version": "20261214s2",
+      "pdfUrl": "/downloads/Pertemuan%204%20-%20S2%20(PAV).pdf?v=20261214s2",
+      "titles": [
+        "Cover: Audio Mixing & Slogan CTA (Pertemuan 4 • Semester 2)",
+        "Apa itu Audio Finishing? (Narasi Selalu Nomor Satu)",
+        "Tiga Jalur Audio: A1 Voice Over, A2 SFX, A3 BGM",
+        "Kebiasaan Amatir vs Standar Audio & Grafis ILM",
+        "Target Level dB: A1 −6, A2 −12 s.d. −18, A3 −24",
+        "Audio Ducking: Kurva Trapesium 4 Titik ke −24 dB (Pen Tool P)",
+        "Title Safe 80% & Aturan Teks ILM",
+        "Tiga Grafis Wajib ILM: Teks Fakta, Lower Third, Slogan CTA",
+        "Brief Tugas S2-04: Draft Video ILM Lengkap Audio Mixing & Grafis Pesan/CTA",
+        "Penutup: Mix it Like a Pro!"
+      ]
+    },
     "directLinks": [
       {
         "title": "Slide Presentasi S2-04: Audio Finishing ILM & Grafis Slogan CTA",
@@ -1309,6 +1381,24 @@
     "level": "Evaluasi STS • Master Export",
     "overview": "Puncak Blok Pra-STS! Di pertemuan ini siswa menuntaskan materi Color Grading & Master Export (yang belum sempat di Semester 1): menyamakan terang-warna antar-klip kamera HP (Color Correction), membangun suasana emosi kontras antara Babak Masalah (dingin/pucat) vs Babak Solusi (hangat/cerah) memakai Adjustment Layer di Track V5 & Lumetri Color, melakukan Quality Control (QC) 5 titik, lalu mengekspor Master Video ILM Proper 45–60 detik (.MP4 1080p H.264) sekaligus menuntaskan Kuis Pra-STS di quiz.smkbinabangsa.biz.id!",
     "videoReelPlaceholder": "/thumbnails/cover-s2-05.svg",
+    "slideDeck": {
+      "count": 10,
+      "basePath": "/assets/slides/s2-05",
+      "version": "20261214s2",
+      "pdfUrl": "/downloads/Pertemuan%205%20-%20S2%20(PAV).pdf?v=20261214s2",
+      "titles": [
+        "Cover: Color Grading & Master Export Proyek STS (Pertemuan 5 • Semester 2)",
+        "Apa itu Color Grading? (Correction Menormalkan, Grading Membangun Emosi)",
+        "Tiga Tahap Warna: Correction, Adjustment Layer, Mood Grading",
+        "Kebiasaan Amatir vs Standar Master ILM",
+        "Adjustment Layer V5: Mood Babak Masalah (Dingin) vs Solusi (Hangat)",
+        "Resep Lumetri Color: Basic Correction untuk Mood Masalah vs Solusi",
+        "Audit Quality Control 5 Titik Sebelum Export",
+        "Master Export H.264 (Ctrl + M, Match Source – High Bitrate)",
+        "Brief PROYEK STS (S2-05): Master Video ILM Proper 45–60 Detik",
+        "Penutup: Export it Like a Pro!"
+      ]
+    },
     "directLinks": [
       {
         "title": "Slide Presentasi S2-05: Lumetri Color Grading, QC 5 Titik & Export H.264",
@@ -1473,6 +1563,24 @@
     "level": "Menengah • Pra-Produksi Film",
     "overview": "Memasuki Blok Pra-SAS (6 Minggu) menuju Proyek SAS: Short Movie 3 Menit! Minggu ini siswa merancang film pendek naratif yang realistis dieksekusi di area sekolah: menyusun Logline & Struktur 3 Babak (Setup 45d – Konflik 90d – Klimaks/Resolusi 45d), menulis naskah dialog singkat tajam, menggambar Floor Plan Kamera yang patuh pada 180-Degree Rule (Line of Action), menyusun Shot List Coverage (Master → OTS → Close-Up → Insert), dan melakukan Table Read + Blocking Rehearsal sebelum turun syuting Minggu 07!",
     "videoReelPlaceholder": "/thumbnails/cover-s2-06.svg",
+    "slideDeck": {
+      "count": 10,
+      "basePath": "/assets/slides/s2-06",
+      "version": "20261214s2",
+      "pdfUrl": "/downloads/Pertemuan%206%20-%20S2%20(PAV).pdf?v=20261214s2",
+      "titles": [
+        "Cover: Pra-Produksi Short Movie 3 Menit (Pertemuan 6 • Semester 2)",
+        "Apa itu Struktur 3 Babak? (Setup 45d • Konflik 90d • Klimaks 45d)",
+        "Fondasi Pra-Produksi: Naskah, Floor Plan 180° & Shot List",
+        "Kebiasaan Amatir vs Standar Pra-Produksi Film",
+        "Kurva 3 Babak: Setup 0:00–0:45, Konflik 0:45–2:15, Klimaks 2:15–3:00",
+        "Floor Plan Adegan Dialog & 180-Degree Rule (Line of Action)",
+        "Coverage 5 Shot Adegan Dialog: Master, OTS A, OTS B, Close-Up, Insert",
+        "Shot List Coverage & Table Read + Rehearsal (Target 2:45–3:00)",
+        "Brief Tugas S2-06: Paket Pra-Produksi Short Movie 3 Menit (Naskah, Floor Plan 180° & Shot List)",
+        "Penutup: Plan it Like a Pro!"
+      ]
+    },
     "directLinks": [
       {
         "title": "Slide Presentasi S2-06: Struktur 3 Babak, Floor Plan & 180-Degree Rule",
@@ -1610,6 +1718,24 @@
     "level": "Menengah • Praktik Lapangan",
     "overview": "Hari pertama produksi Short Movie di area sekolah! Siswa mengeksekusi Adegan 1 & Adegan 2 sesuai Floor Plan dan Shot List Minggu 06: merekam Master Shot utuh terlebih dahulu untuk mengunci blocking & kesinambungan gerak, lalu masuk ke Coverage Dialog (Over-the-Shoulder A, Over-the-Shoulder B, dan Medium Close-Up) dengan menjaga Eyeline Match, 180-Degree Rule, pencahayaan alami + reflektor, serta sinkronisasi Slate Clap.",
     "videoReelPlaceholder": "/thumbnails/cover-s2-07.svg",
+    "slideDeck": {
+      "count": 10,
+      "basePath": "/assets/slides/s2-07",
+      "version": "20261214s2",
+      "pdfUrl": "/downloads/Pertemuan%207%20-%20S2%20(PAV).pdf?v=20261214s2",
+      "titles": [
+        "Cover: Shooting Short Movie Hari 1 (Pertemuan 7 • Semester 2)",
+        "Apa itu Coverage? (Master Shot Dulu, Lalu OTS & MCU)",
+        "Peran Kru Hari 1: Director, DOP, Sound, Script/Continuity, Aktor",
+        "Kebiasaan Amatir vs Standar Coverage Film",
+        "Alur Kerja Hari 1: Setup, Master, OTS A, OTS B, MCU, Circle & Backup",
+        "Eyeline Match: Arah Pandang Konsisten di Master, OTS A & OTS B",
+        "Eye-Level Lens & Penempatan Mic Dialog di Luar Frame",
+        "Circle Take, Log Sheet & Backup RAW_Film_Hari1",
+        "Brief Tugas S2-07: Laporan Call Sheet Hari 1 & Cuplikan Master + OTS Shot",
+        "Penutup: Frame it Like a Pro!"
+      ]
+    },
     "directLinks": [
       {
         "title": "Slide Presentasi S2-07: Shooting Film Hari 1 — Master, OTS & Eyeline Match",
@@ -1760,6 +1886,24 @@
     "level": "Menengah • Praktik Lapangan",
     "overview": "Hari terakhir produksi lapangan (Picture Wrap!) sebelum masuk 3 minggu Lab Editing intensif (M09–M11). Setelah 30 menit Dailies Review hasil Hari 1, siswa menuntaskan adegan Klimaks & Resolusi, mengambil Close-Up Emosi yang kuat, merekam minimal 5 Insert Shot penting (tangan gemetar, jam dinding, catatan, pintu terbuka — penyelamat ritme editing!), serta merekam Wild Foley & Room Tone di lokasi agar Sound Design Minggu 10 terdengar seperti film bioskop!",
     "videoReelPlaceholder": "/thumbnails/cover-s2-08.svg",
+    "slideDeck": {
+      "count": 10,
+      "basePath": "/assets/slides/s2-08",
+      "version": "20261214s2",
+      "pdfUrl": "/downloads/Pertemuan%208%20-%20S2%20(PAV).pdf?v=20261214s2",
+      "titles": [
+        "Cover: Shooting Hari 2, Insert Shot & Wild Foley (Pertemuan 8 • Semester 2)",
+        "Apa itu Insert Shot? (Jembatan Visual Penyelamat Editor)",
+        "Tiga Misi Picture Wrap: Klimaks + Reaction, 5 Insert, Wild Foley",
+        "Kebiasaan Amatir vs Standar Picture Wrap",
+        "Dailies Review & Continuity Hari 1 vs Hari 2",
+        "Reaction Shot 5–8 Detik untuk Adegan Klimaks (Bahan L-Cut)",
+        "5 Insert Shot Wajib: Tangan, Jam, Langkah, Pintu, Buku",
+        "Wild Foley & Room Tone Sebelum Picture Wrap",
+        "Brief Tugas S2-08: Picture Wrap! Log Footage Hari 2, 5 Insert Shot & Wild Foley",
+        "Penutup: Wrap it Like a Pro!"
+      ]
+    },
     "directLinks": [
       {
         "title": "Slide Presentasi S2-08: Shooting Hari 2 — Klimaks, Insert Shot & Wild Foley",
@@ -1896,6 +2040,24 @@
     "level": "Menengah Lanjut • Lab Premiere Pro",
     "overview": "Masuk Minggu ke-4 blok Pra-SAS (Lab Editing Film 1)! Siswa meng-ingest seluruh footage Short Movie ke 5 folder Drive D:, menyinkronkan audio eksternal memakai puncak gelombang Slate Clap (Klik Kanan > Synchronize Audio), merakit Assembly Cut hingga Fine Cut pas 3 menit (±15 detik) dengan prinsip Cutting on Action, lalu menghaluskan seluruh adegan percakapan memakai teknik wajib editor film: J-Cut dan L-Cut!",
     "videoReelPlaceholder": "/thumbnails/cover-s2-09.svg",
+    "slideDeck": {
+      "count": 10,
+      "basePath": "/assets/slides/s2-09",
+      "version": "20261214s2",
+      "pdfUrl": "/downloads/Pertemuan%209%20-%20S2%20(PAV).pdf?v=20261214s2",
+      "titles": [
+        "Cover: Lab Film 1, Sync Audio & J-Cut / L-Cut (Pertemuan 9 • Semester 2)",
+        "Apa itu Fine Cut? (Pas 3 Menit, Rapat, Dialog Mengalir)",
+        "Tiga Tahap Lab Film 1: Sync, Assembly → Fine Cut, J-Cut & L-Cut",
+        "Kebiasaan Amatir vs Standar Editor Film",
+        "Synchronize Audio Memakai Puncak Slate Clap",
+        "Cutting on Action: Potong Tepat di Tengah Gerakan",
+        "J-Cut (Audio Duluan) & L-Cut (Audio Berlanjut) dengan Alt + Drag",
+        "Assembly → Fine Cut Pas 3 Menit (02:45–03:15)",
+        "Brief Tugas S2-09: Timeline Fine Cut Short Movie 3 Menit dengan J-Cut & L-Cut",
+        "Penutup: Sync it Like a Pro!"
+      ]
+    },
     "directLinks": [
       {
         "title": "Slide Presentasi S2-09: Audio Sync, Cutting on Action & J-Cut / L-Cut",
@@ -2033,6 +2195,24 @@
     "level": "Menengah Lanjut • Lab Premiere Pro",
     "overview": "Minggu ke-5 blok Pra-SAS (Lab Editing Film 2)! Film pendek 3 menit benar-benar 'hidup' di tahap Sound Design. Siswa membangun 5 lapisan audio film di Premiere Pro: A1–A2 Dialog yang sudah dibersihkan (Audio Gain -6 dB, DeNoise, Essential Sound / Parametric EQ), A3 Wild Foley (langkah kaki, pintu, kertas) & Room Tone penambal sambungan (Constant Power), A4 Ambience atmosfer lokasi (-26 dB), serta A5 Musik Scoring yang mengikuti kurva emosi 3 babak (termasuk teknik dramatis 'Silence before Climax'!).",
     "videoReelPlaceholder": "/thumbnails/cover-s2-10.svg",
+    "slideDeck": {
+      "count": 10,
+      "basePath": "/assets/slides/s2-10",
+      "version": "20261214s2",
+      "pdfUrl": "/downloads/Pertemuan%2010%20-%20S2%20(PAV).pdf?v=20261214s2",
+      "titles": [
+        "Cover: Sound Design Film Pendek (Pertemuan 10 • Semester 2)",
+        "Apa itu Sound Design? (Film Terasa Hidup Seperti di Bioskop)",
+        "Lima Lapisan Audio Film: Dialog A, Dialog B, Foley, Ambience, Scoring",
+        "Kebiasaan Amatir vs Standar Sound Design Film",
+        "5 Lapisan Audio Film di Timeline (A1–A5) & Target Level",
+        "Dialog Polish: −6 dB, DeNoise & Constant Power (Ctrl + Shift + D)",
+        "Sinkron Wild Foley ke Frame Aksi & Ambience Bed −26 dB",
+        "Scoring Mengikuti Kurva Emosi 3 Babak + Silence Before Climax",
+        "Brief Tugas S2-10: Draft Short Movie 3 Menit dengan Sound Design 5 Track & Scoring",
+        "Penutup: Score it Like a Pro!"
+      ]
+    },
     "directLinks": [
       {
         "title": "Slide Presentasi S2-10: Sound Design 5 Lapisan & Emotional Scoring Film",
@@ -2175,6 +2355,24 @@
     "level": "Evaluasi SAS • Master Screening",
     "overview": "Garis finis Semester 2 (Minggu 6 dari 6 blok Pra-SAS)! Di Lab Editing Film 3 ini siswa naik level menggunakan Lumetri Scopes (Waveform & Vectorscope) untuk menyamakan eksposur & warna kulit antar-shot (Shot Matching), memasang Cinematic Film Look + subtle Vignette via Adjustment Layer, merancang Opening Title & Rolling End Credits profesional di Essential Graphics, melakukan Final QC & Master Export H.264 1080p, diikuti Kuis Pra-SAS di quiz.smkbinabangsa.biz.id dan Class Screening pemutaran film pendek!",
     "videoReelPlaceholder": "/thumbnails/cover-s2-11.svg",
+    "slideDeck": {
+      "count": 10,
+      "basePath": "/assets/slides/s2-11",
+      "version": "20261214s2",
+      "pdfUrl": "/downloads/Pertemuan%2011%20-%20S2%20(PAV).pdf?v=20261214s2",
+      "titles": [
+        "Cover: Proyek SAS, Cinematic Grading & Master Short Movie (Pertemuan 11 • Semester 2)",
+        "Apa itu Shot Matching? (Lumetri Scopes Anti Belang)",
+        "Empat Langkah Final: Scopes, Film Look, Credits, Master & Screening",
+        "Kebiasaan Amatir vs Standar Master Film Pendek",
+        "Lumetri Scopes: Waveform IRE & Vectorscope Skin Tone Line",
+        "Film Look: S-Curve, Creative Genre & Vignette di Adjustment Layer",
+        "Opening Title & Rolling End Credits di Essential Graphics (Roll)",
+        "Master Export H.264 1080p & Class Screening SAS",
+        "Brief PROYEK SAS (S2-11): Master Short Movie 3 Menit (.MP4 Full HD 1080p)",
+        "Penutup: Screen it Like a Pro!"
+      ]
+    },
     "directLinks": [
       {
         "title": "Slide Presentasi S2-11: Lumetri Scopes, Shot Matching, Credits & Screening SAS",

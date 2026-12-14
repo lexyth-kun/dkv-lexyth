@@ -1,5 +1,4 @@
 import lessons from '../data/syllabus.json' with { type: 'json' }
-import extras from '../data/library.json' with { type: 'json' }
 import { cover, titles, summaries } from '../data/covers.js'
 import { semesterOf, phaseOf, semesters, text } from '../data/portal.js'
 export function semesterControl(form = false, all = false) {
@@ -83,18 +82,5 @@ export function cta() {
  <a class="button line" href="/kumpul-tugas">Kumpul Tugas <span aria-hidden="true">↗</span></a></div></section>`
 }
 export function catalog() {
-  return `${curriculum(true)}
- <section class="archive wrap"><h2>Arsip PAV &amp; After Effects</h2>
- <p>Materi tambahan dari kelas produksi audio visual dan perangkat lunak.</p>
- ${extras
-   .map(
-     (x) => `<article><span class="index">${x.id.toUpperCase()}</span>
- <h3><a href="${x.url}">${text(x.title)} ↗</a></h3>
- <div class="quick">${x.video ? `<a href="${x.video}">YouTube ↗</a>` : ''}
- ${x.pdf ? `<a href="${x.pdf}">PDF ↗</a>` : ''}
- ${x.example ? `<a href="${x.example}">Contoh video ↗</a>` : ''}
- <button data-quiz="${x.id}">Kuis singkat</button>
- <a href="/kumpul-tugas?id=${x.id}">Kumpul tugas ↗</a></div></article>`,
-   )
-   .join('')}</section>`
+  return curriculum(true)
 }

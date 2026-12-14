@@ -21,7 +21,9 @@ export const milestoneTitles = {
   's2-05': 'Master ILM',
   's2-11': 'Master film pendek',
 }
-export const cover = (m) => (m.slideDeck ? m.heroImage : '/thumbnails/studio/' + m.id + '.webp')
+// Semester 2 decks keep their studio thumbnails; only Semester 1 decks use the PDF hero image.
+export const cover = (m) =>
+  m.slideDeck && !m.id.startsWith('s2-') ? m.heroImage : '/thumbnails/studio/' + m.id + '.webp'
 
 // A single readable line on the grid. Full subtitles stay in each lesson.
 export const summaries = {

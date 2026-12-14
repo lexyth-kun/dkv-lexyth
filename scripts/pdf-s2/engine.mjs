@@ -16,6 +16,7 @@ const CANVAS = '#F3F4F6'
 // Rich body text: **bold**, !!red!!, __white-on-blue chip__, line breaks with \n.
 export function rich(s) {
   return esc(s)
+    .replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g, '<span class="nw">$&</span>') // never break J-Cut, Close-Up…
     .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
     .replace(/!!(.+?)!!/g, '<span class="red">$1</span>')
     .replace(/__(.+?)__/g, '<span class="chip">$1</span>')
@@ -81,6 +82,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
 .abs{position:absolute}
 b{font-weight:700}
 .red{color:${RED}}
+.nw{white-space:nowrap}
 .chip{display:inline-block;background:${BLUE};color:#fff;border-radius:8px;padding:0 10px;font-weight:700}
 
 /* display titles */

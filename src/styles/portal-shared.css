@@ -245,32 +245,6 @@ button[aria-pressed='true']:after {
 .catalog .lessons {
   row-gap: 24px;
 }
-.archive {
-  padding-bottom: var(--section);
-}
-.archive h2 {
-  font-size: var(--medium);
-}
-.archive p {
-  color: var(--muted);
-  margin-block: 16px 32px;
-}
-.archive article {
-  display: grid;
-  grid-template-columns: 80px 1fr auto;
-  align-items: center;
-  gap: 16px;
-  border-block-start: 1px solid var(--line);
-  padding-block: 14px;
-}
-.archive h3 {
-  font-size: 1.1rem;
-  letter-spacing: -0.02em;
-}
-.archive h3 a {
-  display: flex;
-  align-items: center;
-}
 .field {
   display: flex;
   flex-direction: column;
@@ -408,12 +382,6 @@ button[aria-pressed='true']:after {
   .catalog .lessons {
     grid-template-columns: 1fr;
   }
-  .archive article {
-    grid-template-columns: 62px 1fr;
-  }
-  .archive .quick {
-    grid-column: 2;
-  }
 }
 @media (max-width: 768px) {
   .workspace,
@@ -461,12 +429,6 @@ button[aria-pressed='true']:after {
   }
   .caption strong {
     margin-block: 7px;
-  }
-  .archive article {
-    display: block;
-  }
-  .archive h3 {
-    margin-top: 10px;
   }
   .catalog .lesson > button {
     gap: 14px;

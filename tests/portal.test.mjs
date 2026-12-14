@@ -45,7 +45,7 @@ test('Sampul dan isi presentasi lokal sesuai pertemuan', () => {
       count += slides.length
     }
   }
-  assert.equal(count, 89)
+  assert.equal(count, 152)
   for (const sem of semesters)
     assert.equal(lessons.filter((m) => m.semester === 'sem' + sem.id).length, sem.count)
 })

@@ -31,7 +31,7 @@ export async function offline(browser) {
     console.log('Cache', keys)
     assert.ok(keys.includes('other-application'))
     assert.ok(!keys.includes('bb-static-bb-nexus-pwa-v46'))
-    assert.ok(keys.includes('bb-static-bb-nexus-pwa-v47'))
+    assert.ok(keys.includes('bb-static-bb-nexus-pwa-v48'))
     assert.ok((await ctx.cookies()).some((c) => c.name === 'session-check' && c.value === 'retained'))
     assert.ok(!requests.some((url) => url.endsWith('showreel.mp4')))
     const cacheTest = await page.evaluate(async () => {

@@ -35,7 +35,14 @@ test('15 rekaman silabus kelas XI (Sem 1 & Sem 2) sesuai ekstraksi', () => {
   const original = JSON.parse(legacy.split(',ys=')[1].split(';class Pl')[0]).filter(
     (m) => m.semester !== 'sem3',
   )
-  assert.deepEqual(meetings, original)
+  // Semester 2 records gain only the generated slideDeck (scripts/pdf-s2/build-s2-pdfs.mjs).
+  const withoutS2Decks = meetings.map((m) => {
+    if (m.semester !== 'sem2') return m
+    const { slideDeck, ...rest } = m
+    assert.ok(slideDeck, m.id + ' slideDeck')
+    return rest
+  })
+  assert.deepEqual(withoutS2Decks, original)
   assert.equal(meetings.length, 15)
   assert.equal(new Set(meetings.map((m) => m.id)).size, 15)
   assert.ok(meetings.every((m) => ['sem1', 'sem2'].includes(m.semester)))
@@ -73,11 +80,16 @@ for (const sem of [1, 2])
         ...m.assets.map((a) => a.downloadUrl),
       ].filter(Boolean))
         check(url)
-      if (sem === 1) {
-        assert.equal(m.slideDeck.titles.length, m.slideDeck.count)
-        check(m.slideDeck.pdfUrl)
-        m.slideDeck.titles.forEach((_, i) => check(slideUrl(m, i)))
-      } else assert.equal(m.directLinks[0].url, `/s${sem}-pertemuan-${i + 1}.html`)
+      assert.equal(m.slideDeck.titles.length, m.slideDeck.count)
+      check(m.slideDeck.pdfUrl)
+      m.slideDeck.titles.forEach((_, i) => check(slideUrl(m, i)))
+      if (sem === 2) {
+        assert.equal(m.directLinks[0].url, `/s${sem}-pertemuan-${i + 1}.html`)
+        assert.equal(m.slideDeck.basePath, '/assets/slides/' + m.id)
+        assert.equal(m.slideDeck.version, '20261214s2')
+        assert.equal(m.slideDeck.pdfUrl, `/downloads/Pertemuan%20${i + 1}%20-%20S2%20(PAV).pdf?v=20261214s2`)
+        assert.equal(m.slideDeck.count, 10)
+      }
     }
   })
 test('Katalog PAV, AE dan menu', () => {

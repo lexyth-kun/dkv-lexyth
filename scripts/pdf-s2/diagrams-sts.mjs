@@ -471,12 +471,12 @@ ${L(118, 62, 150, 92, { stroke: R, sw: 5 })}${L(150, 62, 118, 92, { stroke: R, s
   return svg(w, h, body)
 }
 
-export function exportDialog(w = 761, h = 622) {
+export function exportDialog(w = 761, h = 622, o = {}) {
   const fields = [
     ['Format', 'H.264'],
     ['Preset', 'Match Source – High Bitrate'],
-    ['Output Name', 'STS_ILM_Kelas_NamaKelompok.mp4'],
-    ['Lokasi', 'D:\\ILM_Kelas_Kelompok\\05_Exports'],
+    ['Output Name', o.name || 'STS_ILM_Kelas_NamaKelompok.mp4'],
+    ['Lokasi', o.loc || 'D:\\ILM_Kelas_Kelompok\\05_Exports'],
     ['Video', '1920 × 1080 • 30 fps'],
   ]
   const a = 60,
@@ -485,7 +485,7 @@ export function exportDialog(w = 761, h = 622) {
 ${Rc(a, 78, b - a, 42, { r: 8, fill: LB })}${Rc(a + 6, 84, b - a - 12, 30, { r: 6, fill: B, opacity: 0.85 })}
 ${L(a + 6, 70, a + 6, 128, { sw: 5 })}${L(b - 6, 70, b - 6, 128, { sw: 5 })}
 ${keycap(a - 20, 132, 'I', { size: 17, h: 34, w: 38 })}${keycap(b - 18, 132, 'O', { size: 17, h: 34, w: 38 })}
-${T((a + b) / 2, 104, 'rentang 00:00 → akhir layar penutup', { size: 15, weight: 800, fill: W, anchor: 'middle' })}
+${T((a + b) / 2, 104, o.range || 'rentang 00:00 → akhir layar penutup', { size: 15, weight: 800, fill: W, anchor: 'middle' })}
 ${Rc(32, 188, w - 64, 340, { r: 14, fill: W, stroke: B, sw: 3 })}
 ${Rc(32, 188, w - 64, 46, { r: 14, fill: B })}${Rc(32, 214, w - 64, 20, { fill: B })}${T(52, 218, 'Export Settings', { size: 18, weight: 800, fill: W })}
 ${fields
