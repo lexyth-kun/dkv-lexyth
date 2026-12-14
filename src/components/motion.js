@@ -1,9 +1,10 @@
-import { $, $$, reduced, yieldTask } from './shell.js'
+import { $, $$, yieldTask } from './shell.js'
+import { headline } from './reveals.js'
 
 function preload() {
   const loader = $('.loader')
   try {
-    if (reduced.matches || location.hash || sessionStorage.getItem('dkv-intro')) return
+    if (location.hash || sessionStorage.getItem('dkv-intro')) return
     sessionStorage.setItem('dkv-intro', '1')
   } catch {
     return
@@ -24,90 +25,90 @@ function preload() {
     })
   }
   loader.hidden = false
-  loader
-    .animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], {
-      delay: 775,
-      duration: 210,
-      fill: 'forwards',
-      easing: 'ease-out',
-    })
-    .finished.then(() => loader.remove())
-  setTimeout(() => loader.remove(), 1050)
-  addEventListener('keydown', () => loader.remove(), { once: true })
+  const start = 830
+  headline($('.hero'), start)
+  loader.animate([{ transform: 'none' }, { transform: 'translateY(-100%)' }], {
+    delay: 775,
+    duration: 460,
+    fill: 'forwards',
+    easing: 'cubic-bezier(.76,0,.24,1)',
+  }).onfinish = () => loader.remove()
+  setTimeout(() => loader.remove(), 1400)
+  return performance.timeOrigin + performance.now() + start
 }
-export async function motion() {
-  preload()
-  const root = document.documentElement,
-    button = $('#motion')
-  let paused = reduced.matches,
-    stage,
-    queued = false
-  const scenes = $$('[data-scene]')
+
+const clamp = (t) => Math.max(0, Math.min(1, t))
+
+export function motion(schedule, initiallyPaused) {
   const cue = $('.cue'),
-    reel = $('.reel-frame'),
+    reel = $('.reel'),
+    frame = $('.reel-frame'),
+    manifesto = $('.manifesto'),
     lines = $$('.manifest-line span'),
-    deck = $('.studio')
-  function frame() {
-    queued = false
-    const h = innerHeight
-    const clamp = (t) => Math.min(1, Math.max(0, t))
-    const r = $('.reel').getBoundingClientRect()
-    const m = $('.manifesto').getBoundingClientRect()
-    const d = deck.getBoundingClientRect()
-    // Retire the link before the fixed controls cover it.
-    const hideCue = r.top < 140
-    if (cue.hidden !== hideCue) cue.hidden = hideCue
-    const p = paused ? 1 : clamp((h - r.top) / (0.85 * h))
-    reel.style.setProperty('--reel-scale', 0.76 + 0.24 * p)
-    reel.style.setProperty('--crop', (1 - p) * 24 + 'px')
-    lines.forEach((line, i) => {
-      line.style.transform = `translateY(${paused ? 0 : 105 * (1 - clamp((h - m.top) / (0.56 * h) - 0.08 * i))}%)`
-    })
-    const active = Math.min(3, Math.floor(clamp(-d.top / (d.height - h)) * 4))
-    $$('.studio li').forEach((el, i) => el.classList.toggle('current', !paused && i === active))
-    stage?.update(paused, active)
+    deck = $('.studio'),
+    pillars = $$('.pillars li')
+  let opening = initiallyPaused ? 0 : preload()
+  let stage,
+    loading = false,
+    expansion = 0
+  function settle() {
+    opening = 0
+    $('.loader')?.remove()
+    for (const key of ['--reel-scale', '--crop', '--settled']) frame.style.removeProperty(key)
+    for (const line of lines) line.style.removeProperty('transform')
+    for (const li of pillars) li.classList.remove('current')
   }
-  function schedule() {
-    if (!queued) {
-      queued = true
-      requestAnimationFrame(frame)
+  async function loadStage() {
+    if (loading || !navigator.onLine) return
+    loading = true
+    await yieldTask()
+    if (document.readyState !== 'complete')
+      await new Promise((resolve) => addEventListener('load', resolve, { once: true }))
+    try {
+      const { createStage } = await import('../webgl/stage.js')
+      stage = createStage($$('[data-scene]'), schedule)
+      schedule()
+      addEventListener('pagehide', (e) => {
+        if (!e.persisted) stage.dispose()
+      })
+    } catch {
+      document.documentElement.classList.add('static-art')
     }
   }
-  function sync(value, initial = false) {
-    paused = value
-    root.classList.toggle('paused', paused)
-    button.setAttribute('aria-label', paused ? 'Putar gerakan' : 'Jeda gerakan')
-    button.firstElementChild.className = paused ? 'play-symbol' : 'pause-symbol'
-    if (!initial) schedule()
-  }
-  button.onclick = () => sync(!paused)
-  reduced.onchange = (e) => sync(e.matches)
-  sync(paused, true)
-  // Observe after layout instead of forcing a synchronous measurement on first paint.
+  addEventListener('keydown', () => $('.loader')?.remove(), { once: true })
   const visibility = new IntersectionObserver(schedule)
-  visibility.observe($('.reel'))
-  visibility.observe(deck)
-  addEventListener('scroll', schedule, { passive: true })
-  addEventListener('resize', schedule)
-  const low =
-    navigator.connection?.saveData || navigator.deviceMemory <= 2 || navigator.hardwareConcurrency < 2
-  if (low || paused || !navigator.onLine) {
-    button.hidden = true
-    sync(true, true)
-    return
-  }
-  await yieldTask()
-  if (document.readyState !== 'complete')
-    await new Promise((resolve) => addEventListener('load', resolve, { once: true }))
-  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
-  try {
-    const { createStage } = await import('../webgl/stage.js')
-    stage = await createStage(scenes)
-    schedule()
-    addEventListener('pagehide', (e) => {
-      if (!e.persisted) stage.dispose()
-    })
-  } catch {
-    root.classList.add('static-art')
+  for (const el of [reel, manifesto, deck]) visibility.observe(el)
+  return {
+    settle,
+    sleep: () => stage?.sleep(),
+    measure(height, paused, blocked) {
+      const top = reel.getBoundingClientRect().top
+      const hideCue = top < 140
+      if (paused || blocked)
+        return () => {
+          cue.hidden = hideCue
+        }
+      const m = manifesto.getBoundingClientRect()
+      const d = deck.getBoundingClientRect()
+      const progress = clamp((height - top) / (0.85 * height))
+      expansion += (progress - expansion) * 0.24
+      if (Math.abs(expansion - progress) < 0.001) expansion = progress
+      else schedule()
+      const active = Math.min(3, Math.floor(clamp(-d.top / Math.max(1, d.height - height)) * 4))
+      const render = stage?.measure(active, opening)
+      return () => {
+        if (!loading) loadStage()
+        if (cue.hidden !== hideCue) cue.hidden = hideCue
+        frame.style.setProperty('--reel-scale', 0.76 + 0.24 * expansion)
+        frame.style.setProperty('--crop', (1 - expansion) * 32 + 'px')
+        frame.style.setProperty('--settled', clamp((expansion - 0.52) / 0.48))
+        lines.forEach((line, i) => {
+          const shift = 105 * (1 - clamp((height - m.top) / (0.56 * height) - 0.08 * i))
+          line.style.transform = shift ? `translateY(${shift}%)` : 'none'
+        })
+        pillars.forEach((li, i) => li.classList.toggle('current', i === active))
+        render?.()
+      }
+    },
   }
 }

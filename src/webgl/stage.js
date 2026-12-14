@@ -1,75 +1,66 @@
 // DOM stays here. The transferable canvas lets the worker compile shaders and
 // draw frames without blocking the student's scrolling, typing or media controls.
-export function createStage(slots) {
+export function createStage(slots, schedule) {
   const canvas = document.createElement('canvas')
   canvas.setAttribute('aria-hidden', 'true')
   if (!canvas.transferControlToOffscreen || !navigator.onLine) throw Error('Gunakan gambar statis')
   const worker = new Worker(document.querySelector('[data-renderer]').dataset.renderer, { type: 'module' })
   const surface = canvas.transferControlToOffscreen()
   let active,
-    paused = false,
-    pillar = 0,
-    disposed = false,
-    observed = false
-  const observer = new IntersectionObserver(updateScene)
-  const resize = new ResizeObserver(updateScene)
-  function updateScene() {
+    sleeping = true,
+    disposed = false
+  const observer = new IntersectionObserver(schedule)
+  const resize = new ResizeObserver(schedule)
+  function sleep() {
+    if (!sleeping && !disposed) worker.postMessage({ type: 'sleep' })
+    sleeping = true
+  }
+  function measure(pillar, opening) {
     if (disposed) return
+    let rect
     const next = slots.find((el) => {
-      const r = el.getBoundingClientRect()
-      return r.bottom > 0 && r.top < innerHeight
+      rect = el.getBoundingClientRect()
+      return rect.bottom > 0 && rect.top < innerHeight
     })
-    if (active !== next) {
-      if (active) {
-        active.classList.remove('live')
-        resize.unobserve(active)
+    const width = next?.clientWidth,
+      height = next?.clientHeight
+    const view = width &&
+      height && {
+        type: 'view',
+        width,
+        height,
+        dpr: Math.min(2, devicePixelRatio, 1650 / Math.max(width, height)),
+        mode: next.dataset.scene,
+        pillar,
+        opening,
+        offset: (rect.top + rect.height / 2 - innerHeight / 2) / innerHeight,
+        scroll: scrollY,
+      }
+    return () => {
+      if (active !== next) {
+        active?.classList.remove('live')
         canvas.remove()
+        active = next
+        active?.append(canvas)
       }
-      active = next
-      if (active) {
-        active.append(canvas)
-        resize.observe(active)
-      }
+      if (!view) return sleep()
+      sleeping = false
+      worker.postMessage(view)
     }
-    if (!active || document.hidden || document.querySelector('dialog[open]')) {
-      worker.postMessage({ type: 'sleep' })
-      return
-    }
-    const rect = active.getBoundingClientRect()
-    const width = active.clientWidth,
-      height = active.clientHeight
-    if (!width || !height) return
-    const dpr = Math.min(2, devicePixelRatio, 1650 / Math.max(width, height))
-    worker.postMessage({
-      type: 'view',
-      width,
-      height,
-      dpr,
-      mode: active.dataset.scene,
-      paused,
-      pillar,
-      offset: (rect.top + rect.height / 2 - innerHeight / 2) / innerHeight,
-      scroll: scrollY,
-    })
   }
   function pointer(e) {
-    if (active && !paused && !disposed)
+    if (!sleeping && !disposed)
       worker.postMessage({
         type: 'point',
         x: (e.clientX / innerWidth) * 2 - 1,
         y: (e.clientY / innerHeight) * 2 - 1,
       })
   }
-  const dialogs = new MutationObserver((records) => {
-    if (records.some((r) => r.target.tagName === 'DIALOG')) updateScene()
-  })
   function dispose() {
     if (disposed) return
     disposed = true
     observer.disconnect()
     resize.disconnect()
-    dialogs.disconnect()
-    document.removeEventListener('visibilitychange', updateScene)
     removeEventListener('pointermove', pointer)
     active?.classList.remove('live')
     canvas.remove()
@@ -82,20 +73,10 @@ export function createStage(slots) {
   }
   worker.onerror = dispose
   worker.postMessage({ type: 'init', surface }, [surface])
-  slots.forEach((el) => observer.observe(el))
-  dialogs.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] })
-  addEventListener('pointermove', pointer, { passive: true })
-  document.addEventListener('visibilitychange', updateScene)
-  return {
-    update(stop, index) {
-      if (disposed) return
-      if (!observed || !stop || !paused) {
-        paused = stop
-        pillar = index
-        observed = true
-        updateScene()
-      }
-    },
-    dispose,
+  for (const el of slots) {
+    observer.observe(el)
+    resize.observe(el)
   }
+  addEventListener('pointermove', pointer, { passive: true })
+  return { measure, sleep, dispose }
 }

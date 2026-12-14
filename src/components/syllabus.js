@@ -1,15 +1,18 @@
 import { $, $$, notify } from './shell.js'
+import { replay } from './reveals.js'
 import { semesterOf, semesters } from '../data/portal.js'
 export function syllabus() {
   const controls = $$('.semesters button')
   const list = $$('.lesson')
-  let current
+  let current,
+    ready = false
   function filter(phase) {
     let index = 0
     for (const el of list) {
       el.hidden = Number(el.dataset.term) !== current || (phase !== -1 && Number(el.dataset.phase) !== phase)
       if (!el.hidden) el.classList.toggle('offset', ++index % 2 === 0)
     }
+    if (ready) replay(list.filter((el) => !el.hidden))
     $$('.phases button').forEach((btn, i) => btn.setAttribute('aria-pressed', i === phase + 1))
   }
   function choose(id) {
@@ -41,6 +44,7 @@ export function syllabus() {
     sem = Number(query.get('sem')),
     id = query.get('id')
   choose(id ? semesterOf(id) : [1, 2].includes(sem) ? sem : 2)
+  ready = true
   let opening = false
   document.addEventListener('click', async (event) => {
     const btn = event.target.closest('[data-meeting],[data-quiz]')

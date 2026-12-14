@@ -82,6 +82,13 @@ for (const sem of [1, 2])
   })
 test('Katalog PAV, AE dan menu', () => {
   assert.equal(library.length, 12)
+  assert.deepEqual(navigation, [
+    ['Beranda', '/'],
+    ['Katalog Materi', '/materi-siswa'],
+    ['Tentang & Mentor', '/about/'],
+    ['Kumpul Tugas', '/kumpul-tugas'],
+    ['RuangKuis', '/quiz'],
+  ])
   assert.equal(Object.keys(tasks).length, 23)
   assert.ok(!tasks['dkvx-01'])
   assert.ok(!Object.keys(tasks).some((k) => k.startsWith('s3-')))

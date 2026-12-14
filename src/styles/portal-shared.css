@@ -35,12 +35,18 @@
 .segments {
   display: flex;
   align-items: stretch;
-  padding: 5px;
+  --pad: 5px;
+  --gap: 3px;
+  --count: 2;
+  --slot: 0;
+  padding: var(--pad);
   background: var(--frost);
   border-radius: 16px;
-  gap: 3px;
+  gap: var(--gap);
+  position: relative;
 }
 .segments button {
+  position: relative;
   flex: 1;
   min-width: 0;
   line-height: 1.2;
@@ -142,6 +148,7 @@ button[aria-pressed='true']:after {
 /* Reserve six staggered rows, or eleven on a phone, until the list approaches. */
 .featured .lessons {
   content-visibility: auto;
+  overflow-clip-margin: 10px;
   contain-intrinsic-height: auto calc(193vw + 980px);
 }
 @media (max-width: 768px) {
@@ -160,7 +167,8 @@ button[aria-pressed='true']:after {
   margin: -8px;
 }
 .lesson.offset {
-  transform: translateY(6vw);
+  position: relative;
+  top: 6vw;
 }
 .lesson > button {
   display: block;
@@ -211,7 +219,7 @@ button[aria-pressed='true']:after {
   display: none;
 }
 .catalog .lesson.offset {
-  transform: none;
+  top: 0;
 }
 .catalog .lesson > button {
   display: grid;
@@ -320,18 +328,74 @@ button[aria-pressed='true']:after {
   font-size: 0.93rem;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .phases button:after,
-  .class-filter button:after,
-  .cover,
-  .cover img {
-    transition: transform 0.55s var(--ease);
+  html.anim-ready:not(.paused) :is(.phases, .class-filter) button::after {
+    transition: transform 0.38s var(--rise);
   }
-  @media (hover: hover) {
-    .lesson > button:hover .cover img {
-      transform: scale(1.05);
+  .segments:has(> button:nth-child(3)) {
+    --count: 3;
+  }
+  .segments:has(> button:nth-child(2)[aria-pressed='true']) {
+    --slot: 1;
+  }
+  .segments:has(> button:nth-child(3)[aria-pressed='true']) {
+    --slot: 2;
+  }
+  html.anim-ready:not(.paused) .segments:has([aria-pressed='true'])::before {
+    content: '';
+    position: absolute;
+    inset: var(--pad) auto var(--pad) var(--pad);
+    width: calc((100% - var(--pad) * 2 + var(--gap)) / var(--count) - var(--gap));
+    border-radius: 12px;
+    background: var(--blue);
+    pointer-events: none;
+    transform: translateX(calc(var(--slot) * (100% + var(--gap)))) scaleX(var(--stretch, 1));
+    transition: transform 0.38s var(--rise);
+  }
+  .segments:has(button:active) {
+    --stretch: 1.035;
+  }
+  html.anim-ready:not(.paused) .segments button[aria-pressed='true'] {
+    background: transparent;
+  }
+  html.anim-ready:not(.paused) .cover img {
+    scale: 1.06;
+  }
+  html.anim-ready:not(.paused) .featured .cover img {
+    scale: 1.12;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html.anim-ready:not(.paused) :is(.cover, .caption strong) {
+      transition: transform 0.46s var(--rise);
     }
-    .lesson > button:hover .cover {
-      transform: translateY(-5px);
+    html.anim-ready:not(.paused) .cover img {
+      transition:
+        scale 0.55s var(--rise),
+        translate 0.38s var(--rise);
+    }
+    html.anim-ready:not(.paused) .cover {
+      position: relative;
+    }
+    html.anim-ready:not(.paused) .cover::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 4px;
+      background: var(--blue);
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 0.42s var(--rise);
+    }
+    html.anim-ready:not(.paused) .lesson > button:hover .cover img {
+      scale: 1.16;
+    }
+    html.anim-ready:not(.paused) .lesson > button:hover .cover {
+      transform: translateY(-6px);
+    }
+    html.anim-ready:not(.paused) .lesson > button:hover .cover::after {
+      transform: scaleX(1);
+    }
+    html.anim-ready:not(.paused) .lesson > button:hover .caption strong {
+      transform: translateX(4px);
     }
   }
 }
@@ -387,7 +451,7 @@ button[aria-pressed='true']:after {
     row-gap: 52px;
   }
   .lesson.offset {
-    transform: none;
+    top: 0;
   }
   .lesson {
     contain-intrinsic-size: auto calc(62.5vw + 95px);

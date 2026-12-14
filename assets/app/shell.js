@@ -1,13 +1,13 @@
 self.PORTAL_ASSETS = [
-  "/assets/app/chunk-E4W4BJUM.js",
-  "/assets/app/chunk-I4NPNIV5.js",
+  "/assets/app/chunk-C6O73FOE.js",
+  "/assets/app/chunk-CX2RMVOD.js",
+  "/assets/app/chunk-DAWBDLXR.js",
   "/assets/app/chunk-JXEE4SRH.js",
-  "/assets/app/chunk-KQD46E3K.js",
-  "/assets/app/chunk-U24QUAUI.js",
-  "/assets/app/chunk-V3PNELZC.js",
-  "/assets/app/database-tugas-YQXX2AGI.js",
-  "/assets/app/index-OXUOO7IW.js",
-  "/assets/app/kumpul-tugas-C5C4B4R5.js",
-  "/assets/app/main-2DAKXDGC.css",
-  "/assets/app/materi-siswa-3NMTINZB.js"
+  "/assets/app/chunk-TA6FTI4P.js",
+  "/assets/app/chunk-VI52FG5N.js",
+  "/assets/app/database-tugas-TPIMBMDG.js",
+  "/assets/app/index-RDRUACU2.js",
+  "/assets/app/kumpul-tugas-KXGJ3X4F.js",
+  "/assets/app/main-EGMNPLBW.css",
+  "/assets/app/materi-siswa-KXQM3JFV.js"
 ];
