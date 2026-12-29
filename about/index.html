@@ -1,163 +1,235 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Tentang Kak Adrian • Portal DKV SMK Bina Bangsa</title>
-  <meta name="description" content="Profil Kak Adrian (Adrian Ali Muthi, S.Ds), mentor Editing Audio &amp; Video kelas XI DKV SMK Bina Bangsa, dengan eksplorasi visual 3D interaktif, keahlian utama, dan silabus praktikum." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Tentang Adrian Ali Muthi | Portal DKV SMK Bina Bangsa</title>
+  <meta name="description" content="Adrian Ali Muthi, guru DKV kelas 10 dan 11 SMK Bina Bangsa yang juga merancang desain, video, dan website untuk klien." />
   <meta name="theme-color" content="#000000" />
+  <link rel="canonical" href="https://dkv.smkbinabangsa.biz.id/about/" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="preload" as="image" href="/about/assets/logo.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="/about/dist/about.bundle.css?v=20261126e" />
+  <link rel="preload" as="font" type="font/woff2" href="/about/assets/fonts/host-grotesk-latin-wght-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="/about/dist/about.bundle.css?v=20261230a" />
+  <script>
+    // Gerak hanya menyala bila pengunjung tidak memintanya dikurangi.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('mo', 'wait')
+  </script>
 </head>
-<body data-surface="black">
-  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+<body>
+  <a class="skip" href="#isi">Lewati ke isi halaman</a>
 
-  <!-- Preloader: Pure Black, Centered Logo & Bar, Bottom-Left Giant Odometer Counter -->
-  <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Memuat halaman Tentang DKV">
-    <div class="preloader-center">
-      <img
-        src="/about/assets/logo.webp"
-        alt="Logo SMK Bina Bangsa Portal DKV"
-        width="84"
-        height="84"
-        fetchpriority="high"
-        decoding="sync"
-        class="preloader-logo"
-      />
-      <div class="preloader-bar-track" aria-hidden="true">
-        <div id="preloaderBar" class="preloader-bar-fill"></div>
-      </div>
-      <p id="preloaderLabel" class="preloader-label">MEMUAT STUDIO DKV</p>
-    </div>
-    <div class="preloader-counter-wrap" aria-hidden="true">
-      <span id="preloaderCounter" class="preloader-counter">000</span>
-    </div>
+  <div class="pre" id="pre" role="status" aria-label="Memuat halaman">
+    <span class="pre-mark" aria-hidden="true"><i></i><i></i></span>
+    <span class="pre-num" id="preNum" aria-hidden="true">0</span>
   </div>
 
-  <!-- Shared Fixed Fullscreen WebGL / Canvas Stage -->
-  <div id="webglStage" class="webgl-stage" aria-hidden="true">
-    <canvas id="webglCanvas" class="webgl-canvas"></canvas>
-  </div>
+  <div class="stage" aria-hidden="true"><canvas id="stage"></canvas></div>
 
-  <!-- Fixed Inverting Header (Inverts color automatically across Black / Electric Blue / White) -->
-  <header id="siteHeader" class="site-header" data-header-theme="dark">
-    <a id="headerBrand" class="brand-wordmark" href="/" aria-label="DKV Lexyth, kembali ke Beranda">LEXYTH</a>
-
-    <div class="header-controls">
-      <button
-        id="motionToggleBtn"
-        type="button"
-        class="header-circle-btn"
-        aria-label="Jeda animasi latar"
-        aria-pressed="false"
-        title="Jeda atau lanjutkan animasi latar"
-      >
-        <svg class="icon-pause" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <rect x="4" y="3" width="2.5" height="10" fill="currentColor" />
-          <rect x="9.5" y="3" width="2.5" height="10" fill="currentColor" />
-        </svg>
-        <svg class="icon-play" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <polygon points="5,3 13,8 5,13" fill="currentColor" />
-        </svg>
+  <header class="top" id="top">
+    <a class="brand" href="/" aria-label="Adrian, kembali ke beranda Portal DKV">ADRIAN</a>
+    <div class="top-btns">
+      <button class="btn-round" id="sound" type="button" aria-pressed="false" aria-label="Nyalakan suara latar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="soundPath" d="M3 12H21" /></svg>
       </button>
-
-      <button
-        id="soundToggleBtn"
-        type="button"
-        class="header-circle-btn"
-        aria-label="Aktifkan suara latar"
-        aria-pressed="false"
-        title="Suara latar studio"
-      >
-        <span class="sound-bars" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </span>
-      </button>
-
-      <a id="headerContactBtn" class="header-pill header-pill-dark" href="#kontak">
-        <span class="pill-text">HUBUNGI</span>
-        <span class="pill-dot" aria-hidden="true"></span>
-      </a>
-
-      <button
-        id="menuToggleBtn"
-        type="button"
-        class="header-pill header-pill-light"
-        aria-expanded="false"
-        aria-controls="floatingMenuCard"
-      >
-        <span id="menuToggleText" class="pill-text">MENU</span>
-        <span class="pill-dots" aria-hidden="true"><span></span><span></span></span>
-      </button>
+      <a class="pill pill-dark" href="#kontak"><span>HUBUNGI</span><i></i></a>
+      <button class="pill pill-light" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span>MENU</span><i></i><i></i></button>
     </div>
-
-    <!-- Floating Rounded White Dropdown Menu Card (NOT fullscreen) -->
-    <nav
-      id="floatingMenuCard"
-      class="menu-dropdown"
-      aria-label="Navigasi utama Portal DKV"
-      hidden
-    >
-      <ul id="menuLinksList" class="menu-links-list"></ul>
-      <div class="menu-dropdown-meta">
-        <img src="/about/assets/logo.webp" alt="" width="24" height="24" class="menu-meta-logo" aria-hidden="true" />
-        <span id="menuMetaNote">SMK Bina Bangsa • XI DKV</span>
-      </div>
+    <nav class="menu" id="menu" aria-label="Menu utama" hidden>
+      <ul>
+        <li><a href="/">BERANDA</a></li>
+        <li><a href="/about/" aria-current="page">TENTANG</a></li>
+        <li><a href="/materi-siswa">MATERI</a></li>
+        <li><a href="/kumpul-tugas">KUMPUL TUGAS</a></li>
+      </ul>
+      <button class="menu-motion" id="motion" type="button" aria-pressed="false">Jeda gerak latar</button>
     </nav>
   </header>
 
-  <div id="menuBackdrop" class="menu-backdrop" hidden aria-hidden="true"></div>
+  <div class="rail" aria-hidden="true"><i id="rail"></i></div>
 
-  <!-- Main Scroll Document -->
-  <main id="main-content" class="about-main">
-    <div id="dataStateBanner" class="state-banner" role="alert" hidden></div>
+  <main id="isi">
+    <section class="who" id="siapa" aria-label="Siapa Adrian">
+      <div class="who-pin">
+        <div class="halo" aria-hidden="true"></div>
+        <div class="plus" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
-    <!-- M1: HERO PINNED SECTION (#000000) -->
-    <section id="sec-hero" class="sec sec-hero" data-theme-section="hero" aria-label="Pembuka Tentang DKV">
-      <div class="hero-pin-viewport">
-        <div class="hero-crosshairs" aria-hidden="true">
-          <span>+</span><span>+</span><span>+</span><span>+</span><span>+</span>
+        <div class="intro">
+          <h1 class="intro-l">
+            <span class="ln"><span>SAYA</span></span>
+            <span class="ln name"><span class="name-slot">ADRIAN</span></span>
+            <span class="ln"><span>GURU DKV DAN</span></span>
+            <span class="ln"><span><em>PERANCANG WEB</em></span></span>
+          </h1>
+          <p class="intro-r">
+            <span class="ln"><span><em>MERANCANG VISUAL</em></span></span>
+            <span class="ln"><span><em>SEJAK TAHUN 2017</em></span></span>
+          </p>
+          <span class="big" id="big" aria-hidden="true">ADRIAN</span>
+          <span class="cue" id="cue">GULIR UNTUK MENJELAJAH</span>
         </div>
 
-        <div class="hero-stage hero-stage-intro">
-          <p id="heroKicker" class="hero-kicker">PORTAL DKV • SMK BINA BANGSA</p>
-          <div class="hero-giant-wordmark" aria-hidden="true">LEXYTH</div>
+        <div class="det">
+          <p class="det-t">
+            <span class="dl"><em>Guru yang masih</em> ikut</span>
+            <span class="dl">mengerjakan desain,</span>
+            <span class="dl">video, dan website klien,</span>
+          </p>
+          <p class="det-b">
+            <span class="dl">supaya materi di kelas</span>
+            <span class="dl">sama dengan pekerjaan</span>
+            <span class="dl">yang sebenarnya.</span>
+          </p>
         </div>
 
-        <div class="hero-stage hero-stage-one">
-          <h1 id="heroHeadlinePrimary" class="hero-headline-primary"></h1>
-        </div>
-
-        <div class="hero-stage hero-stage-two">
-          <div class="hero-stage-two-inner">
-            <h2 id="heroHeadlineSecondary" class="hero-headline-secondary"></h2>
-            <p id="heroSubcopy" class="hero-subcopy"></p>
-          </div>
-        </div>
-
-        <div class="hero-bottom-bar">
-          <span class="hero-meta-tag">XI DKV • EDITING AUDIO &amp; VIDEO</span>
-          <a href="#sec-team" class="hero-scroll-cue" id="heroScrollCue">
-            <span id="heroScrollCueText">SCROLL TO EXPLORE</span>
-            <span class="hero-scroll-line" aria-hidden="true"></span>
-          </a>
+        <div class="team" id="peran">
+          <h2 class="team-h">PERAN</h2>
+          <span class="tk tk-a" aria-hidden="true"></span>
+          <span class="tk tk-b" aria-hidden="true"></span>
+          <span class="tk tk-c" aria-hidden="true"></span>
+          <span class="team-no" aria-hidden="true">[[<b id="roleNo">001</b>]]</span>
+          <ol class="roles">
+            <li class="on" data-g="G"><strong>Guru DKV</strong><span>SMK Bina Bangsa, kelas 10 dan 11</span></li>
+            <li data-g="D"><strong>Desainer grafis</strong><span>Konten media sosial, poster, dan identitas visual</span></li>
+            <li data-g="V"><strong>Editor video</strong><span>Reels promosi dan visual panggung</span></li>
+            <li data-g="W"><strong>Perancang web</strong><span>Dari rancangan tampilan sampai situsnya tayang</span></li>
+          </ol>
+          <span class="role-bar" aria-hidden="true"><i id="roleBar"></i></span>
+          <span class="glyph" id="glyph" aria-hidden="true"></span>
+          <p class="team-p">Keempatnya saling mengisi. Pekerjaan klien menjadi contoh nyata di kelas, dan kelas menjadi tempat membongkar cara membuatnya, dari ide pertama sampai karya siap tayang.</p>
+          <button class="next-role" id="nextRole" type="button" aria-label="Lihat peran berikutnya">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16H27M18 7l9 9-9 9" /></svg>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- Mount slots for M2–M6 sections (populated progressively per milestone) -->
-    <div id="sectionsMount"></div>
+    <section class="brands" aria-labelledby="h-merek">
+      <div class="brands-h">
+        <h2 id="h-merek" class="h2" data-split>MEREK YANG PERNAH DIGARAP</h2>
+        <p class="note">Usaha yang pernah memakai desain, video, atau website buatan saya.</p>
+      </div>
+      <ul class="sr">
+        <li>Lenos Skin Clinic</li><li>Canio</li><li>Aquanest</li><li>Mandalia Clinic</li><li>DJ BoboBoyz</li><li>Batik Putera Ningrat</li><li>ZAELZO</li><li>CILPA</li><li>Kunproduction</li><li>SMK Bina Bangsa</li>
+      </ul>
+      <div class="rows" id="rows" aria-hidden="true"></div>
+    </section>
+
+    <section class="award" id="karya">
+      <div class="words" id="words" aria-hidden="true">
+        <span>GURU DKV</span><span><em>DESAINER</em></span><span>MULTI</span><span>DISIPLIN</span><span><em>PEMBUAT</em></span><span class="last">KARYA</span>
+      </div>
+      <div class="tbl">
+        <div class="tbl-h">
+          <h2 class="h2" data-split>KARYA KLIEN</h2>
+          <p class="cnt"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1v30M1 16h30M5.4 5.4l21.2 21.2M26.6 5.4L5.4 26.6" stroke-width="5" /></svg><b data-count="51">51</b></p>
+        </div>
+        <dl class="grp">
+          <div><dt>Lenos Skin Clinic</dt><dd><b>006</b>Desain media sosial</dd><dd><b>003</b>Reels</dd><dd><b>001</b><a href="https://lenosskin.biz.id" target="_blank" rel="noopener">Website</a></dd></div>
+          <div><dt>Canio</dt><dd><b>006</b>Desain katalog</dd><dd><b>003</b>Reels</dd><dd><b>001</b><a href="https://canio.biz.id" target="_blank" rel="noopener">Website</a></dd></div>
+          <div><dt>Aquanest</dt><dd><b>006</b>Desain kampanye</dd><dd><b>002</b>Reels</dd></div>
+          <div><dt>Mandalia Clinic</dt><dd><b>006</b>Konten edukasi</dd><dd><b>002</b>Reels</dd></div>
+          <div><dt>DJ BoboBoyz</dt><dd><b>004</b>Visual panggung</dd><dd><b>002</b>Reels</dd><dd><b>001</b><a href="https://boboboyz.biz.id" target="_blank" rel="noopener">Website</a></dd></div>
+          <div><dt>Batik Putera Ningrat</dt><dd><b>003</b>Potret produk</dd><dd><b>003</b>Reels</dd></div>
+          <div><dt>ZAELZO</dt><dd><b>001</b><a href="https://zaelzo.biz.id" target="_blank" rel="noopener">Website</a></dd></div>
+          <div><dt>CILPA</dt><dd><b>001</b><a href="https://cilpa.biz.id" target="_blank" rel="noopener">Website</a></dd></div>
+        </dl>
+
+        <div class="tbl-h">
+          <h2 class="h2" data-split>SITUS BUATAN SENDIRI</h2>
+          <p class="cnt"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0c1.5 11 5 14.5 16 16-11 1.5-14.5 5-16 16-1.5-11-5-14.5-16-16C11 14.5 14.5 11 16 0Z" fill="currentColor" stroke="none" /></svg><b data-count="5">05</b></p>
+        </div>
+        <ul class="lst">
+          <li><a href="/">Portal DKV SMK Bina Bangsa</a></li>
+          <li><a href="https://quiz.smkbinabangsa.biz.id" target="_blank" rel="noopener">RuangKuis SMK Bina Bangsa</a></li>
+          <li><a href="https://adrianmuthi.my.id" target="_blank" rel="noopener">Portofolio Adrian Muthi</a></li>
+          <li><a href="https://lexyth.my.id" target="_blank" rel="noopener">Resume dalam bentuk gim</a></li>
+          <li><a href="https://almuthi.id" target="_blank" rel="noopener">Al Muthi Creative</a></li>
+        </ul>
+
+        <div class="tbl-h">
+          <h2 class="h2" data-split>PERJALANAN</h2>
+          <p class="cnt"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h.01M16 5h.01M27 5h.01M5 16h.01M16 16h.01M27 16h.01M5 27h.01M16 27h.01M27 27h.01" stroke-width="7" stroke-linecap="round" /></svg><b data-count="5">5</b></p>
+        </div>
+        <ul class="lst lst-2">
+          <li><span>Mengajar DKV</span><span>SMK Bina Bangsa</span></li>
+          <li><span>Creative</span><span>Kunproduction, sejak 2025</span></li>
+          <li><span>CFO</span><span>CILPA, sejak 2024</span></li>
+          <li><span>Kuliah DKV</span><span>UMT, angkatan 2023</span></li>
+          <li><span>Mulai mendesain</span><span>2017</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cap" id="keahlian" aria-labelledby="h-ahli">
+      <div class="cap-h">
+        <h2 id="h-ahli"><span data-split>BIDANG</span> <span data-split>KEAHLIAN</span></h2>
+        <div class="cap-n">
+          <p class="note">Empat bidang yang saya kerjakan untuk klien dan saya ajarkan di kelas.</p>
+          <span class="minis" id="minis" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="cards-t"><div class="cards-pin">
+        <svg class="ribbon" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" /><stop offset=".45" stop-color="#d9d9dc" /><stop offset=".7" stop-color="#fff" /><stop offset="1" stop-color="#cfcfd4" /></linearGradient></defs>
+          <path id="ribbon" pathLength="1000" d="M-80 260C120 -60 380 -90 620 60S1010 170 1240 -10 1610 120 1380 420 900 900 560 830 40 560 -60 760 160 1080 420 980 1180 640 1500 1010" />
+        </svg>
+        <div class="cards" id="cards">
+          <article class="card"><div class="cf"><h3>DESAIN</h3><ul><li>Konten media sosial</li><li>Poster dan publikasi</li><li>Identitas visual</li><li>Tata letak dan tipografi</li><li>Kemasan produk</li></ul></div></article>
+          <article class="card"><div class="cf"><h3>VIDEO</h3><ul><li>Reels promosi</li><li>Penyuntingan</li><li>Motion graphic</li><li>Audio dan efek suara</li><li>Visual panggung</li></ul></div></article>
+          <article class="card"><div class="cf"><h3>WEB</h3><ul><li>Rancangan tampilan</li><li>Landing page</li><li>Katalog dan toko</li><li>Animasi dan 3D web</li><li>Perawatan situs</li></ul></div></article>
+          <article class="card"><div class="cf"><h3>KELAS</h3><ul><li>Penyuntingan audio video</li><li>Perangkat lunak desain</li><li>Belajar lewat proyek</li><li>Kuis interaktif</li><li>Portofolio siswa</li></ul></div></article>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="end" id="ajakan" aria-labelledby="h-ajak">
+      <div class="end-pin">
+        <i class="px p1" aria-hidden="true"></i><i class="px p2" aria-hidden="true"></i><i class="px p3" aria-hidden="true"></i><i class="px p4" aria-hidden="true"></i>
+        <p class="end-k">PUNYA IDE YANG MAU DIWUJUDKAN?</p>
+        <h2 id="h-ajak">Ayo mulai<br />berkarya!</h2>
+        <a class="end-c" href="#kontak"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5" /></svg><span>TERUS GULIR</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5" /></svg></a>
+      </div>
+    </section>
   </main>
 
-  <!-- Fullscreen Black Transition Overlay for Next-Page Navigation -->
-  <div id="pageTransitionOverlay" class="page-transition-overlay" aria-hidden="true" hidden>
-    <img src="/about/assets/logo.webp" alt="" width="72" height="72" class="transition-logo" />
-    <p class="transition-label">MEMBUKA SILABUS XI DKV</p>
-  </div>
+  <footer class="foot" id="kontak">
+    <div class="foot-m">
+      <address>SMK Bina Bangsa<br />Desain Komunikasi Visual<br />Kelas 10 dan 11</address>
+      <div class="foot-c">
+        <p><a href="https://www.instagram.com/itsdrians" target="_blank" rel="noopener">Instagram</a><br /><a href="https://github.com/lexyth-kun" target="_blank" rel="noopener">GitHub</a><br /><a href="https://adrianmuthi.my.id" target="_blank" rel="noopener">Portofolio</a></p>
+        <p>Untuk siswa<br /><a href="/materi-siswa">Materi dan slide</a></p>
+        <p>Kerja sama<br /><a href="https://adrianmuthi.my.id/jasa/">adrianmuthi.my.id/jasa</a></p>
+      </div>
+      <form class="foot-f" action="/kumpul-tugas" method="get">
+        <label for="kelas">Mau kumpulkan<br />tugas hari ini?</label>
+        <div class="fld">
+          <select id="kelas" name="kelas" required>
+            <option value="">Pilih kelas</option>
+            <option>XI DKV 1</option>
+            <option>XI DKV 2</option>
+            <option>XI DKV 3</option>
+          </select>
+          <button type="submit" aria-label="Buka halaman kumpul tugas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" /></svg></button>
+        </div>
+      </form>
+    </div>
+    <div class="foot-b">
+      <span>© 2026 Adrian Ali Muthi</span>
+      <span class="fb-2">Dikenal juga sebagai Lexyth</span>
+      <span class="fb-3">Dibuat sendiri di Tangerang</span>
+      <a class="up" href="#isi" id="up" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7" /></svg></a>
+    </div>
+  </footer>
 
-  <script type="module" src="/about/dist/about.bundle.js?v=20261126e"></script>
+  <a class="nextp" id="nextp" href="/#silabus">
+    <span class="np-k">TERUS GULIR<br />UNTUK MELIHAT</span>
+    <span class="np-t">SILABUS</span>
+    <span class="np-r"><span>HALAMAN BERIKUTNYA</span><i><b id="charge"></b></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" /></svg></span>
+    <span class="plus" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  </a>
+
+  <script type="module" src="/about/dist/about.bundle.js?v=20261230a"></script>
 </body>
 </html>

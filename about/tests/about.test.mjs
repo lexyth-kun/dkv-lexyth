@@ -1,109 +1,82 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import {
-  validateContentSchema,
-  resolveHeaderTheme,
-  createTeamCarouselController,
-  createKeahlianDeckController,
-  computeNextPageCharge,
-  computeContrastRatio,
-  escapeHtml
-} from '../src/ui-controllers.js';
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import { gzipSync } from 'node:zlib'
+import { fileURLToPath } from 'node:url'
+import { BLUE, blendBg, clamp, computeNextPageCharge, contrast, GLYPHS, glyphSvg, headerTheme, ROLE_LEN, ROLE_START, rolePos, seg, track, WHO_LEN } from '../src/ui-controllers.js'
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const rootDir = path.resolve(__dirname, '..');
-const contentPath = path.join(rootDir, 'content.json');
-const content = JSON.parse(fs.readFileSync(contentPath, 'utf8'));
+const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8')
+const html = read('index.html')
+const local = (url) => path.join(dir, url.replace(/^\/about\//, '').split('?')[0])
 
-test('content.json passes schema validation with zero em dashes and zero placeholder slop', () => {
-  const raw = fs.readFileSync(contentPath, 'utf8');
-  assert.equal(raw.includes('\u2014'), false, 'content.json must not contain em dash (R-02)');
-  assert.equal(/lorem ipsum|john doe|10k\+|99\.9%|awards|penghargaan palsu/i.test(raw), false, 'content.json must not contain fabricated/slop text');
+test('halaman: satu h1, bahasa Indonesia, tanpa em dash dan teks contoh', () => {
+  assert.equal(html.match(/<h1/g).length, 1)
+  assert.match(html, /<html lang="id"/)
+  assert.ok(!html.includes('\u2014'))
+  assert.ok(!/lorem ipsum|john doe|10k\+|99\.9%/i.test(html))
+})
 
-  const result = validateContentSchema(content);
-  assert.equal(result.ok, true, `Schema errors: ${result.errors.join('; ')}`);
-  assert.equal(content.team.roles.length, 4);
-  assert.equal(content.keahlian.items.length, 8);
-  assert.equal(content.materiPertemuan.materiItems.length, 3);
-  assert.equal(content.materiPertemuan.pertemuanItems.length, 6);
-  assert.equal(content.expertise.cards.length, 4);
-  assert.equal(content.menu.links.length, 4);
-  assert.equal(content.nextPage.href, '/#silabus');
-});
+test('semua berkas /about/ yang dipakai memang ada dan tidak ada foto wajah pribadi', () => {
+  const src = html + read('src/main.js') + read('src/styles.css') + read('src/card-back.js')
+  const files = [...src.matchAll(/\/about\/(?:assets|dist)\/[\w./-]+\.\w+/g)].map((m) => m[0])
+  assert.ok(files.length > 4)
+  for (const f of files) assert.ok(fs.existsSync(local(f)), f)
+  for (const f of ['lembah.webp', 'lembah.bin', 'sosok.bin', 'kepala.bin']) assert.ok(fs.existsSync(path.join(dir, 'assets/scene', f)), f)
+  const brands = [...read('src/main.js').matchAll(/\['([a-z]+)', '/g)].map((m) => m[1])
+  for (const b of new Set(brands)) assert.ok(fs.existsSync(path.join(dir, `assets/merek/${b}.webp`)), b)
+  assert.ok(!/portrait|profile|foto-adrian/i.test(html))
+})
 
-test('all local image assets referenced in content.json exist and zero personal face photos are used', () => {
-  assert.equal(content.team.portraitMode, 'anonymous-hologram-silhouette');
-  assert.equal('portraitSrc' in content.team, false, 'Personal portrait photo must not be referenced');
-  assert.equal(fs.existsSync(path.join(rootDir, 'assets/adrian-lusion-portrait.webp')), false, 'Personal portrait file must be removed');
+test('jumlah karya di judul sama dengan jumlah baris tabel', () => {
+  const total = +html.match(/data-count="(51)"/)[1]
+  const rows = [...html.matchAll(/<dd><b>(\d{3})<\/b>/g)].map((m) => +m[1])
+  assert.equal(rows.reduce((a, b) => a + b, 0), total)
+})
 
-  const rawContent = fs.readFileSync(contentPath, 'utf8');
-  assert.equal(/adrian-lusion-portrait|adrian-profile|adrian-hologram/i.test(rawContent), false, 'No personal photo path allowed in content.json');
-
-  const imagePaths = [
-    content.preloader.logoSrc,
-    ...content.materiPertemuan.materiItems.map((m) => m.image)
-  ];
-  for (const rel of imagePaths) {
-    assert.ok(rel.startsWith('/about/assets/'), `Expected /about/assets/ path, got ${rel}`);
-    const fileOnDisk = path.join(rootDir, rel.replace(/^\/about\//, ''));
-    assert.equal(fs.existsSync(fileOnDisk), true, `Missing asset: ${fileOnDisk}`);
+test('formulir kelas menuju pengumpulan tugas dengan nilai yang dikenali', () => {
+  assert.match(html, /<form[^>]*action="\/kumpul-tugas"/)
+  const known = fs.readFileSync(path.join(dir, '../kumpul-tugas.html'), 'utf8')
+  for (const k of ['XI DKV 1', 'XI DKV 2', 'XI DKV 3']) {
+    assert.ok(html.includes(`<option>${k}</option>`))
+    assert.ok(known.includes(k))
   }
-});
+})
 
-test('resolveHeaderTheme returns exact abrupt section theme (black / blue / white)', () => {
-  assert.equal(resolveHeaderTheme('hero'), 'dark');
-  assert.equal(resolveHeaderTheme('team'), 'dark');
-  assert.equal(resolveHeaderTheme('keahlian'), 'dark');
-  assert.equal(resolveHeaderTheme('materi'), 'dark');
-  assert.equal(resolveHeaderTheme('expertise'), 'blue');
-  assert.equal(resolveHeaderTheme('cta'), 'blue');
-  assert.equal(resolveHeaderTheme('footer'), 'light');
-  assert.equal(resolveHeaderTheme('nextpage'), 'dark');
-});
+test('titik kunci, peran, dan tema kepala halaman', () => {
+  assert.deepEqual(track([[0, 1], [2, 3]], -1), [1])
+  assert.deepEqual(track([[0, 1], [2, 3]], 1), [2])
+  assert.deepEqual(track([[0, 1], [2, 3]], 9), [3])
+  assert.equal(clamp(5), 1)
+  assert.equal(seg(5, 0, 10), 0.5)
+  assert.equal(rolePos(0), 0)
+  assert.equal(Math.floor(rolePos(ROLE_START + ROLE_LEN * 2.5)), 2)
+  assert.equal(Math.floor(rolePos(99)), 3)
+  assert.ok(ROLE_START + ROLE_LEN * 4 <= WHO_LEN)
+  assert.equal(headerTheme(500, 1400), 'dark')
+  assert.equal(headerTheme(0, 900), 'light')
+  assert.equal(headerTheme(-900, 0), 'dark')
+})
 
-test('WCAG AA contrast ratios hold for all three color planes (#000000, #1D3CFF, #FFFFFF)', () => {
-  assert.ok(computeContrastRatio('#FFFFFF', '#000000') >= 4.5);
-  assert.ok(computeContrastRatio('#FFFFFF', '#1D3CFF') >= 4.5);
-  assert.ok(computeContrastRatio('#09090B', '#FFFFFF') >= 4.5);
-  assert.ok(computeContrastRatio('#1D3CFF', '#FFFFFF') >= 4.5);
-  assert.ok(computeContrastRatio('#A1A1AA', '#000000') >= 4.5);
-});
+test('pindah halaman hanya terisi di dasar halaman', () => {
+  assert.equal(computeNextPageCharge(0.5, 200, false), 0)
+  assert.equal(computeNextPageCharge(0, 175, true, 700), 0.25)
+  assert.equal(computeNextPageCharge(0.9, 200, true, 700), 1)
+  assert.equal(computeNextPageCharge(0.1, -200, true, 700), 0)
+})
 
-test('Team 4-role carousel wraps and maps scroll progress 0..1 to indices 0..3', () => {
-  const team = createTeamCarouselController(4);
-  assert.equal(team.getIndex(), 0);
-  assert.equal(team.next(), 1);
-  assert.equal(team.next(), 2);
-  assert.equal(team.next(), 3);
-  assert.equal(team.next(), 0);
-  assert.equal(team.prev(), 3);
-  assert.equal(team.setFromProgress(0), 0);
-  assert.equal(team.setFromProgress(0.35), 1);
-  assert.equal(team.setFromProgress(0.65), 2);
-  assert.equal(team.setFromProgress(0.99), 3);
-});
+test('kontras lolos WCAG AA', () => {
+  for (const [a, b] of [['#f0f1fa', '#000000'], ['#ffffff', BLUE], ['#000000', '#e4e6ef'], ['#ffffff', '#2b2e3a'], ['#ffffff', '#121314']]) assert.ok(contrast(a, b) >= 4.5, a + b)
+  assert.deepEqual(blendBg(0), [0, 0, 0])
+  assert.deepEqual(blendBg(1), [22, 44, 255])
+})
 
-test('Keahlian 8-skill deck supports clamping, stepping, and drag deltas', () => {
-  const deck = createKeahlianDeckController(8);
-  assert.equal(deck.getIndex(), 0);
-  assert.equal(deck.step(1), 1);
-  assert.equal(deck.step(-5), 0);
-  assert.equal(deck.step(99), 7);
-  assert.equal(deck.applyDragDelta(-90, 40), 7);
-  assert.equal(deck.applyDragDelta(90, 40), 6);
-});
-
-test('computeNextPageCharge accumulates only at bottom boundary and triggers at 1.0', () => {
-  assert.equal(computeNextPageCharge(0.2, 120, false), 0);
-  const c1 = computeNextPageCharge(0, 150, true, 600);
-  assert.equal(c1, 0.25);
-  const c2 = computeNextPageCharge(0.85, 200, true, 600);
-  assert.equal(c2, 1);
-});
-
-test('escapeHtml neutralizes angle brackets and quotes safely', () => {
-  assert.equal(escapeHtml('<script>"x" & \'y\'</script>'), '&lt;script&gt;&quot;x&quot; &amp; &#39;y&#39;&lt;/script&gt;');
-});
+test('huruf balok utuh dan bundel di bawah batas ukuran', () => {
+  for (const [k, rows] of Object.entries(GLYPHS)) {
+    assert.equal(rows.length, 6)
+    assert.ok(rows.every((r) => r.length === 5))
+    assert.match(glyphSvg(k), /^<svg/)
+  }
+  assert.ok(gzipSync(read('dist/about.bundle.js')).length < 200 * 1024)
+})

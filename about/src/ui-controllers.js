@@ -1,169 +1,67 @@
-export function validateContentSchema(data) {
-  const errors = [];
-  if (!data || typeof data !== 'object') {
-    return { ok: false, errors: ['Root content must be an object'] };
-  }
-  const requiredTop = [
-    'meta',
-    'preloader',
-    'header',
-    'menu',
-    'hero',
-    'team',
-    'brands',
-    'keahlian',
-    'materiPertemuan',
-    'expertise',
-    'cta',
-    'footer',
-    'nextPage'
-  ];
-  for (const key of requiredTop) {
-    if (!data[key]) errors.push(`Missing top-level section: ${key}`);
-  }
-  if (!Array.isArray(data.team?.roles) || data.team.roles.length !== 4) {
-    errors.push('team.roles must contain exactly 4 Kak Adrian roles');
-  }
-  if (!Array.isArray(data.keahlian?.items) || data.keahlian.items.length !== 8) {
-    errors.push('keahlian.items must contain exactly 8 real DKV skills');
-  }
-  if (!Array.isArray(data.materiPertemuan?.materiItems) || data.materiPertemuan.materiItems.length !== 3) {
-    errors.push('materiPertemuan.materiItems must contain exactly 3 items');
-  }
-  if (!Array.isArray(data.materiPertemuan?.pertemuanItems) || data.materiPertemuan.pertemuanItems.length !== 6) {
-    errors.push('materiPertemuan.pertemuanItems must contain exactly 6 items');
-  }
-  if (!Array.isArray(data.expertise?.cards) || data.expertise.cards.length !== 4) {
-    errors.push('expertise.cards must contain exactly 4 cards');
-  }
-  const hrefs = [
-    data.header?.brandHref,
-    data.header?.contactHref,
-    ...(data.menu?.links || []).map((l) => l.href),
-    ...(data.materiPertemuan?.materiItems || []).map((m) => m.href),
-    ...(data.materiPertemuan?.pertemuanItems || []).map((p) => p.href),
-    data.cta?.primaryAction?.href,
-    data.cta?.secondaryAction?.href,
-    ...(data.footer?.portalLinks || []).map((l) => l.href),
-    ...(data.footer?.socials || []).map((s) => s.href),
-    data.nextPage?.href
-  ];
-  for (const h of hrefs) {
-    if (typeof h !== 'string' || !h.trim() || h === '#') {
-      errors.push(`Invalid href detected: ${String(h)}`);
-    }
-  }
-  return { ok: errors.length === 0, errors };
+// Fungsi murni untuk gerak dan tampilan. Semuanya diuji di tests/about.test.mjs.
+export const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x))
+export const mix = (a, b, t) => a + (b - a) * t
+export const ease = (t) => t * t * (3 - 2 * t)
+export const outExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t))
+
+/** Kemajuan halus 0..1 saat x bergerak dari a ke b. */
+export const seg = (x, a, b) => ease(clamp((x - a) / (b - a)))
+
+/** Baca nilai di antara titik kunci [[posisi, ...nilai], ...]. */
+export function track(keys, x) {
+  if (x <= keys[0][0]) return keys[0].slice(1)
+  const last = keys[keys.length - 1]
+  if (x >= last[0]) return last.slice(1)
+  let i = 1
+  while (keys[i][0] < x) i++
+  const a = keys[i - 1]
+  const b = keys[i]
+  const t = ease((x - a[0]) / (b[0] - a[0]))
+  return a.slice(1).map((v, k) => mix(v, b[k + 1], t))
 }
 
-const SECTION_THEMES = {
-  hero: 'dark',
-  team: 'dark',
-  brands: 'dark',
-  keahlian: 'dark',
-  materi: 'dark',
-  pertemuan: 'dark',
-  expertise: 'blue',
-  cta: 'blue',
-  footer: 'light',
-  nextpage: 'dark'
-};
+export const ROLE_START = 10
+export const ROLE_LEN = 1.25
+export const WHO_LEN = 15.6
 
-export function resolveHeaderTheme(sectionId) {
-  return SECTION_THEMES[sectionId] || 'dark';
+/** Posisi peran 0..4 (bagian pecahan dipakai untuk peralihan). */
+export const rolePos = (v, total = 4) => clamp((v - ROLE_START) / ROLE_LEN, 0, total - 0.001)
+
+export function headerTheme(footTop, nextTop, line = 60) {
+  return footTop <= line && nextTop > line ? 'light' : 'dark'
 }
 
-export function createTeamCarouselController(totalRoles = 4) {
-  let index = 0;
-  const clampCount = Math.max(1, totalRoles);
-  return {
-    getIndex() {
-      return index;
-    },
-    setIndex(nextIdx) {
-      index = ((nextIdx % clampCount) + clampCount) % clampCount;
-      return index;
-    },
-    next() {
-      index = (index + 1) % clampCount;
-      return index;
-    },
-    prev() {
-      index = (index - 1 + clampCount) % clampCount;
-      return index;
-    },
-    setFromProgress(progress) {
-      const clamped = Math.max(0, Math.min(0.9999, Number(progress) || 0));
-      index = Math.min(clampCount - 1, Math.floor(clamped * clampCount));
-      return index;
-    }
-  };
+export function computeNextPageCharge(current, deltaY, atBottom, threshold = 700) {
+  if (!atBottom) return 0
+  return clamp(+(clamp(Number(current) || 0) + deltaY / threshold).toFixed(4))
 }
 
-export function createKeahlianDeckController(totalItems = 8) {
-  let index = 0;
-  const maxIndex = Math.max(0, totalItems - 1);
-  return {
-    getIndex() {
-      return index;
-    },
-    setIndex(nextIdx) {
-      index = Math.max(0, Math.min(maxIndex, Math.round(nextIdx)));
-      return index;
-    },
-    step(delta) {
-      index = Math.max(0, Math.min(maxIndex, index + delta));
-      return index;
-    },
-    applyDragDelta(deltaX, threshold = 48) {
-      if (deltaX <= -threshold) return this.step(1);
-      if (deltaX >= threshold) return this.step(-1);
-      return index;
-    },
-    setFromProgress(progress) {
-      const clamped = Math.max(0, Math.min(1, Number(progress) || 0));
-      index = Math.round(clamped * maxIndex);
-      return index;
-    }
-  };
-}
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+export const BLUE = '#162cff'
+export const blendBg = (t) => rgb(BLUE).map((c) => Math.round(c * clamp(t)))
 
-export function computeNextPageCharge(currentCharge, deltaY, isAtBottom, thresholdPx = 600) {
-  if (!isAtBottom) return 0;
-  const safeCurrent = Math.max(0, Math.min(1, Number(currentCharge) || 0));
-  if (deltaY <= 0) {
-    return Math.max(0, +(safeCurrent + deltaY / thresholdPx).toFixed(4));
+export function contrast(a, b) {
+  const lum = (hex) => {
+    const [r, g, bl] = rgb(hex).map((v) => {
+      const c = v / 255
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl
   }
-  return Math.min(1, +(safeCurrent + deltaY / thresholdPx).toFixed(4));
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p)
+  return (x + 0.05) / (y + 0.05)
 }
 
-function hexToRgb(hex) {
-  const clean = hex.replace('#', '').trim();
-  const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
-  const n = parseInt(full, 16);
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+// Huruf balok 5 x 6 untuk peran dan kartu
+export const GLYPHS = {
+  G: ['11111', '11111', '11000', '11011', '11011', '11111'],
+  D: ['11110', '11111', '11011', '11011', '11111', '11110'],
+  V: ['11011', '11011', '11011', '11011', '11111', '01110'],
+  W: ['11011', '11011', '10101', '10101', '11111', '11011'],
+  K: ['11011', '11011', '11110', '11110', '11011', '11011']
 }
 
-function channelLuminance(v) {
-  const c = v / 255;
-  return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-}
-
-export function computeContrastRatio(hexA, hexB) {
-  const [r1, g1, b1] = hexToRgb(hexA);
-  const [r2, g2, b2] = hexToRgb(hexB);
-  const L1 = 0.2126 * channelLuminance(r1) + 0.7152 * channelLuminance(g1) + 0.0722 * channelLuminance(b1);
-  const L2 = 0.2126 * channelLuminance(r2) + 0.7152 * channelLuminance(g2) + 0.0722 * channelLuminance(b2);
-  const lighter = Math.max(L1, L2);
-  const darker = Math.min(L1, L2);
-  return (lighter + 0.05) / (darker + 0.05);
-}
-
-export function escapeHtml(input) {
-  return String(input ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+export function glyphSvg(k) {
+  const d = GLYPHS[k].map((row, y) => [...row].map((c, x) => (c === '1' ? `M${x} ${y}h1v1h-1z` : '')).join('')).join('')
+  return `<svg viewBox="0 0 5 6" aria-hidden="true" shape-rendering="crispEdges"><path d="${d}"/></svg>`
 }
