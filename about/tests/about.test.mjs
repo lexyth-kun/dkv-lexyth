@@ -80,3 +80,9 @@ test('huruf balok utuh dan bundel di bawah batas ukuran', () => {
   }
   assert.ok(gzipSync(read('dist/about.bundle.js')).length < 200 * 1024)
 })
+
+test('semua berkas memakai nomor versi yang sama, supaya salinan lama atau salah di browser tidak terpakai', () => {
+  const src = html + ['main.js', 'styles.css', 'card-back.js', 'stage.js'].map((f) => read('src/' + f)).join('')
+  assert.equal(new Set(src.match(/\?v=\w+/g)).size, 1)
+  assert.ok(!/\/about\/(assets\/(fonts|merek|scene)|dist)\/[^'"`\s]*\.(woff2|webp|js|css)['"`]/.test(src))
+})

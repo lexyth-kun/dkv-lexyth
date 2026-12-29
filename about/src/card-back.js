@@ -27,5 +27,5 @@ ${CORNER}<g transform="matrix(-1 0 0 1 300 0)">${CORNER}</g><g transform="matrix
 <path d="${side}" stroke-width="1.1"/>
 <path d="M150 96L264 210 150 324 36 210zM150 110L250 210 150 310 50 210z"/><path d="M36 210l24-22v44zM264 210l-24-22v44z" fill="#fff"/>
 <path d="${rays}" stroke-width="1.1"/><circle cx="150" cy="210" r="60"/><circle cx="150" cy="210" r="54" stroke-width=".9"/>
-<image href="/about/assets/tanda.webp" x="119" y="184" width="62" height="52"/></svg>`
+<image href="/about/assets/tanda.webp?v=20261230b" x="119" y="184" width="62" height="52"/></svg>`
 }

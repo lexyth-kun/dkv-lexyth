@@ -7,6 +7,7 @@ import {
 import { clamp, mix, seg, track } from './ui-controllers.js'
 
 const DIR = '/about/assets/scene/'
+const VERSI = '?v=20261230b'
 
 // Titik kunci kamera sepanjang bagian pembuka. u dihitung dalam tinggi layar.
 const CAM = [
@@ -43,7 +44,7 @@ vec3 shade(vec3 p,vec3 n,float vis,float alb,float camD){
 }`
 
 const bin = async (name) => {
-  const r = await fetch(DIR + name)
+  const r = await fetch(DIR + name + VERSI)
   if (!r.ok) throw new Error(name + ' ' + r.status)
   return r.arrayBuffer()
 }
@@ -72,7 +73,7 @@ export function createStage(canvas, { small = false, still = false, onProgress =
   let land
 
   async function buildLand() {
-    const [buf, map] = await Promise.all([bin('lembah.bin'), new TextureLoader().loadAsync(DIR + 'lembah.webp')])
+    const [buf, map] = await Promise.all([bin('lembah.bin'), new TextureLoader().loadAsync(DIR + 'lembah.webp' + VERSI)])
     onProgress()
     const n = new Uint16Array(buf, 0, 1)[0]
     const [lo, hi, size] = new Float32Array(buf.slice(4, 16))
