@@ -1,5 +1,5 @@
-@font-face { font-family: 'Host Grotesk'; src: url('/about/assets/fonts/host-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 300 800; font-display: swap }
-@font-face { font-family: 'Host Grotesk'; src: url('/about/assets/fonts/host-grotesk-latin-wght-italic.woff2') format('woff2'); font-weight: 300 800; font-style: italic; font-display: swap }
+@font-face { font-family: 'Host Grotesk'; src: url('/about/assets/fonts/host-grotesk-latin-wght-normal.woff2?v=20261230b') format('woff2'); font-weight: 300 800; font-display: swap }
+@font-face { font-family: 'Host Grotesk'; src: url('/about/assets/fonts/host-grotesk-latin-wght-italic.woff2?v=20261230b') format('woff2'); font-weight: 300 800; font-style: italic; font-display: swap }
 
 :root {
   --bg: #000; --ink: #f0f1fa; --blue: #162cff;

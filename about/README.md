@@ -20,4 +20,4 @@ npm run build
 node tests/browser.mjs tenang   # tanpa gerak: 1440, 390, 360, aksesibilitas
 node tests/browser.mjs gerak    # menu, peran, formulir, pindah halaman
 ```
-Tes browser memakai `CHROME_PATH`. Setelah mengubah halaman, naikkan `?v=` di `index.html` dan `SW_VERSION` di `sw.js`.
+Tes browser memakai `CHROME_PATH`. Setelah mengubah halaman, ganti semua `?v=` di `index.html` dan `src/` dengan nomor yang sama (dijaga tes), lalu naikkan `SW_VERSION` di `sw.js`. Tanpa itu, browser bisa memakai salinan lama sampai 4 jam.

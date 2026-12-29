@@ -19,7 +19,7 @@ const BRANDS = [
   [['mandalia', 'Mandalia'], ['kunproduction', 'Kunproduction'], ['', 'ZAELZO'], ['aquanest', 'Aquanest'], ['', 'SMK Bina Bangsa'], ['boboboyz', 'BoboBoyz']]
 ]
 $('#rows').innerHTML = BRANDS.map((row) => {
-  const one = row.map(([f, n]) => `<span class="lg lg-${f || 'txt lg-' + n.split(' ')[0].toLowerCase()}">${f ? `<img src="/about/assets/merek/${f}.webp" alt="" loading="lazy" decoding="async">` : n}</span>`).join('')
+  const one = row.map(([f, n]) => `<span class="lg lg-${f || 'txt lg-' + n.split(' ')[0].toLowerCase()}">${f ? `<img src="/about/assets/merek/${f}.webp?v=20261230b" alt="" loading="lazy" decoding="async">` : n}</span>`).join('')
   return `<div class="row"><div class="belt">${one + one}</div></div>`
 }).join('')
 
