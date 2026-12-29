@@ -1,6 +1,10 @@
 import { chromium } from 'playwright-core'
 import { mkdir } from 'node:fs/promises'
-const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome' })
+const browser = await chromium.launch(
+  process.env.CHROME_PATH
+    ? { executablePath: process.env.CHROME_PATH }
+    : { channel: process.env.CHROME_CHANNEL || 'chrome' },
+)
 console.log(browser.version())
 try {
   await mkdir('.qa', { recursive: true })

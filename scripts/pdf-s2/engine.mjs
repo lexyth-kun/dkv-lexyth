@@ -9,6 +9,7 @@ import { esc, star, sparkle } from './svg.mjs'
 export const COURSE = 'Pengolahan Audio dan Video Editing'
 export const TEACHER = 'Adrian Ali Muthi'
 const BLUE = '#173BF0'
+const COVER_INK = '#243DFF' // ink of the Semester 1 covers
 const RED = '#E53935'
 const CANVAS = '#F3F4F6'
 
@@ -29,6 +30,15 @@ export function title(s) {
     .replace(/\^([A-Za-z])/g, (_, c) => `<span class="sc">${c}</span>`)
     .replace(/–/g, '<span class="nd">–</span>')
 }
+// Semester 1 cover lettering: every letter sits on its own height.
+const WAVES = [
+  [0, -0.07, -0.13, -0.2, -0.13, -0.22, -0.15, -0.24],
+  [0, 0.13, 0.03, -0.06, 0.07, -0.02, 0.1, 0],
+]
+const wave = (word, k) =>
+  [...word]
+    .map((ch, i) => `<span class="lt" style="top:${WAVES[k % 2][i % 8]}em">${esc(ch)}</span>`)
+    .join('')
 const plain = (s) => String(s).replace(/\^/g, '').replace(/\*\*|!!|__|`/g, '')
 export const plainText = plain
 
@@ -202,6 +212,10 @@ b{font-weight:700}
 .tagtr{position:absolute;right:83px;top:54px;font-family:'Playfair Display',serif;font-weight:500;font-size:43px;letter-spacing:-.005em;white-space:nowrap}
 .credit{position:absolute;left:89px;top:905px;font-family:'Playfair Display',serif;font-weight:500;font-size:42px;line-height:1.38;white-space:nowrap}
 .smy{position:absolute;font-family:'Smythe',serif;line-height:.86;white-space:nowrap;letter-spacing:.005em}
+.smy .lt{position:relative}
+.cover{color:${COVER_INK}}
+.cover .ttl{color:${COVER_INK};-webkit-text-stroke:1px ${COVER_INK}}
+.cover .pillm{border-color:${COVER_INK};border-width:4px;font-size:44px;letter-spacing:.035em;padding:2px 30px 12px;background:none}
 .pillm{position:absolute;border:2.5px solid ${BLUE};border-radius:999px;font-family:'Playfair Display',serif;font-weight:600;font-size:35px;line-height:1;padding:9px 30px 13px;white-space:nowrap;letter-spacing:.01em;background:${CANVAS}}
 .cover .ttl{font-size:158px}
 .cover .ttl .sc,.closing .ttl .sc{font-size:1.88em}
@@ -236,15 +250,15 @@ const R = {
   cover(deck, s, assets) {
     const c = deck.cover
     const words = c.words
-      .map((w) => `<div class="smy" style="left:${w.x}px;top:${w.y}px;font-size:${w.size}px" data-fitw="${w.max || 760}">${esc(w.text)}</div>`)
+      .map((w, i) => `<div class="smy" style="left:${w.x}px;top:${w.y}px;font-size:${w.size}px" data-fitw="${w.max || 760}">${wave(w.text, i)}</div>`)
       .join('')
-    const orn = `<svg class="orn" viewBox="0 0 1920 1080">${star(c.star1?.[0] ?? 470, c.star1?.[1] ?? 640, 205, 62, 12)}${star(c.star2?.[0] ?? 1500, c.star2?.[1] ?? 640, 128, 40, 12)}
+    const orn = `<svg class="orn" viewBox="0 0 1920 1080">${star(c.star1?.[0] ?? 470, c.star1?.[1] ?? 640, 205, 62, 12, { sw: 4 })}${star(c.star2?.[0] ?? 1500, c.star2?.[1] ?? 640, 140, 44, 12, { sw: 4 })}
 ${(c.sparkles || [[318, 478, 22], [1500, 330, 26], [1560, 392, 13], [1335, 455, 16], [262, 840, 14]]).map(([x, y, r]) => sparkle(x, y, r)).join('')}</svg>`
     return `<section class="slide cover C">${frame(assets, 'c')}${orn}
 <div class="tagtr">${esc(c.tag)}</div>
-${words}
-<div class="pillm" style="left:${c.pill?.[0] ?? 420}px;top:${c.pill?.[1] ?? 352}px">pertemuan ${deck.n} • semester 2</div>
 <div class="art" style="left:${c.art.x}px;top:${c.art.y}px;width:${c.art.w}px;height:${c.art.h}px">${s.art}</div>
+${words}
+<div class="pillm" style="left:${c.pill?.[0] ?? 420}px;top:${c.pill?.[1] ?? 343}px">pertemuan ${deck.n}</div>
 <div class="ttl" style="${c.script.right !== undefined ? `right:${c.script.right}px` : `left:${c.script.x}px`};top:${c.script.y}px;font-size:${c.script.size || 150}px" data-fitw="${c.script.max || 760}">${title(c.script.text)}</div>
 <div class="credit">${COURSE}<br>${TEACHER}</div></section>`
   },

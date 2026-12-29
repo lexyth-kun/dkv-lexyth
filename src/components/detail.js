@@ -21,7 +21,7 @@ function lessonMarkup(m, next) {
  <div class="lead"><div><span class="eyebrow">${t(m.phaseLabel)}</span>
  <h2 id="lesson-title">${t(m.title)}</h2>
  <p>${t(m.subtitle)}</p><p>${t(m.level)} • ${t(m.duration)}</p></div>
- <img src="${cover(m)}" width="960" height="600" alt=""></div>
+ <img src="${cover(m)}" width="960" height="540" alt=""></div>
  <section><h3>Fokus pertemuan</h3><div><h4>${t(m.category)}</h4><p>${t(m.overview)}</p><p><strong>${m.keyTerms.map(t).join(' • ')}</strong></p></div></section>
  <section><h3>Slide kelas</h3><div>
  <p>${t(m.mode)}</p><div class="deck" aria-label="Slide pertemuan">Memuat slide…</div>

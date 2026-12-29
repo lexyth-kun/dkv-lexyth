@@ -10,14 +10,14 @@ const TAG = 'Pra-STS • Iklan Layanan Masyarakat'
 const cover = (w1, w2, script, o = {}) => ({
   tag: TAG,
   words: [
-    { text: w1, x: o.x1 ?? 360, y: 14, size: o.s1 ?? 240, max: 740 },
-    { text: w2, x: o.x2 ?? 1130, y: 150, size: o.s2 ?? 220, max: 520 },
+    { text: w1, x: o.x1 ?? 440, y: 66, size: o.s1 ?? 236, max: 620 },
+    { text: w2, x: o.x2 ?? 1010, y: 166, size: o.s2 ?? 220, max: 560 },
   ],
-  pill: [400, 330],
-  script: { text: script, right: 230, y: 850, size: 128, max: 660 },
-  art: { x: 470, y: 380, w: 640, h: 498 },
-  star1: [440, 650],
-  star2: [1560, 610],
+  pill: [418, 343],
+  script: { text: script, right: 225, y: 884, size: 146, max: 760 },
+  art: { x: 590, y: 402, w: 680, h: 472 },
+  star1: [480, 640],
+  star2: [1450, 660],
 })
 
 export default [
@@ -25,18 +25,7 @@ export default [
   {
     id: 's2-01',
     n: 1,
-    cover: {
-      tag: TAG,
-      words: [
-        { text: 'shooting', x: 360, y: 14, size: 240, max: 740 },
-        { text: 'pro', x: 1130, y: 150, size: 220, max: 400 },
-      ],
-      pill: [400, 330],
-      script: { text: '^Area ^Sekolah', right: 230, y: 850, size: 128, max: 640 },
-      art: { x: 470, y: 380, w: 640, h: 498 },
-      star1: [440, 650],
-      star2: [1560, 610],
-    },
+    cover: cover('shooting', 'pro', '^Area ^Sekolah', { x2: 1130 }),
     slides: [
       { type: 'cover', label: 'Cover: Shooting Profesional di Area Sekolah (Pertemuan 1 • Semester 2)' },
       {

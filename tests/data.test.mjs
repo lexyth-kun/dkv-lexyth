@@ -86,8 +86,8 @@ for (const sem of [1, 2])
       if (sem === 2) {
         assert.equal(m.directLinks[0].url, `/s${sem}-pertemuan-${i + 1}.html`)
         assert.equal(m.slideDeck.basePath, '/assets/slides/' + m.id)
-        assert.equal(m.slideDeck.version, '20261214s2')
-        assert.equal(m.slideDeck.pdfUrl, `/downloads/Pertemuan%20${i + 1}%20-%20S2%20(PAV).pdf?v=20261214s2`)
+        assert.equal(m.slideDeck.version, '20261229s2')
+        assert.equal(m.slideDeck.pdfUrl, `/downloads/Pertemuan%20${i + 1}%20-%20S2%20(PAV).pdf?v=20261229s2`)
         assert.equal(m.slideDeck.count, 10)
       }
     }

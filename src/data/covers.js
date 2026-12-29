@@ -21,9 +21,9 @@ export const milestoneTitles = {
   's2-05': 'Master ILM',
   's2-11': 'Master film pendek',
 }
-// Semester 2 decks keep their studio thumbnails; only Semester 1 decks use the PDF hero image.
+// Cards show the first slide of their own deck. Semester 2 covers come from scripts/pdf-s2/build-s2-pdfs.mjs.
 export const cover = (m) =>
-  m.slideDeck && !m.id.startsWith('s2-') ? m.heroImage : '/thumbnails/studio/' + m.id + '.webp'
+  m.id.startsWith('s2-') ? `/thumbnails/cover-${m.id}.webp?v=${m.slideDeck.version}` : m.heroImage
 
 // A single readable line on the grid. Full subtitles stay in each lesson.
 export const summaries = {
