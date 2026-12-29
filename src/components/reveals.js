@@ -52,7 +52,7 @@ function reveal(card, delay, fast = false) {
     { opacity: 1, transform: 'none', clipPath: `inset(0 round ${round})` },
   )
   const image = frame.querySelector('img')
-  if (image) enter(image, { scale: '1.16' }, delay, duration)
+  if (image) enter(image, { scale: '1.08' }, delay, duration)
   card
     .querySelectorAll('.caption > *, :scope.work > :is(.index,h3,small,p,details,.quick)')
     .forEach((el, i) => rise(el, delay + 60 + i * 25, fast ? 320 : 620))
@@ -122,7 +122,7 @@ export function reveals(schedule) {
         if (card.hidden) continue
         const rect = card.getBoundingClientRect()
         const progress = Math.min(1, Math.max(0, (height - rect.top) / (height + rect.height)))
-        shifts.push([card.querySelector('img'), (progress - 0.5) * 12])
+        shifts.push([card.querySelector('img'), (progress - 0.5) * 4])
       }
       return () => {
         for (const [image, y] of shifts) image.style.transform = `translateY(${y.toFixed(3)}%)`

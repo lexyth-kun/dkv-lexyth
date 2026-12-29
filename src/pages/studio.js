@@ -30,7 +30,7 @@ function card(m, catalogue) {
  <a href="${m.assignment.submissionUrl}">Kumpul tugas ↗</a></div>`
   return `<article class="lesson" data-phase="${phase}" data-term="${sem}" ${sem === 2 ? '' : 'hidden'}>
  <button type="button" data-meeting="${m.id}" aria-haspopup="dialog">
- <span class="cover"><img width="960" height="600" loading="lazy" decoding="async" src="${cover(m)}" alt=""></span>
+ <span class="cover"><img width="960" height="540" loading="lazy" decoding="async" src="${cover(m)}" alt=""></span>
  <span class="caption"><span class="index">S${sem} • M${m.weekNumber} • ${tag}</span>
  <strong>${text(catalogue ? m.title : titles[m.id])}</strong>
  <span class="summary">${text(summaries[m.id])}</span></span>

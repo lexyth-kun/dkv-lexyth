@@ -180,8 +180,8 @@ button[aria-pressed='true']:after {
   display: block;
   overflow: clip;
   border-radius: 16px;
-  background: #e1e3ef;
-  aspect-ratio: 16/10;
+  background: #f4f4f7;
+  aspect-ratio: 16/9;
 }
 .cover img {
   width: 100%;
@@ -332,10 +332,10 @@ button[aria-pressed='true']:after {
     background: transparent;
   }
   html.anim-ready:not(.paused) .cover img {
-    scale: 1.06;
+    scale: 1;
   }
   html.anim-ready:not(.paused) .featured .cover img {
-    scale: 1.12;
+    scale: 1.05;
   }
   @media (hover: hover) and (pointer: fine) {
     html.anim-ready:not(.paused) :is(.cover, .caption strong) {
@@ -360,7 +360,7 @@ button[aria-pressed='true']:after {
       transition: transform 0.42s var(--rise);
     }
     html.anim-ready:not(.paused) .lesson > button:hover .cover img {
-      scale: 1.16;
+      scale: 1.07;
     }
     html.anim-ready:not(.paused) .lesson > button:hover .cover {
       transform: translateY(-6px);

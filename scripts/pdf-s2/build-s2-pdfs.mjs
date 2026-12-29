@@ -4,11 +4,13 @@
 //   node scripts/pdf-s2/build-s2-pdfs.mjs s2-01 s2-03   # selected decks only
 //   … --extract   re-crop the halftone master frames first
 //   … --no-sync   do not touch src/data/syllabus.json / assets/pdf-materi-embed.js
+//   … --covers    write slide 1, the catalogue thumbnail and the PDF only
 //   … --strict    fail when any text is still clipped after auto-fit
 //
 // Outputs
 //   downloads/Pertemuan N - S2 (PAV).pdf
 //   assets/slides/s2-NN/slide-01.webp …
+//   thumbnails/cover-s2-NN.webp (slide 1, 1200 × 675, used by the portal cards)
 //   src/data/syllabus.json   → slideDeck { count, basePath, version, pdfUrl, titles }
 //   assets/pdf-materi-embed.js → S2 deck list between the S2_DECKS markers
 import { mkdir, readdir, readFile, unlink, writeFile } from 'node:fs/promises'
@@ -19,7 +21,7 @@ import { coverSvg } from './illustrations.mjs'
 import sts from './decks-sts.mjs'
 import sas from './decks-sas.mjs'
 
-export const VERSION = '20261214s2'
+export const VERSION = '20261229s2'
 const args = process.argv.slice(2)
 const flags = new Set(args.filter((a) => a.startsWith('--')))
 const only = args.filter((a) => !a.startsWith('--'))
@@ -120,11 +122,12 @@ export async function build() {
       const slides = page.locator('.slide')
       const count = await slides.count()
       let bytes = 0
-      for (let i = 0; i < count; i++) {
+      for (let i = 0; i < (flags.has('--covers') ? 1 : count); i++) {
         const png = await slides.nth(i).screenshot({ type: 'png' })
         const webp = await encodeImage(encoder, png, 'image/webp', 0.9)
         bytes += webp.length
         await writeFile(`${dir}/slide-${String(i + 1).padStart(2, '0')}.webp`, webp)
+        if (!i) await writeFile(`${ROOT}thumbnails/cover-${deck.id}.webp`, await encodeImage(encoder, png, 'image/webp', 0.9, 1200))
       }
       for (const f of await readdir(dir)) {
         const n = Number(f.match(/^slide-(\d+)\.webp$/)?.[1])
