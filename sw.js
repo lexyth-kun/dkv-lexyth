@@ -2,7 +2,7 @@
  * BINA BANGSA NEXUS — SERVICE WORKER (PWA OFFLINE SHELL & SMART CACHE)
  * ============================================================================ */
 importScripts('/assets/app/shell.js')
-const SW_VERSION = 'bb-nexus-pwa-v49'
+const SW_VERSION = 'bb-nexus-pwa-v50'
 const STATIC_CACHE = `bb-static-${SW_VERSION}`
 const RUNTIME_CACHE = `bb-runtime-${SW_VERSION}`
 
@@ -152,8 +152,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('/assets/kuis-materi.js') ||
     url.pathname.endsWith('/assets/pwa-mobile.css') ||
     url.pathname.endsWith('/assets/pwa-shell.js') ||
-    url.pathname.startsWith('/about/dist/') ||
-    url.pathname.endsWith('/about/content.json')
+    url.pathname.startsWith('/about/dist/')
 
   if (isNav || isCoreAsset) {
     event.respondWith(networkFirst(req, url, isNav))
